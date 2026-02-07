@@ -1,0 +1,119 @@
+.unit-wrapper {
+  padding: 20px;
+  background: #f4f6fb;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== FORM CARD ===== */
+.unit-form-card {
+  background: #fff;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 25px;
+}
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+.form-field input,
+.form-field select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #cfd4dc;
+  font-size: 14px;
+}
+
+.submit-btn {
+  margin-top: 18px;
+  padding: 10px 26px;
+  background: #7b74ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #6a63f6;
+}
+
+/* ===== TABLE ===== */
+.unit-table-card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+thead {
+  background: #9aa0c9;
+}
+
+th {
+  padding: 12px;
+  color: #000;
+  font-weight: 600;
+}
+
+td {
+  padding: 11px;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:nth-child(even) {
+  background: #f6f6f6;
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.edit {
+  background: #6fdc6f;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete {
+  background: #ff5c5c;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .unit-grid {
+    grid-template-columns: 1fr;
+  }
+}

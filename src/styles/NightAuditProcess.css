@@ -1,0 +1,67 @@
+.night-audit-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.night-audit-box {
+  width: 90%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 40px 30px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.date-label {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.date-label strong {
+  margin-left: 6px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.night-audit-btn {
+  background: linear-gradient(135deg, #7c6cff, #6d5dfc);
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  font-size: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.night-audit-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.night-audit-btn:disabled {
+  background: #c7c7ff;
+  cursor: not-allowed;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

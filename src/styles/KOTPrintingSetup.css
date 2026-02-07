@@ -1,0 +1,72 @@
+.kot-wrapper {
+  padding: 20px;
+  font-family: "Inter", sans-serif;
+}
+
+.kot-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.kot-title::after {
+  content: "";
+  width: 90px;
+  height: 3px;
+  background: red;
+  display: block;
+  margin-top: 6px;
+}
+
+.kot-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kot-table th {
+  background: #f2f2f2;
+  padding: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.kot-table td {
+  padding: 8px;
+  text-align: center;
+}
+
+.kot-table tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.kot-table input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.kot-table input:focus {
+  outline: none;
+  border-color: #7a3aff;
+  box-shadow: 0 0 5px rgba(122, 58, 255, 0.3);
+}
+
+.kot-submit-wrap {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.kot-submit {
+  background: #8e5df5;
+  color: #fff;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.kot-submit:hover {
+  background: #7448e3;
+}

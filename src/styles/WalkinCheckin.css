@@ -1,0 +1,217 @@
+/* ================= ROOT ================= */
+.checkin-container {
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 25px 30px;
+  background: #f7f9fc;
+  border-radius: 14px;
+  font-family: "Inter", system-ui, sans-serif;
+  animation: fadeSlide 0.5s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= COMMON ================= */
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #344054;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input,
+select {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #d0d5dd;
+  font-size: 14px;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ================= TOP SECTION ================= */
+.top-section {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= SECTION TITLE ================= */
+.section-title {
+  margin: 25px 0 15px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d2939;
+  border-bottom: 2px solid #e4e7ec;
+  padding-bottom: 6px;
+}
+
+/* ================= FORM GRID ================= */
+.guest-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 15px;
+}
+
+/* ================= ROOM TABLE ================= */
+.room-table {
+  margin-top: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+}
+
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 0.6fr 0.6fr 1fr 0.8fr 0.7fr 0.7fr 0.5fr;
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+}
+
+.table-header {
+  background: #f2f4f7;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475467;
+}
+
+.table-row {
+  border-top: 1px solid #e4e7ec;
+  transition: background 0.2s ease;
+}
+
+.table-row:hover {
+  background: #f9fafb;
+}
+
+.table-row input,
+.table-row select {
+  height: 34px;
+  font-size: 13px;
+}
+
+/* ================= BUTTONS ================= */
+button {
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.add-room-btn,
+.btn-room {
+  margin-top: 15px;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+}
+
+.add-room-btn:hover,
+.btn-room:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+}
+
+.delete-btn {
+  background: #fee4e2;
+  color: #b42318;
+  font-size: 16px;
+  padding: 6px 8px;
+}
+
+.delete-btn:hover {
+  background: #fecdca;
+  transform: scale(1.1);
+}
+
+/* ================= OTHER INFO ================= */
+.other-info {
+  display: flex;
+  gap: 30px;
+  margin: 15px 0;
+  font-size: 14px;
+  color: #344054;
+}
+
+.other-info input {
+  margin-right: 8px;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-btn {
+  padding: 10px 18px;
+  background: #e4e7ec;
+  color: #344054;
+  font-weight: 600;
+}
+
+.cancel-btn:hover {
+  background: #d0d5dd;
+}
+
+.checkin-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  font-weight: 700;
+}
+
+.checkin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1100px) {
+  .top-section {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .guest-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

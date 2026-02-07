@@ -1,0 +1,163 @@
+.pm-wrapper {
+  padding: 20px;
+}
+
+.pm-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #dcdcdc;
+  position: relative;
+}
+
+.pm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 2 Columns */
+  gap: 18px;
+}
+
+
+.pm-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.pm-field.full {
+  grid-column: span 2;   /* 2-column layout me full width */
+}
+
+
+.pm-field label {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.pm-field input,
+.pm-field select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+}
+
+.pm-right-box {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+}
+
+.pm-right-field {
+  margin-bottom: 12px;
+}
+
+.pm-right-field label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pm-right-field input {
+  padding: 8px;
+  width: 120px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+}
+
+.pm-submit {
+  margin-top: 20px;
+  background: #7c6cf1;
+  color: white;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pm-search {
+    width: 20%;
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pm-search input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+}
+
+.pm-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.pm-table th {
+  background: #8f96c3;
+  color: white;
+  padding: 12px;
+}
+
+.pm-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.pm-edit {
+  background: #4caf50;
+  color: white;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 5px;
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.pm-delete {
+  background: #f44336;
+  color: white;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pm-pagination {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  align-items: center;
+}
+
+.pm-pages button {
+  padding: 4px 10px;
+  border: 1px solid #aaa;
+  background: white;
+  cursor: pointer;
+  margin-left: 5px;
+  border-radius: 5px;
+}
+
+.pm-pages .active {
+  background: #7c6cf1;
+  color: white;
+}
+.pm-output-box {
+  margin-top: 20px;
+  background: #f7f7f7;
+  padding: 15px;
+  border-radius: 10px;
+  width: 40%;
+}
+
+.pm-output-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 16px;
+}
+
+.pm-output-row label {
+  font-weight: bold;
+}

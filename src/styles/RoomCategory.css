@@ -1,0 +1,218 @@
+/* =========================================================
+   WRAPPER & GLOBAL
+========================================================= */
+.rc-wrapper {
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+  width: 100%;
+}
+
+/* =========================================================
+   CARDS (Form, Rate Card, Table Box)
+========================================================= */
+.rc-card,
+.rc-rate-card,
+.rc-table-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+
+/* =========================================================
+   FORM GRID & FIELDS
+========================================================= */
+.rc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px 40px;
+}
+
+.rc-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.rc-field.full {
+  grid-column: span 2;
+}
+
+/* ---------- LABELS ---------- */
+.rc-field label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* ---------- INPUTS ---------- */
+.rc-field input,
+.rc-field select {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.rc-field input:focus,
+.rc-field select:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+}
+
+/* =========================================================
+   RATE TABLE
+========================================================= */
+.rc-rate-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rc-rate-table th {
+  background: #e6e7ef;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rc-rate-table td {
+  border-bottom: 1px solid #f1f1f1;
+  padding: 10px;
+}
+
+.rc-rate-table input {
+  width: 80px;
+  text-align: center;
+  height: 36px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+}
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+.rc-submit {
+  margin-top: 20px;
+  background: #6c63ff;
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.rc-submit:hover {
+  background: #574fe6;
+}
+
+/* =========================================================
+   FINAL DATA TABLE
+========================================================= */
+.rc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rc-table th {
+  background: #8893c7;
+  color: #fff;
+  padding: 14px;
+  font-size: 14px;
+}
+
+.rc-table td {
+  padding: 14px;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+.rc-edit {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 5px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.rc-delete {
+  background: #e94141;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.rc-edit:hover {
+  background: #3a953d;
+}
+
+.rc-delete:hover {
+  background: #c73232;
+}
+
+/* =========================================================
+   SEARCH BOX
+========================================================= */
+.search-box {
+  margin-bottom: 10px;
+}
+
+.search-box input {
+  margin-left: 10px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #bfbfbf;
+  padding: 0 10px;
+}
+/* =========================================================
+   NEW BUTTON STYLES FOR EDIT & DELETE
+========================================================= */
+
+.rc-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  margin-right: 8px;
+  font-weight: 500;
+}
+
+/* ---- EDIT BUTTON ---- */
+.rc-edit-btn {
+  background: #4caf50;
+  color: white;
+}
+
+.rc-edit-btn:hover {
+  background: #3e8e41;
+  transform: translateY(-2px);
+}
+
+/* ---- DELETE BUTTON ---- */
+.rc-delete-btn {
+  background: #e53935;
+  color: white;
+}
+
+.rc-delete-btn:hover {
+  background: #c62828;
+  transform: translateY(-2px);
+}
+.rc-field.full {
+  grid-column: span 2 !important;
+}
+
+.rc-field.two-col {
+  grid-column: span 1 !important;
+}

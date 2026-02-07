@@ -1,0 +1,60 @@
+/* Wrapper */
+.print-wrapper {
+  width: 100%;
+  font-family: "Inter", sans-serif;
+}
+
+/* Navbar */
+.print-navbar {
+  display: flex;
+  gap: 6px;
+  background: #e7d9ff;
+  padding: 6px;
+  border-radius: 14px;
+}
+
+/* Tab Button */
+.print-tab {
+  flex: 1;
+  padding: 14px 0;
+  background: #c29aff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.25s ease-in-out;
+}
+
+.print-tab:hover {
+  background: #b283ff;
+}
+
+/* Active Tab */
+.print-tab.active {
+  background: linear-gradient(135deg, #51009d, #1d002e);
+  box-shadow: 0 0 10px rgba(81, 0, 157, 0.45);
+}
+
+/* Content Box */
+.print-content {
+  margin-top: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

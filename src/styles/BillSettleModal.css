@@ -1,0 +1,182 @@
+/* ================= OVERLAY ================= */
+.bs-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 25, 40, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* ================= MODAL ================= */
+.bs-modal {
+  background: #ffffff;
+  width: 820px;
+  max-width: 95%;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  padding: 18px 22px;
+  animation: scaleIn 0.25s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================= HEADER ================= */
+.bs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.bs-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.bs-header h3 span {
+  color: #2563eb;
+}
+
+.bs-header div {
+  font-size: 13px;
+  color: #555;
+}
+
+.bs-close {
+  margin-left: 10px;
+  cursor: pointer;
+  color: #ef4444;
+  font-weight: bold;
+}
+
+/* ================= FORM ================= */
+.bs-form {
+  display: grid;
+  grid-template-columns: 150px 120px 1fr 160px;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bs-form input,
+.bs-form select {
+  padding: 7px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.bs-form input:disabled {
+  background: #f3f4f6;
+}
+
+/* ================= NARRATION ================= */
+.bs-narration {
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 5px;
+  border: 1px solid #d1d5db;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+/* ================= ADD BUTTON ================= */
+.bs-add-btn {
+  background: #10b981;
+  border: none;
+  color: white;
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.bs-add-btn:hover {
+  background: #059669;
+}
+
+/* ================= TABLE ================= */
+.bs-table {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bs-table-header {
+  background: #f9fafb;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bs-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bs-table th,
+.bs-table td {
+  padding: 8px 10px;
+  font-size: 13px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bs-table th {
+  background: #f3f4f6;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* ================= SUMMARY ================= */
+.bs-summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #f9fafb;
+  font-size: 13px;
+}
+
+.bs-summary div {
+  font-weight: 500;
+}
+
+.bs-summary b {
+  margin-left: 6px;
+}
+
+.bs-summary .balance b {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+/* ================= SUBMIT ================= */
+.bs-submit {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px;
+  background: #2563eb;
+  border: none;
+  color: white;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bs-submit:hover {
+  background: #1d4ed8;
+}

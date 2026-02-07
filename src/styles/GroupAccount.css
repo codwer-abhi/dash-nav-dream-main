@@ -1,0 +1,87 @@
+.ga-wrapper {
+  padding: 20px;
+}
+
+.ga-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.ga-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.ga-field label {
+  font-size: 13px;
+  color: #555;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.ga-field input,
+.ga-field select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.ga-submit {
+  margin-top: 15px;
+  padding: 8px 20px;
+  background: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ga-search {
+  margin: 10px 0;
+}
+
+.ga-search input {
+  padding: 6px;
+  border: 1px solid #ddd;
+}
+
+.ga-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.ga-table th,
+.ga-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.ga-table th {
+  background: #f7f7f7;
+  text-align: left;
+}
+
+.ga-edit {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 4px 10px;
+  margin-right: 5px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.ga-delete {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+}

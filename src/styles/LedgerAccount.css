@@ -1,0 +1,95 @@
+.ledger-wrapper {
+  padding: 20px;
+}
+
+.fade-in {
+  animation: fade 0.4s ease-in;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ledger-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.ledger-grid input,
+.ledger-grid select {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
+
+.balance-box {
+  display: flex;
+  gap: 5px;
+}
+
+.active-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ledger-btn {
+  margin-top: 15px;
+  padding: 8px 20px;
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.ledger-search {
+  margin: 15px 0;
+}
+
+.ledger-search input {
+  padding: 6px;
+  width: 250px;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger-table th {
+  background: #7d7fc4;
+  color: #fff;
+  padding: 8px;
+}
+
+.ledger-table td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.edit {
+  background: #2ecc71;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.delete {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+}

@@ -1,0 +1,160 @@
+/* ====== WRAPPER ====== */
+.rf-wrapper {
+  padding: 20px;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ====== CARD / FORM BOX ====== */
+.rf-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  margin-bottom: 35px;
+}
+
+/* ====== GRID ====== */
+.rf-grid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 40px;
+}
+
+.rf-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.rf-field.full {
+  width: 55%;
+}
+
+/* ====== LABEL ====== */
+.rf-field label {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+/* ====== INPUT ====== */
+.rf-field input[type="text"] {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #c8c8c8;
+  outline: none;
+  transition: 0.2s ease;
+  font-size: 15px;
+}
+
+.rf-field input[type="text"]:focus {
+  border-color: #5d6bd1;
+  box-shadow: 0 0 0 2px rgba(93, 107, 209, 0.2);
+}
+
+/* ====== RADIO SECTION ====== */
+.radio-box {
+  margin-left: 40px;
+}
+
+.rf-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rf-radio-group label {
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rf-radio-group input[type="radio"] {
+  width: 16px;
+  height: 16px;
+}
+
+/* ====== SUBMIT BUTTON ====== */
+.rf-submit {
+  margin-top: 25px;
+  background: #6c63ff;
+  color: white;
+  border: none;
+  padding: 10px 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.rf-submit:hover {
+  background: #5a55e0;
+}
+
+/* ====== TABLE ====== */
+.rf-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.rf-table thead {
+  background: #8893c7;
+  color: white;
+}
+
+.rf-table thead th {
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.rf-table tbody tr {
+  border-bottom: 1px solid #ebebeb;
+}
+
+.rf-table tbody td {
+  padding: 14px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ====== ACTION BUTTONS ====== */
+.rf-edit {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 10px;
+  font-size: 13px;
+}
+
+.rf-delete {
+  background: #e94141;
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.rf-edit:hover {
+  background: #3a953d;
+}
+
+.rf-delete:hover {
+  background: #d13030;
+}

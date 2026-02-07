@@ -1,0 +1,112 @@
+
+
+/* GuestStatus.css */
+.gs-wrapper {
+  width: 100%;
+  padding: 20px;
+  background: #f5f6ff;
+}
+
+.gs-form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 50%;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.submit-btn {
+  width: 120px;
+  margin-top: 10px;
+  padding: 10px;
+  background: #7c6cf1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.gs-search-box {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.gs-search-box input {
+  width: 20%;
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+}
+
+.gs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.gs-table th {
+  background: #8f96c3;
+  color: white;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.gs-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.edit-btn {
+  background: #4caf50;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: #f44336;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.pages button {
+  padding: 5px 10px;
+  border: 1px solid #aaa;
+  background: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.pages .active {
+  background: #7c6cf1;
+  color: white;
+}

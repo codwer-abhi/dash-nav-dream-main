@@ -1,0 +1,303 @@
+.room-status-wrapper {
+  padding: 20px;
+  width: 100%;
+  overflow-x: auto;
+  font-family: Arial, sans-serif;
+}
+
+.loading {
+  text-align: center;
+  font-size: 18px;
+  padding: 20px;
+}
+
+.rs-header-row {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.rs-room-col-title {
+  width: 150px;
+  font-weight: bold;
+}
+
+.rs-date-row {
+  display: flex;
+  gap: 2px;
+}
+
+.rs-date-box {
+  width: 80px;
+  padding: 5px;
+  text-align: center;
+  border-bottom: 2px solid #ccc;
+  font-size: 12px;
+}
+
+.rs-category-block {
+  margin-top: 20px;
+}
+
+.rs-category-title {
+  background: #efefef;
+  padding: 8px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.rs-room-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.rs-room-no {
+  width: 150px;
+  padding: 5px;
+  font-weight: 600;
+}
+
+.rs-room-grid {
+  display: flex;
+  gap: 2px;
+}
+
+.rs-cell {
+  width: 80px;
+  height: 30px;
+  border: 1px solid #ddd;
+  background: white;
+}
+
+.rs-booked {
+  background: #ff5c8a;
+  border-color: #ff2d6d;
+}
+/* ===================== SIDEBAR STYLING ===================== */
+
+.rs-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  height: 100%;
+  background: #7b4bda;            /* light purple tone */
+  color: #fff;                    /* white text */
+  padding: 25px;
+  box-shadow: -6px 0 25px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  animation: slideSidebar 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes slideSidebar {
+  from {
+    right: -400px;
+  }
+  to {
+    right: 0;
+  }
+}
+
+.rs-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.rs-sidebar-header h3 {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.rs-close-btn {
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.rs-close-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.rs-sidebar-content {
+  margin-top: 10px;
+  line-height: 1.8;
+  overflow-y: auto;
+}
+
+/* Content Labels */
+.rs-sidebar-content p {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.rs-sidebar-content b {
+  font-size: 15px;
+  color: #ffecec;
+}
+
+/* ===================== BOOKED CELL ===================== */
+
+.rs-booked {
+  background: #b57aff !important;    /* Soft lavender */
+  border-color: #8f4dff !important;
+  color: white;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.rs-guest-name {
+  font-size: 10px;
+  font-weight: bold;
+  animation: guestPulse 2.5s infinite;
+}
+
+@keyframes guestPulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.85; }
+  100% { opacity: 1; }
+}
+
+
+/* Room, grid, and table styles remain same */
+.rs-sidebar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 360px;
+  height: 100%;
+  background: #ffffff;
+  color: #111;
+  padding: 18px;
+  box-shadow: -6px 0 20px rgba(0,0,0,0.15);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  animation: sidebarIn 0.35s ease-out forwards;
+}
+
+@keyframes sidebarIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* HEADER */
+.rs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rs-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.rs-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.rs-close-btn {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* ACTIONS */
+.rs-actions {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.btn-primary {
+  background: #1e88e5;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.btn-outline {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+/* CARD */
+.rs-card {
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.rs-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+/* SUMMARY */
+.rs-summary {
+  margin-top: auto;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.rs-summary div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.rs-summary .balance b {
+  color: red;
+}
+.leader-crown {
+  margin-right: 4px;
+  animation: crownGlow 1.6s infinite ease-in-out;
+}
+
+@keyframes crownGlow {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px gold);
+  }
+  50% {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 6px gold);
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px gold);
+  }
+}
+/* 🟢 Bill Generated Room Box */
+.rs-booked.rs-bill-generated {
+  background: #4caf50 !important;   /* green */
+  border-color: #2e7d32 !important;
+  color: white;
+}

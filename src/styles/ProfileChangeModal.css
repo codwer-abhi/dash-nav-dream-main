@@ -1,0 +1,124 @@
+.pcm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.pcm-modal {
+  width: 900px;
+  background: #f9fafb;
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.pcm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pcm-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pcm-header span {
+  color: #2563eb;
+}
+
+.pcm-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.folio {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.pcm-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.upload-box {
+  height: 180px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: #374151;
+}
+
+.upload-box.small {
+  height: 120px;
+}
+
+.pcm-form .row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pcm-form input,
+.pcm-form select {
+  height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.signature {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.signature h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.sign-btn {
+  padding: 8px 16px;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.id-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}

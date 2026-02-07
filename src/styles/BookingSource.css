@@ -1,0 +1,90 @@
+.booking-wrapper {
+  padding: 20px;
+  background: #f5f7ff;
+}
+
+.booking-form {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group input {
+  width: 320px;
+  padding: 10px;
+  border: 1px solid #cacaca;
+  border-radius: 6px;
+}
+
+.radio-group .options {
+  display: flex;
+  gap: 25px;
+  margin-top: 5px;
+}
+
+.submit-btn {
+  background: #6b6bff;
+  color: white;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.table-section {
+  margin-top: 20px;
+}
+
+.search-box {
+  margin-bottom: 10px;
+}
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.booking-table th {
+  background: #7b84b0;
+  color: white;
+  padding: 10px;
+}
+
+.booking-table td {
+  padding: 10px;
+  background: rgb(255, 255, 255);
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.edit-btn {
+  background: #46c668;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  margin-right: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: #ff5c5c;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination {
+  margin-top: 15px;
+  color: #555;
+}

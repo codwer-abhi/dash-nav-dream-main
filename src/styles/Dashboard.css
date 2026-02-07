@@ -1,0 +1,318 @@
+/* =============== Base Container =============== */
+.dashboard-container {
+  padding: 24px;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #f9fafb, #ffffff, #f3f4f6);
+  font-family: Arial, sans-serif;
+  transition: all 0.5s ease;
+}
+
+/* =============== Header =============== */
+.dashboard-header h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.dashboard-header p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* =============== Stats Row =============== */
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* =============== Card =============== */
+.card {
+  flex: 1 1 230px;
+  background-color: #ffffff;
+  border-left: 4px solid;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.card-header {
+  padding: 10px 14px;
+  font-size: 11px;
+  color: #4b5563;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-content {
+  padding: 12px;
+}
+
+.card-value {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.card-sub {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+/* =============== Chart Card =============== */
+.chart-card {
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 12px;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+}
+
+.chart-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 500;
+  color: #374151;
+  font-size: 14px;
+}
+
+.chart-button {
+  background-color: #3B82F6;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.chart-button:hover {
+  background-color: #2563eb;
+}
+
+/* =============== Bottom Cards =============== */
+.bottom-card .card-content {
+  padding: 18px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.bottom-title {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.bottom-value {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.bottom-status {
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+/* =============== Circle Chart Styling =============== */
+.circle-chart {
+  flex: 1;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.circle-chart-inner {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle-center {
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.circle-center h4 {
+  font-size: 22px;
+  color: #4f46e5;
+  font-weight: 700;
+  margin: 0;
+}
+
+.circle-center p {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 2px 0 0;
+}
+
+/* =============== Chart Section Layout =============== */
+.chart-content {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.main-chart {
+  flex: 2;
+  height: 320px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 10px;
+}
+
+/* =============== RESPONSIVE DESIGN =============== */
+
+/* 📱 Small screens (Phones) */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+
+  .dashboard-header h2 {
+    font-size: 22px;
+  }
+
+  .stats-row {
+    flex-direction: column;
+  }
+
+  .card {
+    flex: 1 1 100%;
+  }
+
+  .chart-content {
+    flex-direction: column;
+  }
+
+  .main-chart {
+    height: 260px;
+    width: 100%;
+  }
+
+  .circle-chart {
+    height: 200px;
+  }
+
+  .circle-chart-inner {
+    width: 160px;
+    height: 160px;
+  }
+
+  .circle-center h4 {
+    font-size: 18px;
+  }
+
+  .circle-center p {
+    font-size: 11px;
+  }
+}
+
+/* 💻 Medium screens (Tablets) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .chart-content {
+    flex-direction: column;
+  }
+
+  .main-chart {
+    height: 300px;
+  }
+
+  .circle-chart-inner {
+    width: 180px;
+    height: 180px;
+  }
+
+  .card-value {
+    font-size: 24px;
+  }
+}
+
+/* 🖥️ Large Screens */
+@media (min-width: 1025px) {
+  .dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+}
+/* ---------- Info Table Styling ---------- */
+.info-table {
+    margin-top: 10px;
+  width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+}
+
+.info-header {
+  background-color: #78e08f; /* light green */
+  color: #fff;
+  text-align: center;
+  padding: 10px 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.info-table-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.info-left, .info-right {
+  flex: 1;
+  min-width: 300px;
+}
+
+.info-table-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table-content td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.info-table-content td:first-child {
+  font-weight: 600;
+  color: #374151;
+  width: 160px;
+}
+
+.info-table-content td:last-child {
+  color: #111827;
+}

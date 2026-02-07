@@ -1,0 +1,170 @@
+/* ===== Global Font ===== */
+.company-wrapper {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 8px;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1f2937;
+}
+
+/* ===== Title ===== */
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #111827;
+}
+
+/* ===== Form Grid ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 22px;
+  row-gap: 16px;
+  margin-bottom: 22px;
+}
+
+.grid .full {
+  grid-column: span 2;
+}
+
+/* ===== Labels ===== */
+label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* ===== Inputs & Select ===== */
+input,
+select {
+  width: 100%;
+  height: 38px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 400;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* ===== Radio Buttons ===== */
+.radio label {
+  font-weight: 500;
+}
+
+.radio div {
+  display: flex;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.radio input {
+  margin-right: 6px;
+  
+}
+
+/* ===== Opening Balance Table ===== */
+.opening-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  margin-bottom: 22px;
+  font-size: 13px;
+}
+
+.opening-table thead {
+  background: #f9fafb;
+}
+
+.opening-table th {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #374151;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.opening-table td {
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.opening-table input,
+.opening-table select {
+  height: 32px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+}
+
+/* ===== Submit Button ===== */
+.submit-btn {
+  background: #2563eb;
+  color: #ffffff;
+  padding: 9px 26px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #1d4ed8;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+/* ===== Action Buttons ===== */
+.opening-table button {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.opening-table button:first-child {
+  background: #16a34a;
+  color: #ffffff;
+  margin-right: 6px;
+}
+
+.opening-table button:last-child {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid .full {
+    grid-column: span 1;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+}
+.radio input[type="radio"] {
+  transform: scale(0.4);   /* default 1 hota hai */
+  margin-right: 6px;
+}

@@ -1,0 +1,92 @@
+.mc-wrapper {
+  padding: 20px;
+  background: #f5f6fb;
+  font-family: Inter, sans-serif;
+}
+
+/* FORM */
+.mc-form {
+  background: #fff;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid #e2e5f1;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.field label {
+  font-size: 13px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccd2e0;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.submit-btn {
+  margin-top: 16px;
+  background: #5b5bf7;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* TABLE */
+.mc-table {
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e2e5f1;
+  overflow: hidden;
+}
+
+.mc-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mc-table th {
+  background: #8a8fb9;
+  color: #fff;
+  font-size: 13px;
+  padding: 8px;
+}
+
+.mc-table td {
+  font-size: 13px;
+  padding: 8px;
+  text-align: center;
+}
+
+.mc-table tr:nth-child(even) {
+  background: #f4f5fa;
+}
+
+.edit {
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+
+.delete {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 3px;
+}

@@ -1,0 +1,72 @@
+.pm-wrapper {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.pm-form {
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 25px;
+}
+
+.pm-form .row {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 15px;
+}
+
+.pm-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.pm-form input,
+.pm-form select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.pm-form button {
+  background: #6c63ff;
+  color: #fff;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pm-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pm-table th {
+  background: #8f96c6;
+  color: #000;
+  padding: 10px;
+}
+
+.pm-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.pm-table .edit {
+  background: #6dd36d;
+  border: none;
+  padding: 5px 10px;
+  margin-right: 6px;
+  border-radius: 4px;
+}
+
+.pm-table .delete {
+  background: #ff5c5c;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  color: #fff;
+}

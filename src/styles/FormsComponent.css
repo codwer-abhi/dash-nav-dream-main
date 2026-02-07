@@ -1,0 +1,91 @@
+/* Wrapper */
+.tab-wrapper {
+  width: 100%;
+  margin: 0 auto;
+  font-family: "Inter", sans-serif;
+}
+
+/* Navbar Tabs */
+.tab-navbar {
+  display: flex;
+  gap: 6px;
+  background: #e7d9ff;
+  padding: 6px;
+  border-radius: 14px;
+}
+
+/* Tab Button */
+.tab-btn {
+  flex: 1;
+  padding: 12px 0;
+  background: #c29aff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.25s ease-in-out;
+}
+
+.tab-btn:hover {
+  background: #b283ff;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #51009d, #1d002e);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(81, 0, 157, 0.4);
+}
+
+/* Tab Inner Content */
+.tab-content {
+  margin-top: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* General Parameter GRID layout */
+.gp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Labels */
+.gp-grid label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Select & Input styling */
+.gp-grid select,
+.gp-grid input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d3ccef;
+  background: #faf7ff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.gp-grid select:focus,
+.gp-grid input:focus {
+  border-color: #7a3aff;
+  box-shadow: 0 0 6px rgba(122, 58, 255, 0.3);
+  background: #fff;
+}

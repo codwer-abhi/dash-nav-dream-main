@@ -1,0 +1,122 @@
+/* -------- MODAL OVERLAY -------- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* -------- MODAL BOX -------- */
+.modal-box {
+  background: #fff;
+  width: 750px;
+  max-width: 95%;
+  border-radius: 6px;
+  padding: 20px 22px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+/* -------- TITLE -------- */
+.modal-box h3 {
+  margin: 0 0 15px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 10px;
+}
+
+/* -------- TABLE -------- */
+.modal-box table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.modal-box thead th {
+  background: #f5f6fa;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.modal-box tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+/* -------- INPUTS -------- */
+.modal-box input[type="number"],
+.modal-box select {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.modal-box input[type="number"]:focus,
+.modal-box select:focus {
+  outline: none;
+  border-color: #6c63ff;
+}
+
+/* -------- ACTION BUTTONS -------- */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.modal-actions button {
+  min-width: 90px;
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+}
+
+/* Close Button */
+.modal-actions button:first-child {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.modal-actions button:first-child:hover {
+  background: #d2d2d2;
+}
+
+/* Save Button */
+.modal-actions button:last-child {
+  background: #6c63ff;
+  color: #fff;
+}
+
+.modal-actions button:last-child:hover {
+  background: #584fe0;
+}
+
+/* -------- ANIMATION -------- */
+@keyframes fadeIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

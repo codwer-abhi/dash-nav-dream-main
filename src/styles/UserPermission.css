@@ -1,0 +1,176 @@
+/* ================= ROOT ================= */
+.permission-wrapper {
+  padding: 20px;
+  background: #f4f6f9;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ================= TOP FILTERS ================= */
+.top-filters {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px 120px;
+  gap: 15px;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  margin-bottom: 15px;
+  animation: slideDown 0.4s ease;
+}
+
+.top-filters select,
+.top-filters input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #dcdcdc;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.top-filters select:focus,
+.top-filters input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79,70,229,0.15);
+}
+
+.top-filters button {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.top-filters button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(79,70,229,0.3);
+}
+
+.top-filters button:disabled {
+  background: #c7c7c7;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ================= BULK ACTIONS ================= */
+.bulk-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  animation: fadeIn 0.4s ease;
+}
+
+.bulk-actions button {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: none;
+  background: #e5e7eb;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.bulk-actions button:hover {
+  background: #d1d5db;
+  transform: translateY(-1px);
+}
+
+/* ================= TABLE ================= */
+.permission-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  animation: fadeUp 0.4s ease;
+}
+
+.permission-table thead {
+  background: #f3f4f6;
+}
+
+.permission-table th,
+.permission-table td {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.permission-table th {
+  font-weight: 600;
+  color: #374151;
+}
+
+.permission-table td {
+  color: #4b5563;
+}
+
+.permission-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.permission-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ================= CHECKBOX ================= */
+.permission-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #4f46e5;
+  transition: transform 0.15s ease;
+}
+
+.permission-table input[type="checkbox"]:hover {
+  transform: scale(1.1);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .top-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .bulk-actions {
+    flex-wrap: wrap;
+  }
+
+  .permission-table {
+    font-size: 13px;
+  }
+}
