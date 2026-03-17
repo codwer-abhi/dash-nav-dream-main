@@ -1,101 +1,203 @@
 import React, { useEffect, useState } from "react";
 import "../styles/VoucherFormula.css";
 import { useAuth } from "./authcontext";
-import API_URL from "../utils/apiUrl.jsx";
-/* ---------- DEFAULT ROW STRUCTURE ---------- */
-const createRow = () => ({
-  name: "",
-  displayName: "",
-  formula: "",
-  pna: "A",
-  value: "0.000",
-  bold: "Yes",
-  revenue: "",
-  am: "Manual"
-});
 
 export default function VoucherFormula() {
   const { auth } = useAuth();
 
-  /* ---------- STATES ---------- */
-  const [voucherTypes, setVoucherTypes] = useState([]);
   const [voucherType, setVoucherType] = useState("");
   const [applyDate, setApplyDate] = useState("");
-
+  const [voucherOptions, setVoucherOptions] = useState([]);
   const [rows, setRows] = useState([]);
-  const [taxList, setTaxList] = useState([]);
-  const [voucherList, setVoucherList] = useState([]);
+  const [list, setList] = useState([]);
+  const [editId, setEditId] = useState(null);
 
-  /* ---------- FETCH VOUCHER TYPES (OUTLET) ---------- */
-useEffect(() => {
-  fetch(`${API_URL}/outlet`, {
-    headers: { Authorization: auth.token }
-  })
-    .then(res => res.json())
-    .then(data => {
-      const list = data.data || [];
-      setVoucherTypes(list);
-    });
-}, []);
+  /* ================= FETCH OUTLET DROPDOWN ================= */
+  const fetchVoucherOptions = async () => {
+    try {
+      const res = await fetch("http://localhost:4000/outlet/", {
+        headers: { Authorization: `Bearer ${auth.token}` },
+      });
+      const data = await res.json();
+      setVoucherOptions(data.data || []);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
-console.log(voucherType);
+  /* ================= FETCH ALL LIST ================= */
+  const fetchList = async () => {
+    try {
+      const res = await fetch("http://localhost:4000/voucher-formula/", {
+        headers: { Authorization: `Bearer ${auth.token}` },
+      });
+      const data = await res.json();
+      setList(data.data || []);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
-  /* ---------- FETCH TAX MASTER ---------- */
+  /* ================= AUTO LOAD ON VOUCHER SELECT ================= */
+ useEffect(() => {
+  if (!voucherType) {
+    setRows([]);
+    setApplyDate("");
+    setEditId(null);
+    return;
+  }
+
+  const fetchVoucherData = async () => {
+    try {
+      const res = await fetch(
+        "http://localhost:4000/voucher-formula/",
+        {
+          headers: { Authorization: `Bearer ${auth.token}` },
+        }
+      );
+
+      const data = await res.json();
+
+      if (data.data && data.data.length > 0) {
+
+        // 🔥 filter by selected voucherType id
+        const selectedVoucher = data.data.find(
+          (item) => item.voucherType?._id === voucherType
+        );
+
+        if (selectedVoucher) {
+          setEditId(selectedVoucher._id);
+          setApplyDate(selectedVoucher.applyDate?.split("T")[0]);
+          setRows(selectedVoucher.rows || []);
+        } else {
+          // agar us voucher ka data nahi mila
+          setEditId(null);
+          setApplyDate("");
+          setRows([]);
+        }
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  fetchVoucherData();
+}, [voucherType, auth.token]);
+
   useEffect(() => {
-    fetch(`${API_URL}/tax-master/list`, {
-      headers: { Authorization: auth.token }
-    })
-      .then(res => res.json())
-      .then(data => setTaxList(data.data || []));
-  }, []);
+    if (auth?.token) {
+      fetchVoucherOptions();
+      fetchList();
+    }
+  }, [auth?.token]);
 
- z
+  /* ================= ADD ROW ================= */
+  const addRow = () => {
+    setRows([
+      ...rows,
+      {
+        sn: rows.length + 1,
+        name: "",
+        displayName: "",
+        calcFormula: "",
+        pna: "A",
+        value: 0,
+        bold: true,
+        revenueCharge: "",
+        am: "Manual",
+      },
+    ]);
+  };
 
-
-  /* ---------- ROW HANDLERS ---------- */
   const handleRowChange = (index, field, value) => {
     const updated = [...rows];
     updated[index][field] = value;
     setRows(updated);
   };
 
-  const addRow = () => setRows([...rows, createRow()]);
-  const removeRow = (i) => setRows(rows.filter((_, idx) => idx !== i));
+  /* ================= SUBMIT ================= */
+  const handleSubmit = async () => {
+    if (!voucherType || !applyDate || rows.length === 0) {
+      alert("All fields required");
+      return;
+    }
 
-  /* ---------- SUBMIT ---------- */
-  const handleSubmit = () => {
     const payload = {
       voucherType,
       applyDate,
-      rows
+      rows: rows.map((row, index) => ({
+        sn: index + 1,
+        name: row.name,
+        displayName: row.displayName,
+        calcFormula: row.calcFormula,
+        pna: row.pna,
+        value: Number(row.value),
+        bold: row.bold,
+        revenueCharge: row.revenueCharge,
+        am: row.am,
+      })),
     };
 
-    console.log("SUBMIT DATA:", payload);
-    alert("Voucher Formula Saved (check console)");
+    try {
+      const url = editId
+        ? `http://localhost:4000/voucher-formula/update/${editId}`
+        : "http://localhost:4000/voucher-formula/create";
+
+      const method = editId ? "PUT" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${auth.token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        alert(data.message);
+        fetchList();
+      } else {
+        alert(data.message);
+      }
+    } catch (err) {
+      console.log(err);
+    }
   };
 
-  /* ---------- JSX ---------- */
-  return (
-    <div className="vf-wrapper">
+  /* ================= MANUAL EDIT ================= */
+  const startEdit = (item) => {
+    setEditId(item._id);
+    setVoucherType(item.voucherType?._id);
+    setApplyDate(item.applyDate?.split("T")[0]);
+    setRows(item.rows || []);
+  };
 
-      {/* ===== HEADER ===== */}
-      <div className="vf-header">
+  return (
+    <div className="ap-wrapper">
+      <h2>Voucher Formula Setup</h2>
+
+      {/* TOP SECTION */}
+      <div className="ap-top">
         <div>
           <label>Voucher Type</label>
           <select
             value={voucherType}
             onChange={(e) => setVoucherType(e.target.value)}
           >
-            {voucherTypes.map(v => (
-              <option key={v._id} value={v.shortName}>
-                {v.shortName}
+            <option value="">Select</option>
+            {voucherOptions.map((opt) => (
+              <option key={opt._id} value={opt._id}>
+                {opt.outletName}
               </option>
             ))}
           </select>
         </div>
 
         <div>
-          <label>Applicable From</label>
+          <label>Apply Date</label>
           <input
             type="date"
             value={applyDate}
@@ -104,8 +206,8 @@ console.log(voucherType);
         </div>
       </div>
 
-      {/* ===== FORM TABLE ===== */}
-      <table className="vf-table">
+      {/* MAIN TABLE */}
+      <table className="ap-table">
         <thead>
           <tr>
             <th>Sn</th>
@@ -117,46 +219,37 @@ console.log(voucherType);
             <th>Bold</th>
             <th>Revenue Charge</th>
             <th>A/M</th>
-            <th></th>
           </tr>
         </thead>
 
         <tbody>
-          {rows.map((row, i) => (
-            <tr key={i}>
-              <td>{i + 1}</td>
-
-              {/* NAME FROM TAX MASTER */}
-              <td>
-                <select
-                  value={row.name}
-                  onChange={(e) =>
-                    handleRowChange(i, "name", e.target.value)
-                  }
-                >
-                  <option value="">Select</option>
-                  {taxList.map(t => (
-                    <option key={t._id} value={t.taxName}>
-                      {t.taxName}
-                    </option>
-                  ))}
-                </select>
-              </td>
+          {rows.map((row, index) => (
+            <tr key={index}>
+              <td>{index + 1}</td>
 
               <td>
                 <input
-                  value={row.displayName}
+                  value={row.name}
                   onChange={(e) =>
-                    handleRowChange(i, "displayName", e.target.value)
+                    handleRowChange(index, "name", e.target.value)
                   }
                 />
               </td>
 
               <td>
                 <input
-                  value={row.formula}
+                  value={row.displayName}
                   onChange={(e) =>
-                    handleRowChange(i, "formula", e.target.value)
+                    handleRowChange(index, "displayName", e.target.value)
+                  }
+                />
+              </td>
+
+              <td>
+                <input
+                  value={row.calcFormula}
+                  onChange={(e) =>
+                    handleRowChange(index, "calcFormula", e.target.value)
                   }
                 />
               </td>
@@ -165,23 +258,29 @@ console.log(voucherType);
                 <select
                   value={row.pna}
                   onChange={(e) =>
-                    handleRowChange(i, "pna", e.target.value)
+                    handleRowChange(index, "pna", e.target.value)
                   }
                 >
-                  <option>A</option>
-                  <option>P</option>
+                  <option value="A">A</option>
+                  <option value="P">P</option>
                 </select>
               </td>
 
               <td>
-                <input value={row.value} readOnly />
+                <input
+                  type="number"
+                  value={row.value}
+                  onChange={(e) =>
+                    handleRowChange(index, "value", e.target.value)
+                  }
+                />
               </td>
 
               <td>
                 <select
-                  value={row.bold}
+                  value={row.bold ? "Yes" : "No"}
                   onChange={(e) =>
-                    handleRowChange(i, "bold", e.target.value)
+                    handleRowChange(index, "bold", e.target.value === "Yes")
                   }
                 >
                   <option>Yes</option>
@@ -189,76 +288,63 @@ console.log(voucherType);
                 </select>
               </td>
 
-              {/* REVENUE FROM TAX MASTER */}
               <td>
-                <select
-                  value={row.revenue}
+                <input
+                  value={row.revenueCharge}
                   onChange={(e) =>
-                    handleRowChange(i, "revenue", e.target.value)
+                    handleRowChange(index, "revenueCharge", e.target.value)
                   }
-                >
-                  <option value="">Select</option>
-                  {taxList.map(t => (
-                    <option key={t._id} value={t.sundryName?._id}>
-                      {t.sundryName?.sundryName}
-                    </option>
-                  ))}
-                </select>
+                />
               </td>
 
               <td>
                 <select
                   value={row.am}
                   onChange={(e) =>
-                    handleRowChange(i, "am", e.target.value)
+                    handleRowChange(index, "am", e.target.value)
                   }
                 >
                   <option>Manual</option>
                   <option>Auto</option>
                 </select>
               </td>
-
-              <td>
-                <button onClick={() => removeRow(i)}>✖</button>
-              </td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      <button onClick={addRow}>Add Row</button>
-      <button onClick={handleSubmit}>Submit</button>
+      <button className="add-btn" onClick={addRow}>
+        Add Row
+      </button>
 
-      {/* ===== LIST TABLE ===== */}
-      <div className="vf-list">
-        <table>
-          <thead>
-            <tr>
-              <th>Sn</th>
-              <th>Voucher</th>
-              <th>Apply Date</th>
-              <th>Action</th>
+      <button className="submit-btn" onClick={handleSubmit}>
+        {editId ? "Update" : "Submit"}
+      </button>
+
+      {/* LIST TABLE */}
+      <table className="ap-list-table">
+        <thead>
+          <tr>
+            <th>Sn</th>
+            <th>Voucher Type</th>
+            <th>Apply Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {list.map((item, index) => (
+            <tr key={item._id}>
+              <td>{index + 1}</td>
+              <td>{item.voucherType?.outletName}</td>
+              <td>{item.applyDate?.split("T")[0]}</td>
+              <td>
+                <button onClick={() => startEdit(item)}>Edit</button>
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {voucherList.length ? (
-              voucherList.map((v, i) => (
-                <tr key={v._id}>
-                  <td>{i + 1}</td>
-                  <td>{v.voucherType}</td>
-                  <td>{v.applyDate}</td>
-                  <td><button>Edit</button></td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan="4">No records</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

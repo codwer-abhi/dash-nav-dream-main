@@ -21,7 +21,7 @@ export default function ItemMaster() {
   /* ================= FETCH ITEMS ================= */
   const fetchItems = async () => {
     try {
-      const res = await fetch(`${API_URL}/item/list`, {
+      const res = await fetch(`${API_URL}/item`, {
         headers: { Authorization: auth.token }
       });
       const data = await res.json();

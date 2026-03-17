@@ -4,6 +4,7 @@ import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
 export default function MenuCategory() {
   const { auth } = useAuth(); // 🔐 token from context
+console.log(auth.token);
 
   const [loading, setLoading] = useState(true);
   const [list, setList] = useState([]);
@@ -61,31 +62,37 @@ useEffect(() => {
 
   /* ================= CREATE ================= */
   const handleSubmit = async () => {
-    if (!formData.categoryName) return alert("Category name required");
+  if (!formData.categoryName) return alert("Category name required");
 
-    try {
-      const res = await fetch(`${API_URL}/menu-category/create`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: auth.token
-        },
-        body: JSON.stringify(formData)
-      });
-
-      const data = await res.json();
-      if (res.ok) {
-        alert("Category created");
-        resetForm();
-        fetchList();
-      } else {
-        alert(data.message);
-      }
-    } catch (err) {
-      console.log(err);
-    }
+  const payload = {
+    ...formData,
+    hotelId: auth.user._id,
+    hotelCode: auth.user.hotelCode
   };
 
+  try {
+    const res = await fetch(`${API_URL}/menu-category/create`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: auth.token
+      },
+      body: JSON.stringify(payload)
+    });
+   
+    const data = await res.json();
+
+    if (res.ok) {
+      alert("Category created");
+      resetForm();
+      fetchList();
+    } else {
+      alert(data.message);
+    }
+  } catch (err) {
+    console.log(err);
+  }
+};
   /* ================= EDIT ================= */
   const startEdit = (row) => {
     setEditMode(true);

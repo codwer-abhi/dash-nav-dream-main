@@ -52,6 +52,10 @@ import ItemMaster from "./components/ItemMaster";
 import ItemGroupMaster from "./components/ItemGroupMaster";
 import MenuCategoryMaster from "./components/MenuCategory";
 import MenuItemMaster from "./components/MenuItem";
+import MealTimeRegister from "./components/MealTimeRegister";
+import NCTypeMaster from "./components/NcTypeRegister";
+import ParameterTabs from "./components/ParameterTabs";
+import RewardPointsMaster from "./components/RewardPointsMaster";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -94,6 +98,10 @@ const App = () => (
           <Route path="/main-setup/outlet-setup/menu-category-master" element={<ProtectedRoute><DashboardLayout><MenuCategoryMaster /></DashboardLayout></ProtectedRoute>} />
           <Route path="/main-setup/outlet-setup/item-group-master" element={<ProtectedRoute><DashboardLayout><ItemGroupMaster /></DashboardLayout></ProtectedRoute>} />
           <Route path="/main-setup/outlet-setup/menu-item-master" element={<ProtectedRoute><DashboardLayout><MenuItemMaster /></DashboardLayout></ProtectedRoute>} />
+          <Route path="/main-setup/outlet-setup/meal-time-register" element={<ProtectedRoute><DashboardLayout><MealTimeRegister /></DashboardLayout></ProtectedRoute>} />
+          <Route path="/main-setup/outlet-setup/nc-type-master" element={<ProtectedRoute><DashboardLayout><NCTypeMaster /></DashboardLayout></ProtectedRoute>} />
+          <Route path="/main-setup/outlet-setup/reward-points" element={<ProtectedRoute><DashboardLayout><RewardPointsMaster /></DashboardLayout></ProtectedRoute>} />
+          <Route path="/main-setup/outlet-setup/parameter-setup" element={<ProtectedRoute><DashboardLayout><ParameterTabs /></DashboardLayout></ProtectedRoute>} />
           <Route path="/finance/master/group-account" element={<ProtectedRoute><DashboardLayout><GroupAccount /></DashboardLayout></ProtectedRoute>} />
           <Route path="/finance/master/ledger-account" element={<ProtectedRoute><DashboardLayout><LedgerAccount /></DashboardLayout></ProtectedRoute>} />
           <Route path="/main-setup/front-office/room-master" element={<ProtectedRoute><DashboardLayout><RoomMaster /></DashboardLayout></ProtectedRoute>} />

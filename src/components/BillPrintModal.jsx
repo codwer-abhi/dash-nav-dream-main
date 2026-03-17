@@ -175,7 +175,17 @@ useEffect(() => {
 
 }, [booking?._id, auth?.token]);
 console.log("bill number",billNo);
+const handlePrint = () => {
 
+  const roomRentCharge = charges.find(c => c.source === "ROOM_RENT");
+
+  if (!roomRentCharge) {
+    alert("⚠ Charge posting not done. Please run Night Audit Charge Posting first.");
+    return;
+  }
+
+  window.print();
+};
   return (
     <div className="bill-overlay">
       <div className="bill-container">
@@ -211,7 +221,7 @@ console.log("bill number",billNo);
             </tbody>
           </table>
 
-     <button onClick={() => window.print()}>
+  <button onClick={handlePrint}>
   🖨 Bill Print
 </button>
 

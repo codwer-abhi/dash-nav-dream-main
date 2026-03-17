@@ -6,6 +6,7 @@ import AdvanceChargeModal from "./AdvanceChargeModal";
 import BillPrintingSetup from "./BillPrintModal";
 import BillSettleModal from "./BillSettleModal";
 import API_URL from "../utils/apiUrl.jsx";
+import GuestLedgerModal from "./GuestLedgerModal";
 export default function RoomStatus() {
   const { auth } = useAuth();
 
@@ -20,23 +21,47 @@ const [open, setOpen] = useState(false);
 const [openAdvance, setOpenAdvance] = useState(false);
 const [openBill, setOpenBill] = useState(false);
 const [openSettle, setOpenSettle] = useState(false);
-
-  const [startDate] = useState(new Date());
+const [openLedger, setOpenLedger] = useState(false);
+  const [startDate, setStartDate] = useState(null);
   const daysToShow = 12;
 const isBillGenerated = selectedBooking?.billGenerated === true;
+useEffect(() => {
+  const loadBusinessDate = async () => {
+    try {
+      const res = await fetch(`${API_URL}/night-audit/business-date`, {
+        headers: {
+          Authorization: auth.token
+        }
+      });
 
-  // ---------- DATE RANGE ----------
-  const generateDates = () => {
-    const arr = [];
-    for (let i = 0; i < daysToShow; i++) {
-      const d = new Date(startDate);
-      d.setDate(startDate.getDate() + i);
-      arr.push(d);
+      const data = await res.json();
+
+      if (res.ok && data.businessDate) {
+        setStartDate(new Date(data.businessDate));
+      }
+    } catch (err) {
+      console.error("Business date fetch error", err);
     }
-    return arr;
   };
-  const dates = generateDates();
 
+  if (auth?.token) {
+    loadBusinessDate();
+  }
+}, [auth.token]);
+  // ---------- DATE RANGE ----------
+ const generateDates = () => {
+  if (!startDate) return [];
+
+  const arr = [];
+  for (let i = 0; i < daysToShow; i++) {
+    const d = new Date(startDate);
+    d.setDate(startDate.getDate() + i);
+    arr.push(d);
+  }
+  return arr;
+};
+
+const dates = generateDates();
   // ---------- FETCH ROOM MASTER ----------
   const fetchRooms = async () => {
     try {
@@ -206,6 +231,8 @@ const handleBillCancel = async () => {
     if (value === "generate-invoice") setOpenBill(true);
     if (value === "bill-cancel") handleBillCancel();
     if (value === "bill-settle") setOpenSettle(true);
+    if (value === "guest-ledger") setOpenLedger(true); // 👈 ADD
+
     e.target.value = "";
   }}
 >
@@ -219,6 +246,7 @@ const handleBillCancel = async () => {
       <option value="check-out">Check Out</option>
       <option value="extend-stay">Extend Stay</option>
       <option value="generate-invoice">Print / Generate Bill</option>
+      <option value="guest-ledger">Guest Ledger</option>
     </>
   )}
 
@@ -227,6 +255,7 @@ const handleBillCancel = async () => {
     <>
       <option value="guest-ledger">Guest Ledger</option>
       <option value="bill-cancel">Bill Cancel</option>
+      <option value="generate-invoice">Print / Generate Bill</option>
       <option value="bill-settle">Bill Settle</option>
     </>
   )}
@@ -306,7 +335,7 @@ const handleBillCancel = async () => {
   </div>
 )}
 
-      {loading ? (
+      {loading || !startDate ? (
         <div className="loading">Loading...</div>
       ) : (
         <>
@@ -354,7 +383,13 @@ const handleBillCancel = async () => {
     }}
   />
 )}
-
+{openLedger && selectedBooking && (
+  <GuestLedgerModal
+    isOpen={openLedger}
+    onClose={() => setOpenLedger(false)}
+    booking={selectedBooking}
+  />
+)}
 
 
           {/* CATEGORY + ROOMS */}

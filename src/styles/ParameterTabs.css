@@ -1,0 +1,64 @@
+.parameter-wrapper{
+width:100%;
+background:#f6f6f6;
+border-radius:8px;
+padding:20px;
+}
+
+/* navbar */
+
+.parameter-navbar{
+display:flex;
+border-radius:8px;
+overflow:hidden;
+background:linear-gradient(90deg,#7a5af8,#9a6ffb);
+}
+
+/* button */
+
+.parameter-btn{
+flex:1;
+padding:14px;
+border:none;
+background:transparent;
+color:white;
+font-weight:500;
+cursor:pointer;
+font-size:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+transition:0.3s;
+}
+
+/* active tab */
+
+.parameter-btn.active{
+background:linear-gradient(90deg,#2b0a3d,#000);
+color:white;
+font-weight:600;
+}
+
+/* hover */
+
+.parameter-btn:hover{
+opacity:0.9;
+}
+
+/* check icon */
+
+.check-icon{
+color:#00ff7f;
+font-size:14px;
+}
+
+/* content */
+
+.parameter-content{
+background:white;
+padding:25px;
+border-radius:6px;
+margin-top:15px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}

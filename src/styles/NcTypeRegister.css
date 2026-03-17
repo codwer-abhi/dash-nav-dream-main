@@ -1,0 +1,113 @@
+.nc-wrapper{
+width:100%;
+padding:20px;
+font-family:Arial;
+}
+
+/* FORM */
+
+.nc-form-card{
+display:flex;
+gap:20px;
+align-items:end;
+background:#f4f4f4;
+padding:20px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.field{
+display:flex;
+flex-direction:column;
+flex:1;
+}
+
+.field label{
+font-size:14px;
+margin-bottom:6px;
+color:#555;
+}
+
+.field input{
+padding:8px 10px;
+border:1px solid #ccc;
+border-radius:4px;
+font-size:14px;
+}
+
+.submit-btn{
+background:#6c63ff;
+color:white;
+border:none;
+padding:9px 20px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.submit-btn:hover{
+background:#554ee0;
+}
+
+/* TABLE */
+
+.nc-table-card{
+background:white;
+border-radius:8px;
+overflow:hidden;
+border:1px solid #ddd;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+thead{
+background:#8a8fb5;
+color:white;
+}
+
+thead th{
+padding:12px;
+text-align:center;
+}
+
+tbody td{
+padding:12px;
+text-align:center;
+border-top:1px solid #eee;
+}
+
+.actions{
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+/* BUTTONS */
+
+.edit{
+background:#4caf50;
+color:white;
+border:none;
+padding:6px 14px;
+border-radius:4px;
+cursor:pointer;
+}
+
+.delete{
+background:#f44336;
+color:white;
+border:none;
+padding:6px 14px;
+border-radius:4px;
+cursor:pointer;
+}
+
+.edit:hover{
+background:#3e9443;
+}
+
+.delete:hover{
+background:#d32f2f;
+}

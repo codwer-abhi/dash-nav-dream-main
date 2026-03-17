@@ -23,7 +23,7 @@ export default function ItemGroupMaster() {
   /* ================= FETCH OUTLETS ================= */
   const fetchOutlets = async () => {
     try {
-      const res = await fetch(`${API_URL}/outlet/list`, {
+      const res = await fetch(`${API_URL}/outlet`, {
         headers: { Authorization: auth.token }
       });
       const data = await res.json();
