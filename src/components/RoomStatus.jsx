@@ -23,8 +23,9 @@ const [openBill, setOpenBill] = useState(false);
 const [openSettle, setOpenSettle] = useState(false);
 const [openLedger, setOpenLedger] = useState(false);
   const [startDate, setStartDate] = useState(null);
+  const [plans, setPlans] = useState([]);
   const daysToShow = 12;
-const isBillGenerated = selectedBooking?.billGenerated === true;
+const isBillGenerated = selectedBooking?.billGenerated || false;
 useEffect(() => {
   const loadBusinessDate = async () => {
     try {
@@ -255,7 +256,6 @@ const handleBillCancel = async () => {
     <>
       <option value="guest-ledger">Guest Ledger</option>
       <option value="bill-cancel">Bill Cancel</option>
-      <option value="generate-invoice">Print / Generate Bill</option>
       <option value="bill-settle">Bill Settle</option>
     </>
   )}

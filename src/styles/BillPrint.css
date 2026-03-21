@@ -380,3 +380,56 @@ body {
   display: block;
   margin-bottom: 4px;
 }
+/* ================= CHARGE POSTING WARNING ================= */
+
+.bill-container h3 {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 20px;
+  color: #c40000;
+}
+
+.bill-container p {
+  text-align: center;
+  margin: 12px 40px;
+  font-size: 14px;
+  color: #444;
+}
+
+/* Buttons wrapper */
+.bill-container .warning-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0 30px;
+}
+
+/* Go to charge posting button */
+.bill-container .go-charge-btn {
+  background: #c40000;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.bill-container .go-charge-btn:hover {
+  background: #a80000;
+}
+
+/* OK button */
+.bill-container .ok-btn {
+  background: #555;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.bill-container .ok-btn:hover {
+  background: #333;
+}

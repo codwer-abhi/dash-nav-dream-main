@@ -47,7 +47,12 @@ const [form, setForm] = useState({
   const balance = Number(
   (totalAmount - paidAmount - settledAmount).toFixed(2)
 );
-
+useEffect(() => {
+  setForm(prev => ({
+    ...prev,
+    amount: balance > 0 ? balance : ""
+  }));
+}, [balance]);
 
   // ================= ADD ROW =================
   const addRow = () => {
@@ -139,12 +144,11 @@ console.log("booking data",booking._id);
     const id = e.target.value;
     const payment = paymentMasters.find(p => p._id === id);
 
-    setForm({
-      ...form,
-      chargePayment: id,
-      chargePaymentName: payment?.paymentName || "",
-      amount: payment?.amount || ""   // agar auto amount chahiye
-    });
+setForm({
+  ...form,
+  chargePayment: id,
+  chargePaymentName: payment?.paymentName || ""
+});
   }}
 >
   <option value="">Select</option>
@@ -156,12 +160,12 @@ console.log("booking data",booking._id);
 </select>
 
 
-          <input
-            type="number"
-            placeholder="Enter Amt."
-            value={form.amount}
-            onChange={e => setForm({ ...form, amount: e.target.value })}
-          />
+<input
+  type="number"
+  placeholder="Enter Amt."
+  value={form.amount}
+  onChange={e => setForm({ ...form, amount: e.target.value })}
+/>
         </div>
 
         <input

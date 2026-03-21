@@ -7,18 +7,81 @@ export default function BillPrintModal({ booking, onClose }) {
 const [stateName, setStateName] = useState("");
 const [countryName, setCountryName] = useState("");
 const [billNo, setBillNo] = useState("");
-
+const [isPrintMode, setIsPrintMode] = useState(false);
 const { auth } = useAuth();
-
+useEffect(() => {
+  setBillNo("");
+  setIsPrintMode(false);
+}, [booking]);
 const [company, setCompany] = useState(null);
 const [bookingSource, setBookingSource] = useState("");
 const [businessSource, setBusinessSource] = useState("");
-
+const [chargePosted, setChargePosted] = useState(false);
 const [roomDetails, setRoomDetails] = useState(null);
+const finalBillNo = billNo || booking?.billNo || "-";
+const handleChargePost = async () => {
+  try {
+    const res = await fetch(
+      `${API_URL}/charge-posting/post-charge/${booking.folioNo}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: auth.token
+        }
+      }
+    );
 
+    const data = await res.json();
+
+    alert(data.message);
+
+    // ❌ REMOVE THIS BLOCK
+    // generate-bill call hata diya
+
+    // 🔥 only charge status update
+if (data.success) {
+  alert("Charge Posted Successfully");
+
+  // 🔥 FULL PAGE REFRESH
+  window.location.reload();
+}
+  } catch (err) {
+    console.error(err);
+  }
+};
   if (!booking) return null;
 console.log("booking data",booking);
+// ❌ Charge posting check
+if (!booking.postedCharges?.some(c => c.source === "ROOM_RENT")) {
+  return (
+    <div className="bill-overlay">
+      <div className="bill-container">
+        <h3>⚠ Charge Posting Required</h3>
+        <p>
+          Bill cannot be generated because charge posting has not been done.
+        </p>
 
+        <div className="warning-actions">
+
+          <button
+            className="go-charge-btn"
+            onClick={handleChargePost}
+          >
+            Charge Post
+          </button>
+
+          <button
+            className="ok-btn"
+            onClick={onClose}
+          >
+            OK
+          </button>
+
+        </div>
+      </div>
+    </div>
+  );
+}
   const charges = booking.postedCharges || [];
 
   const roomRent = charges.find(c => c.source === "ROOM_RENT");
@@ -148,45 +211,66 @@ useEffect(() => {
 }, [booking, auth.token]);
 
 
-   
+ useEffect(() => {
 
-useEffect(() => {
-  if (!booking?._id || !auth?.token) return;
+  if (!booking?.postedCharges) {
+    setChargePosted(false);
+    return;
+  }
 
-  fetch(
-    `${API_URL}/checkin/generate-bill/${booking._id}`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: auth.token
-      }
-    }
-  )
-    .then(res => res.json())
-    .then(data => {
-      console.log("data is",data);
-      
-      setBillNo(data.billNo);
-     // 🔥 backend se aaya hua
-    })
-    .catch(err => {
-      console.error("Bill generate error", err);
-    });
+  const roomRentPosted = booking.postedCharges.some(
+    c => c.source === "ROOM_RENT"
+  );
 
-}, [booking?._id, auth?.token]);
-console.log("bill number",billNo);
-const handlePrint = () => {
+  setChargePosted(roomRentPosted);
+
+}, [booking]);
+// 🔥 BILL NO FETCH FROM BACKEND
+// ✅ NEW (FINAL)
+
+
+const handlePrint = async () => {
 
   const roomRentCharge = charges.find(c => c.source === "ROOM_RENT");
 
   if (!roomRentCharge) {
-    alert("⚠ Charge posting not done. Please run Night Audit Charge Posting first.");
+    alert("⚠ Charge posting not done.");
     return;
   }
 
-  window.print();
+  try {
+  const res = await fetch(
+  `${API_URL}/checkin/generate-bill/${booking._id}`,
+  {
+    method: "POST",
+    headers: {
+      Authorization: auth.token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      fromPrint: true   // ✅ ADD THIS
+    })
+  }
+);
+    const data = await res.json();
+
+    if (data.billNo) {
+      setBillNo(data.billNo);
+    }
+
+    // 🔥 PRINT MODE ENABLE
+    setIsPrintMode(true);
+
+    // 🔥 trigger browser print
+    setTimeout(() => {
+      window.print();
+    }, 300);
+
+  } catch (err) {
+    console.error(err);
+  }
 };
-  return (
+return (
     <div className="bill-overlay">
       <div className="bill-container">
 
@@ -228,7 +312,8 @@ const handlePrint = () => {
         </div>
 
         {/* ================= PRINT VIEW (IMAGE 2) ================= */}
-<div className="print-only invoice">
+{isPrintMode && (
+  <div className="print-only invoice">
 
   {/* ================= HEADER ================= */}
   <div className="inv-top">
@@ -257,7 +342,7 @@ const handlePrint = () => {
 
       <tr>
         <td>Bill No.</td>
-<td>{billNo || "-"}</td>
+<td>{finalBillNo}</td>
 
         <td>G.R.C No.</td><td>{booking.folioNo}</td>
         <td>Room No.</td><td>{roomDetails?.roomNo || "-"}</td>
@@ -367,9 +452,10 @@ const handlePrint = () => {
   </div>
 
 </div>
-
+)}
 
       </div>
+
     </div>
   );
 }
