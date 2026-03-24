@@ -22,7 +22,7 @@ export function DashboardLayout({ children }) {
               <SidebarTrigger>
                 <Menu className="h-5 w-5" />
               </SidebarTrigger>
-              <h1 className="text-xl font-semibold text-foreground">Analysis Demonstration Package (103) 2025-26</h1>
+              <h1 className="text-xl font-semibold text-foreground">Axis IT Solution</h1>
             </div>
             <div className="flex items-center gap-2">
               <DropdownMenu>

@@ -362,10 +362,10 @@ useEffect(() => {
 
   // ---------------- UI ----------------
   return (
-    <div className="checkin-container">
+    <div className="checkin-containera">
       {/* Top Section */}
-      <div className="top-section">
-        <div className="field">
+      <div className="top-sectiona">
+        <div className="fielda">
           <label>Check-In Date</label>
           <input
   type="date"
@@ -375,36 +375,36 @@ useEffect(() => {
 />
 
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Check-In Time</label>
           <input type="time" name="checkInTime" value={form.checkInTime} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Nights</label>
           <input type="number" name="nights" value={form.nights} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Check-Out Date</label>
           <input type="date" name="checkOutDate" value={form.checkOutDate} readOnly />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Check-Out Time</label>
           <input type="time" name="checkOutTime" value={form.checkOutTime} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Remarks</label>
           <input type="text" name="remarks" value={form.remarks} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Pick Up/Drop</label>
           <input type="text" name="pickupDrop" value={form.pickupDrop} onChange={handleInput} />
         </div>
       </div>
 
       {/* Billing / Business Details */}
-      <h3 className="section-title">BILLING / BUSINESS DETAILS</h3>
-      <div className="guest-info">
-        <div className="">
+      <h3 className="section-titlea">BILLING / BUSINESS DETAILS</h3>
+      <div className="guest-infoa">
+        <div className="fielda">
           <label>Company</label>
           <select name="company" value={form.company} onChange={handleInput}>
             <option value="">Select Company</option>
@@ -414,7 +414,7 @@ useEffect(() => {
           </select>
         </div>
 
-        <div className="">
+        <div className="a">
           <label>Booking Source</label>
           <select name="bookingSource" value={form.bookingSource} onChange={handleInput}>
             <option value="">Select Booking Source</option>
@@ -424,7 +424,7 @@ useEffect(() => {
           </select>
         </div>
 
-        <div className="">
+        <div className="a">
           <label>Business Source</label>
           <select name="businessSource" value={form.businessSource} onChange={handleInput}>
             <option value="">Select Business Source</option>
@@ -434,7 +434,7 @@ useEffect(() => {
           </select>
         </div>
 
-        <div className="">
+        <div className="a">
           <label>Bill To</label>
           <select name="billTo" value={form.billTo} onChange={handleInput}>
             <option value="">Select Bill To</option>
@@ -446,8 +446,8 @@ useEffect(() => {
 
 
 
-      <div className="room-table">
-        <div className="table-header">
+      <div className="room-tablea">
+        <div className="table-headera">
           <span>Room Type</span>
           <span>Room</span>
           <span>Adult</span>
@@ -460,7 +460,7 @@ useEffect(() => {
         </div>
 
         {rooms.map((room, index) => (
-          <div className="table-row" key={index}>
+          <div className="table-rowa" key={index}>
         <select
   value={room.roomType}
   onChange={(e) => {
@@ -543,7 +543,7 @@ useEffect(() => {
             </select>
             {rooms.length > 1 && (
   <button
-    className="delete-btn"
+    className="delete-btna"
     onClick={() => removeRoom(index)}
   >
     🗑
@@ -554,17 +554,17 @@ useEffect(() => {
         ))}
       </div>
       <button
-  className="btn-room"
+  className="btn-rooma"
   onClick={() => setShowRoomInclusion(true)}
 >
   + Room Inclusion
 </button>
 
-      <button className="add-room-btn" onClick={addRoom}>+ Add Room</button>
-
+      <button className="add-room-btna" onClick={addRoom}>+ Add Room</button>
+<br />
       {/* Guest Information */}
-      <h3 className="section-title">GUEST INFORMATION</h3>
-      <div className="guest-info">
+      <h3 className="section-titlea">GUEST INFORMATION</h3>
+      <div className="guest-infoa">
         <div className="">
           <label>Title</label>
           <select name="guestTitle" value={form.guestTitle} onChange={handleInput}>
@@ -573,19 +573,19 @@ useEffect(() => {
             <option>Ms.</option>
           </select>
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Full Name</label>
           <input type="text" name="guestFullName" value={form.guestFullName} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Mobile</label>
           <input name="mobile" value={form.mobile} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Email</label>
           <input name="email" value={form.email} onChange={handleInput} />
         </div>
-      <div className="">
+      <div className="a">
   <label>City</label>
   <select
   name="city"
@@ -602,7 +602,7 @@ useEffect(() => {
   </select>
 </div>
 
-<div className="">
+<div className="a">
   <label>State</label>
 <select
   name="state"
@@ -619,7 +619,7 @@ useEffect(() => {
   </select>
 </div>
 
-<div className="">
+<div className="a">
   <label>Country</label>
   <select name="country" value={form.country} disabled>
     <option value="">Select Country</option>
@@ -631,23 +631,23 @@ useEffect(() => {
   </select>
 </div>
 
-        <div className="field">
+        <div className="fielda">
           <label>Nationality</label>
           <input name="nationality" value={form.nationality} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Zip Code</label>
           <input name="zipCode" value={form.zipCode} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Address 1</label>
           <input name="address1" value={form.address1} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>Address 2</label>
           <input name="address2" value={form.address2} onChange={handleInput} />
         </div>
-        <div className="field">
+        <div className="fielda">
           <label>
             <span>Complimentary Room</span>
             <input type="checkbox" name="complimentaryRoom" checked={form.complimentaryRoom} onChange={handleCheckbox} />
@@ -656,8 +656,8 @@ useEffect(() => {
       </div>
 
       {/* Other Information */}
-      <h3 className="section-title">OTHER INFORMATION</h3>
-      <div className="other-info">
+      <h3 className="section-titlea">OTHER INFORMATION</h3>
+      <div className="other-infoa">
         <label>
           <input type="checkbox" name="sendEmailCheckout" checked={form.sendEmailCheckout} onChange={handleCheckbox} />
           Send Email At Checkout
@@ -669,9 +669,9 @@ useEffect(() => {
       </div>
 
       {/* Buttons */}
-      <div className="btn-row">
-        <button className="cancel-btn">Cancel</button>
-        <button className="checkin-btn" onClick={handleCheckIn}>Check In</button>
+      <div className="btn-rowa">
+        <button className="cancel-btna">Cancel</button>
+        <button className="checkin-btna" onClick={handleCheckIn}>Check In</button>
       </div>
       {showRoomInclusion && (
   <RoomInclusionModal

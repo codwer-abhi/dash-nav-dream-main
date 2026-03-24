@@ -14,7 +14,7 @@ export default function AppSidebar() {
 
   const fetchSidebar = async () => {
     try {
-      const res = await fetch(`${API_URL}/menu`, {
+      const res = await fetch(`http://localhost:4000/menu`, {
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
