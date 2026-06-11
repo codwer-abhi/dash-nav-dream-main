@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
-import "../styles/CityRegister.css";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
+import "../styles/CityRegister.css";
 export default function CityRegister() {
   const { auth } = useAuth();
 
@@ -18,12 +19,12 @@ export default function CityRegister() {
   const [loading, setLoading] = useState(true);
   const [editId, setEditId] = useState(null);
 
-  // ---------------- INPUT ----------------
+  // INPUT
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // ---------------- FETCH STATES ----------------
+  // FETCH STATES
   const fetchStates = async () => {
     try {
       const res = await fetch(`${API_URL}/state`, {
@@ -36,7 +37,7 @@ export default function CityRegister() {
     }
   };
 
-  // ---------------- FETCH COUNTRIES ----------------
+  // FETCH COUNTRIES
   const fetchCountries = async () => {
     try {
       const res = await fetch(`${API_URL}/country`, {
@@ -49,7 +50,7 @@ export default function CityRegister() {
     }
   };
 
-  // ---------------- FETCH CITIES ----------------
+  // FETCH CITIES
   const fetchCities = async () => {
     try {
       const res = await fetch(`${API_URL}/city/list`, {
@@ -72,47 +73,46 @@ export default function CityRegister() {
     }
   }, [auth.isAuthenticated]);
 
-const handleSubmit = async () => {
-  if (!form.cityName || !form.state || !form.country) {
-    alert("City Name, State and Country are required");
-    return;
-  }
-
-  const url = editId
-    ? `${API_URL}/city/update/${editId}`
-    : `${API_URL}/city/create`;
-
-  const method = editId ? "PUT" : "POST";
-
-  try {
-    const res = await fetch(url, {
-      method,
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: auth.token
-      },
-      body: JSON.stringify(form)
-    });
-
-    const data = await res.json();
-
-    if (!res.ok) {
-      alert(data.message || "Something went wrong");
+  const handleSubmit = async () => {
+    if (!form.cityName || !form.state || !form.country) {
+      toast.error("City Name, State and Country are required");
       return;
     }
 
-    alert(editId ? "City Updated" : "City Saved");
-    setForm({ cityName: "", state: "", country: "", zipCode: "" });
-    setEditId(null);
-    fetchCities();
+    const url = editId
+      ? `${API_URL}/city/update/${editId}`
+      : `${API_URL}/city/create`;
 
-  } catch (err) {
-    console.log(err);
-  }
-};
+    const method = editId ? "PUT" : "POST";
 
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: auth.token
+        },
+        body: JSON.stringify(form)
+      });
 
-  // ---------------- EDIT ----------------
+      const data = await res.json();
+
+      if (!res.ok) {
+        toast.error(data.message || "Something went wrong");
+        return;
+      }
+
+      toast.success(editId ? "City Updated" : "City Saved");
+      setForm({ cityName: "", state: "", country: "", zipCode: "" });
+      setEditId(null);
+      fetchCities();
+
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  // EDIT
   const handleEdit = (row) => {
     setEditId(row._id);
     setForm({
@@ -124,7 +124,7 @@ const handleSubmit = async () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // ---------------- DELETE ----------------
+  // DELETE
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this city?")) return;
 
@@ -141,23 +141,29 @@ const handleSubmit = async () => {
   };
 
   return (
-    <div className="city-wrapper">
+    <div className="city">
 
-      {/* -------- FORM -------- */}
-      <div className="city-form-card fade-in">
+      {/* FORM */}
+      <div className="city__form">
 
-        <div className="field">
-          <label>City Name *</label>
+        <div className="city__field">
+          <label className="city__label">City Name *</label>
           <input
+            className="city__input"
             name="cityName"
             value={form.cityName}
             onChange={handleChange}
           />
         </div>
 
-        <div className="field">
-          <label>Country *</label>
-          <select name="country" value={form.country} onChange={handleChange}>
+        <div className="city__field">
+          <label className="city__label">Country *</label>
+          <select
+            className="city__select"
+            name="country"
+            value={form.country}
+            onChange={handleChange}
+          >
             <option value="">Select Country</option>
             {countries.map((c) => (
               <option key={c._id} value={c.countryName}>
@@ -167,9 +173,14 @@ const handleSubmit = async () => {
           </select>
         </div>
 
-        <div className="field">
-          <label>State *</label>
-          <select name="state" value={form.state} onChange={handleChange}>
+        <div className="city__field">
+          <label className="city__label">State *</label>
+          <select
+            className="city__select"
+            name="state"
+            value={form.state}
+            onChange={handleChange}
+          >
             <option value="">Select State</option>
             {states.map((s) => (
               <option key={s._id} value={s.stateName}>
@@ -179,23 +190,25 @@ const handleSubmit = async () => {
           </select>
         </div>
 
-        <div className="field">
-          <label>Zip Code</label>
+        <div className="city__field">
+          <label className="city__label">Zip Code</label>
           <input
+            className="city__input"
             name="zipCode"
             value={form.zipCode}
             onChange={handleChange}
           />
         </div>
 
-        <button className="submit-btn" onClick={handleSubmit}>
+        <button className="city__btn" onClick={handleSubmit}>
           {editId ? "Update" : "Submit"}
         </button>
       </div>
 
-      {/* -------- TABLE -------- */}
-      <div className="city-table-card slide-up">
-        <table>
+      {/* TABLE */}
+      <div className="city__table">
+
+        <table className="city__table-inner">
           <thead>
             <tr>
               <th>Sn.</th>
@@ -222,15 +235,26 @@ const handleSubmit = async () => {
                   <td>{row.state}</td>
                   <td>{row.hotelCode}</td>
                   <td>{row.createdBy?.username || "Admin"}</td>
-                  <td className="actions">
-                    <button className="edit" onClick={() => handleEdit(row)}>Edit</button>
-                    <button className="delete" onClick={() => handleDelete(row._id)}>Delete</button>
+                  <td className="city__actions">
+                    <button
+                      className="city__btn city__btn--edit"
+                      onClick={() => handleEdit(row)}
+                    >
+                      Edit
+                    </button>
+                    <button
+                      className="city__btn city__btn--delete"
+                      onClick={() => handleDelete(row._id)}
+                    >
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))
             )}
           </tbody>
         </table>
+
       </div>
 
     </div>

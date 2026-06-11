@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "../styles/ServerMaster.css";
 import { useAuth } from "./authcontext";
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx";
 export default function ServerMaster() {
   const { auth } = useAuth();
@@ -29,7 +30,7 @@ export default function ServerMaster() {
 
   /* ================= SUBMIT ================= */
   const handleSubmit = async () => {
-    if (!name.trim()) return alert("Name is required");
+    if (!name.trim()) return toast.error("Name is required");
 
     const payload = {
       name,

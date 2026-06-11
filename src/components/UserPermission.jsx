@@ -4,7 +4,7 @@ import axios from "axios";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
 const ACTIONS = ["view", "insert", "edit", "delete"];
-
+import toast from "react-hot-toast";
 export default function UserPermission() {
   const { auth } = useAuth();
 
@@ -140,9 +140,9 @@ export default function UserPermission() {
         );
       }
 
-      alert("Permissions saved successfully");
+      toast.success("Permissions saved successfully");
     } catch (err) {
-      alert("Save failed");
+      toast.error("Save failed");
     }
   };
 

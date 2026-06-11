@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import "../styles/RoomStatus.css";
 import { useAuth } from "./authcontext";
 import ProfileChangeModal from "./ProfileChangeModal";
@@ -6,15 +6,16 @@ import AdvanceChargeModal from "./AdvanceChargeModal";
 import BillPrintingSetup from "./BillPrintModal";
 import BillSettleModal from "./BillSettleModal";
 import API_URL from "../utils/apiUrl.jsx";
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import GuestLedgerModal from "./GuestLedgerModal";
 export default function RoomStatus() {
   const { auth } = useAuth();
 
-
+const navigate = useNavigate();
   const [rooms, setRooms] = useState([]);
   const [checkins, setCheckins] = useState([]);
   const [loading, setLoading] = useState(true);
-const [paidAmount, setPaidAmount] = useState(0);
   const [selectedBooking, setSelectedBooking] = useState(null); // sidebar data
   const [showSidebar, setShowSidebar] = useState(false);
 const [open, setOpen] = useState(false);
@@ -23,7 +24,7 @@ const [openBill, setOpenBill] = useState(false);
 const [openSettle, setOpenSettle] = useState(false);
 const [openLedger, setOpenLedger] = useState(false);
   const [startDate, setStartDate] = useState(null);
-  const [plans, setPlans] = useState([]);
+ 
   const daysToShow = 12;
 const isBillGenerated = selectedBooking?.billGenerated || false;
 useEffect(() => {
@@ -50,7 +51,7 @@ useEffect(() => {
   }
 }, [auth.token]);
   // ---------- DATE RANGE ----------
- const generateDates = () => {
+const dates = useMemo(() => {
   if (!startDate) return [];
 
   const arr = [];
@@ -60,9 +61,7 @@ useEffect(() => {
     arr.push(d);
   }
   return arr;
-};
-
-const dates = generateDates();
+}, [startDate, daysToShow]);
   // ---------- FETCH ROOM MASTER ----------
   const fetchRooms = async () => {
     try {
@@ -77,17 +76,22 @@ const dates = generateDates();
   };
 
   // ---------- FETCH CHECK-INS ----------
-  const fetchCheckins = async () => {
-    try {
-      const res = await fetch(`${API_URL}/checkin/my-checkins`, {
-        headers: { Authorization: auth.token },
-      });
-      const data = await res.json();
-      setCheckins(data.data || []);
-    } catch (err) {
-      console.log(err);
-    }
-  };
+const fetchCheckins = async () => {
+  try {
+    const res = await fetch(`${API_URL}/checkin/my-checkins`, {
+      headers: { Authorization: auth.token },
+    });
+
+    const data = await res.json();
+
+    setCheckins(data.data || []);
+
+    return data.data || []; // ✅ important
+  } catch (err) {
+    console.log(err);
+    return [];
+  }
+};
 console.log("checkins data",checkins);
 
   useEffect(() => {
@@ -110,21 +114,23 @@ const getRoomBooking = (roomId, date) => {
 
   return checkins.find(
     (b) =>
-      !b.isCheckedOut &&                     // 🔥 ADD THIS
+      !b.isCheckedOut &&
       b.rooms?.some((r) => String(r.room) === String(roomId)) &&
       formatted >= b.checkInDate &&
       formatted < b.checkOutDate
   );
 };
 
-
   // ---------- GROUP ROOMS BY CATEGORY ----------
-  const categories = {};
+const categories = useMemo(() => {
+  const catObj = {};
   rooms.forEach((r) => {
     const cat = r.roomCategory?.roomType || "Other";
-    if (!categories[cat]) categories[cat] = [];
-    categories[cat].push(r);
+    if (!catObj[cat]) catObj[cat] = [];
+    catObj[cat].push(r);
   });
+  return catObj;
+}, [rooms]);
 console.log("CATEGORIES",categories);
 console.log("ROOMS",rooms);
   // ---------- OPEN SIDEBAR ----------
@@ -133,21 +139,41 @@ console.log("ROOMS",rooms);
     setShowSidebar(true);
   };
 console.log("selectedbooking",selectedBooking)
-  const closeSidebar = () => {
-    setShowSidebar(false);
-    setSelectedBooking(null);
-  };
+const closeSidebar = () => {
+  setShowSidebar(false);
+  setSelectedBooking(null);
+};
 
 // 🔥 TOTAL FROM CHARGE POSTING
 const calculateTotal = (booking) => {
-  if (!booking || !booking.postedCharges) return 0;
-console.log("booking data",booking)
-  return booking.postedCharges.reduce(
+  if (!booking) return 0;
+
+  // 🔹 Posted Charges
+  const postedTotal = (booking.postedCharges || []).reduce(
     (sum, c) => sum + (Number(c.amount) || 0),
     0
   );
-};
 
+  // 🔹 Room Inclusions (ONLY include valid ones)
+  const inclusionTotal = (booking.roomInclusions || []).reduce(
+    (sum, inc) => {
+      // ✅ ONCE → sirf tab add karo jab posted ho
+      if (inc.chargePost === "ONCE") {
+        return inc.posted ? sum + (Number(inc.amount) || 0) : sum;
+      }
+
+      // ✅ DAILY → always include
+      if (inc.chargePost === "DAILY") {
+        return sum + (Number(inc.amount) || 0);
+      }
+
+      return sum;
+    },
+    0
+  );
+
+  return postedTotal + inclusionTotal;
+};
 // 💰 PAID FROM ADVANCE CHARGES
 const calculatePaid = (booking) => {
   if (!booking || !booking.advanceCharges) return 0;
@@ -180,11 +206,11 @@ const handleBillCancel = async () => {
     const data = await res.json();
 
     if (!res.ok) {
-      alert(data.message || "Bill cancel failed");
+      toast.error(data.message || "Bill cancel failed");
       return;
     }
 
-    alert("Bill cancelled successfully ✅");
+    toast.success("Bill cancelled successfully ✅");
 
     // 🔥 UI refresh
     setShowSidebar(false);
@@ -193,10 +219,29 @@ const handleBillCancel = async () => {
 
   } catch (err) {
     console.error(err);
-    alert("Server error");
+    toast.error("Server error");
   }
 };
+const refreshAndRedirect = async () => {
+  const updatedCheckins = await fetchCheckins();
 
+  if (selectedBooking) {
+    const updatedBooking = updatedCheckins.find(
+      (b) => b._id === selectedBooking._id
+    );
+
+    if (updatedBooking) {
+      // ✅ sidebar data refresh
+      setSelectedBooking(updatedBooking);
+
+      // ✅ advance modal close
+      setOpenAdvance(false);
+
+      // ✅ bill modal auto open
+      setOpenBill(true);
+    }
+  }
+};
   return (
     <div className="room-status-wrapper">
 
@@ -244,8 +289,6 @@ const handleBillCancel = async () => {
   {!isBillGenerated && (
     <>
       <option value="advance-charge">Advance Charge</option>
-      <option value="check-out">Check Out</option>
-      <option value="extend-stay">Extend Stay</option>
       <option value="generate-invoice">Print / Generate Bill</option>
       <option value="guest-ledger">Guest Ledger</option>
     </>
@@ -300,10 +343,16 @@ const handleBillCancel = async () => {
       .join(", ")}
   </b>
 </div>
-
-      <div className="rs-row"><span>Rate Plan:</span><b>{selectedBooking.rooms.map(r => r.plans).join(", ")}</b></div>
+<div className="rs-row">
+  <span>Rate Plan:</span>
+  <b>
+    {selectedBooking.rooms
+      .map((r) => r.plans?.planName)
+      .join(", ")}
+  </b>
+</div>
       <div className="rs-row"><span>Room Rate:</span><b>₹ {selectedBooking.rooms.map(r => r.rateRs).join(", ")}</b></div>
-      <div className="rs-row"><span>Company:</span><b>{selectedBooking.company || "—"}</b></div>
+
       <div className="rs-row"><span>Pick Up / Drop:</span><b>{selectedBooking.pickupDrop || "—"}</b></div>
       <div className="rs-row"><span>Remarks:</span><b>{selectedBooking.remarks || "—"}</b></div>
     </div>
@@ -361,15 +410,21 @@ const handleBillCancel = async () => {
   onClose={() => setOpenAdvance(false)}
   booking={selectedBooking}
   onSuccess={() => {
-    fetchCheckins(); // 🔥 DB updated data reload
+    refreshAndRedirect();
   }}
 />
-{openBill && (
-  <BillPrintingSetup
-    isOpen={openBill}
-    onClose={() => setOpenBill(false)}
-    booking={selectedBooking}
-  />
+{openBill && selectedBooking && (
+<BillPrintingSetup
+  key={
+    selectedBooking._id +
+    (selectedBooking.postedCharges?.length || 0) +
+    (selectedBooking.advanceCharges?.length || 0)
+  }
+  isOpen={openBill}
+  onClose={() => setOpenBill(false)}
+  booking={selectedBooking}
+  onRefresh={refreshAndRedirect}
+/>
 )}
 
 {openSettle && selectedBooking && (

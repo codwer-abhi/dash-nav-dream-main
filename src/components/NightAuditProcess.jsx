@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/NightAuditProcess.css";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function NightAuditProcess() {
   const { auth } = useAuth();
 
@@ -42,11 +43,11 @@ export default function NightAuditProcess() {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data.message || "Night Audit failed");
+        toast.error(data.message || "Night Audit failed");
         return;
       }
 
-      alert(
+      toast.success(
         `Night Audit Completed Successfully\n\nClosed Date: ${data.closedDate}\nNew Business Date: ${data.newBusinessDate}`
       );
 
@@ -55,7 +56,7 @@ export default function NightAuditProcess() {
 
     } catch (err) {
       console.error(err);
-      alert("Server error");
+      toast.error("Server error");
     } finally {
       setLoading(false);
     }

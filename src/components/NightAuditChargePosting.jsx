@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/NightAuditChargePosting.css";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function NightAuditChargePosting() {
   const { auth } = useAuth();
 
@@ -36,7 +37,7 @@ export default function NightAuditChargePosting() {
   // ---------------- SUBMIT ----------------
   const handleChargePosting = async () => {
     if (!postDate) {
-      alert("Business date not available");
+      toast.error("Business date not available");
       return;
     }
 
@@ -58,16 +59,16 @@ export default function NightAuditChargePosting() {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data.message || "Charge posting failed");
+        toast.error(data.message || "Charge posting failed");
         return;
       }
 
-      alert(
+      toast.success(
         `Charge Posted Successfully\n\nTotal Check-ins: ${data.totalCheckins}\nPosted: ${data.postedCount}`
       );
     } catch (err) {
       console.error(err);
-      alert("Server error");
+      toast.error("Server error");
     } finally {
       setLoading(false);
     }

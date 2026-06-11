@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/OutletParameter.css";
-
+import toast from "react-hot-toast";
 export default function OutletParameter() {
 
 const { auth } = useAuth();
@@ -106,7 +106,7 @@ body:JSON.stringify(form)
 
 if(res.ok){
 
-alert("Saved Successfully");
+toast.success("Saved Successfully");
 fetchParameter();
 
 }

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "../styles/PlanMaster.css";
 import { useAuth } from "./authcontext";
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx";
 export default function PlanMaster() {
   const { auth } = useAuth(); // token access
@@ -65,7 +66,7 @@ const [formData, setFormData] = useState({
 
   // ---------------- CREATE ----------------
   const handleSubmit = async () => {
-    if (!formData.planName.trim()) return alert("Enter Plan Name");
+    if (!formData.planName.trim()) return toast.error("Enter Plan Name");
 
     const payload = {
       ...formData,
@@ -84,7 +85,7 @@ const [formData, setFormData] = useState({
 
       const data = await res.json();
       if (res.ok) {
-        alert("Plan Created Successfully!");
+        toast.success("Plan Created Successfully!");
         setFormData({
   planName: "",
   planAmount: "",
@@ -105,7 +106,7 @@ const [formData, setFormData] = useState({
 
         fetchList();
       } else {
-        alert(data.message || "Error creating plan");
+        toast.error(data.message || "Error creating plan");
       }
     } catch (error) {
       console.log(error);
@@ -174,7 +175,7 @@ const [formData, setFormData] = useState({
       const data = await res.json();
 
       if (res.ok) {
-        alert("Updated Successfully");
+        toast.success("Updated Successfully");
         setEditMode(false);
         setEditId(null);
 
@@ -196,7 +197,7 @@ const [formData, setFormData] = useState({
 
         fetchList();
       } else {
-        alert(data.message || "Update failed");
+        toast.error(data.message || "Update failed");
       }
     } catch (error) {
       console.log(error);

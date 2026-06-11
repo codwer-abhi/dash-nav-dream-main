@@ -1,23 +1,23 @@
 import React, { useEffect, useState } from "react";
 import "../styles/BillSettleModal.css";
 import { useAuth } from "./authcontext";
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx";
+
 export default function BillSettleModal({ isOpen, onClose, booking, onSuccess }) {
   const { auth } = useAuth();
 
   const [paymentMasters, setPaymentMasters] = useState([]);
   const [rows, setRows] = useState([]);
-console.log("rows",rows);
 
-const [form, setForm] = useState({
-  vrDate: new Date().toISOString().slice(0, 10),
-  time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-  chargePayment: "",
-  chargePaymentName: "",   // ✅ ADD THIS
-  amount: "",
-  narration: ""
-});
-
+  const [form, setForm] = useState({
+    vrDate: new Date().toISOString().slice(0, 10),
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    chargePayment: "",
+    chargePaymentName: "",
+    amount: "",
+    narration: ""
+  });
 
   if (!isOpen || !booking) return null;
 
@@ -32,61 +32,96 @@ const [form, setForm] = useState({
   }, []);
 
   // ================= TOTAL CALCULATIONS =================
-  const totalAmount = booking.postedCharges?.reduce(
-    (s, c) => s + Number(c.amount || 0), 0
+
+  const postedTotal = (booking.postedCharges || []).reduce(
+    (sum, c) => sum + (Number(c.amount) || 0),
+    0
   );
 
-  const paidAmount = booking.advanceCharges?.reduce(
-    (s, a) => s + Number(a.amount || 0), 0
+  const inclusionTotal = (booking.roomInclusions || []).reduce(
+    (sum, inc) => {
+      if (inc.chargePost === "ONCE") {
+        return inc.posted ? sum + Number(inc.amount || 0) : sum;
+      }
+      if (inc.chargePost === "DAILY") {
+        return sum + Number(inc.amount || 0);
+      }
+      return sum;
+    },
+    0
+  );
+
+  const totalAmount = postedTotal + inclusionTotal;
+
+  const paidAmount = (booking.advanceCharges || []).reduce(
+    (sum, a) => sum + Number(a.amount || 0),
+    0
   );
 
   const settledAmount = rows.reduce(
-    (s, r) => s + Number(r.amount || 0), 0
+    (sum, r) => sum + Number(r.amount || 0),
+    0
   );
 
   const balance = Number(
-  (totalAmount - paidAmount - settledAmount).toFixed(2)
-);
-useEffect(() => {
-  setForm(prev => ({
-    ...prev,
-    amount: balance > 0 ? balance : ""
-  }));
-}, [balance]);
+    (totalAmount - paidAmount - settledAmount).toFixed(2)
+  );
+
+  // ================= AUTO FILL AMOUNT =================
+  useEffect(() => {
+    if (!isOpen) return;
+
+    setForm(prev => ({
+      ...prev,
+      amount: balance > 0 ? balance : ""
+    }));
+  }, [balance, isOpen]);
 
   // ================= ADD ROW =================
   const addRow = () => {
     if (!form.chargePayment || !form.amount) {
-      alert("Payment type & amount required");
+      toast.error("Payment type & amount required");
       return;
     }
-setRows([
-  ...rows,
-  {
-    paymentType: form.chargePaymentName, // ✅ DIRECT
-    paymentId: form.chargePayment,
-    amount: Number(form.amount),
-    narration: form.narration,
-    vrDate: form.vrDate,
-    time: form.time
-  }
-]);
 
+    if (Number(form.amount) > balance) {
+      toast.error("Amount cannot exceed balance");
+      return;
+    }
 
-    setForm({ ...form, amount: "", narration: "" });
+    setRows([
+      ...rows,
+      {
+        paymentType: form.chargePaymentName,
+        paymentId: form.chargePayment,
+        amount: Number(form.amount),
+        narration: form.narration,
+        vrDate: form.vrDate,
+        time: form.time
+      }
+    ]);
+
+    setForm(prev => ({
+      ...prev,
+      amount: "",
+      narration: ""
+    }));
   };
 
   // ================= SUBMIT =================
   const submitSettlement = async () => {
     if (Math.abs(balance) > 0.01) {
-  alert("Balance must be zero before submit");
+      toast.error("Balance must be zero before submit");
+      return;
+    }
+if (rows.length === 0) {
+  toast.error("Please add at least one payment");
   return;
 }
-
     const payments = rows.map(r => ({
       date: r.vrDate,
       time: r.time,
-      mode: r.paymentType,
+      mode: r.paymentId,
       amount: r.amount,
       narration: r.narration
     }));
@@ -104,18 +139,17 @@ setRows([
     );
 
     const data = await res.json();
+    console.log("Data:", data);
 
     if (!res.ok) {
-      alert(data.message);
+      toast.error(data.message);
       return;
     }
 
-    alert("Bill settled successfully ✅");
+    toast.success("Bill settled successfully ✅");
     onSuccess();
     onClose();
   };
-console.log("rows data",rows);
-console.log("booking data",booking._id);
 
   // ================= UI =================
   return (
@@ -138,34 +172,39 @@ console.log("booking data",booking._id);
           <input type="date" value={form.vrDate} disabled />
           <input type="text" value={form.time} disabled />
 
-    <select
-  value={form.chargePayment}
-  onChange={e => {
-    const id = e.target.value;
-    const payment = paymentMasters.find(p => p._id === id);
+          <select
+            value={form.chargePayment}
+            onChange={e => {
+              const id = e.target.value;
+              const payment = paymentMasters.find(p => p._id === id);
 
-setForm({
-  ...form,
-  chargePayment: id,
-  chargePaymentName: payment?.paymentName || ""
-});
-  }}
->
-  <option value="">Select</option>
-  {paymentMasters.map(p => (
-    <option key={p._id} value={p._id}>
-      {p.paymentName}
-    </option>
-  ))}
-</select>
+              setForm({
+                ...form,
+                chargePayment: id,
+                chargePaymentName: payment?.paymentName || ""
+              });
+            }}
+          >
+            <option value="">Select</option>
+            {paymentMasters.map(p => (
+              <option key={p._id} value={p._id}>
+                {p.paymentName}
+              </option>
+            ))}
+          </select>
 
-
-<input
-  type="number"
-  placeholder="Enter Amt."
-  value={form.amount}
-  onChange={e => setForm({ ...form, amount: e.target.value })}
-/>
+          <input
+            type="number"
+            placeholder="Enter Amt."
+            value={form.amount}
+            max={balance}
+            onChange={e =>
+              setForm({
+                ...form,
+                amount: Math.min(Number(e.target.value), balance)
+              })
+            }
+          />
         </div>
 
         <input
@@ -205,9 +244,8 @@ setForm({
             <div>Total Amount <b>{totalAmount.toFixed(2)}</b></div>
             <div>Paid Amount <b>{paidAmount.toFixed(2)}</b></div>
             <div className="balance">
-  Balance <b>{Math.abs(balance).toFixed(2)}</b>
-</div>
-
+              Balance <b>{Math.abs(balance).toFixed(2)}</b>
+            </div>
           </div>
         </div>
 

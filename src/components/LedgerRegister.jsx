@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/LedgerRegister.css";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function LedgerRegister() {
   const { auth } = useAuth();
 const [natureMap, setNatureMap] = useState({});
@@ -101,7 +102,7 @@ const [natureMap, setNatureMap] = useState({});
       });
 
       if (res.ok) {
-        alert(editId ? "Ledger Updated" : "Ledger Created");
+        toast.success(editId ? "Ledger Updated" : "Ledger Created");
         setForm({
           accountName: "",
           userGroup: "",

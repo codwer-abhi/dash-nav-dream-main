@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import "../styles/HotelSettingsForm.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function ReservationForm() {
   const { auth } = useAuth();
 
@@ -88,13 +89,13 @@ export default function ReservationForm() {
       const data = await res.json();
 
       if (res.ok) {
-        alert("Reservation Settings Saved Successfully!");
+        toast.success("Reservation Settings Saved Successfully!");
       } else {
-        alert(data.message || "Failed to save settings");
+        toast.error(data.message || "Failed to save settings");
       }
     } catch (error) {
       console.log(error);
-      alert("Error connecting to server");
+      toast.error("Error connecting to server");
     }
   };
 

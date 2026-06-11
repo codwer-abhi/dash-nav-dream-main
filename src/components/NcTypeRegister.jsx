@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/NcTypeRegister.css";
-
+import toast from "react-hot-toast";
 export default function NcTypeRegister() {
 
   const { auth } = useAuth();
@@ -72,7 +72,7 @@ export default function NcTypeRegister() {
 
       if (res.ok) {
 
-        alert(editId ? "Updated Successfully" : "Saved Successfully");
+        toast.success(editId ? "Updated Successfully" : "Saved Successfully");
 
         setForm({
           name: "",

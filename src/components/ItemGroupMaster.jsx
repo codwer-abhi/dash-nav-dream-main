@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/ItemGroupMaster.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function ItemGroupMaster() {
   const { auth } = useAuth();
 
@@ -66,7 +67,7 @@ export default function ItemGroupMaster() {
   /* ================= SUBMIT ================= */
   const handleSubmit = async () => {
     if (!formData.outletId || !formData.groupName.trim()) {
-      return alert("Outlet & Item Group required");
+      return toast.error("Outlet & Item Group required");
     }
 
     const payload = {
@@ -93,11 +94,11 @@ export default function ItemGroupMaster() {
     const data = await res.json();
 
     if (res.ok) {
-      alert(editMode ? "Updated Successfully" : "Created Successfully");
+      toast.success(editMode ? "Updated Successfully" : "Created Successfully");
       resetForm();
       fetchGroups();
     } else {
-      alert(data.message || "Something went wrong");
+      toast.error(data.message || "Something went wrong");
     }
   };
 

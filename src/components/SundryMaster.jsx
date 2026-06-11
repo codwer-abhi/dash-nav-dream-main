@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/SundryMaster.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function SundryMaster() {
   const { auth } = useAuth();
 
@@ -43,7 +44,7 @@ export default function SundryMaster() {
   // ---------------- SUBMIT ----------------
   const handleSubmit = async () => {
     if (!formData.sundryName.trim()) {
-      return alert("Please enter Sundry Name");
+      return toast.error("Please enter Sundry Name");
     }
 
     const url = editId
@@ -65,12 +66,12 @@ export default function SundryMaster() {
       const data = await res.json();
 
       if (res.ok) {
-        alert(editId ? "Updated Successfully" : "Created Successfully");
+        toast.success(editId ? "Updated Successfully" : "Created Successfully");
         setFormData({ sundryName: "", nature: "Addition", calcSign: "+" });
         setEditId(null);
         fetchList();
       } else {
-        alert(data.message || "Something went wrong");
+        toast.error(data.message || "Something went wrong");
       }
     } catch (err) {
       console.log(err);

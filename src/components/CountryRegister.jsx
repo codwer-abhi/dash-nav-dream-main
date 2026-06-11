@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/CountryRegister.css";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
+
 export default function CountryRegister() {
   const { auth } = useAuth();
 
@@ -15,12 +17,10 @@ export default function CountryRegister() {
   const [loading, setLoading] = useState(true);
   const [editId, setEditId] = useState(null);
 
-  // ---------------- HANDLE INPUT ----------------
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // ---------------- FETCH LIST ----------------
   const fetchCountries = async () => {
     try {
       const res = await fetch(`${API_URL}/country`, {
@@ -39,7 +39,6 @@ export default function CountryRegister() {
     if (auth.isAuthenticated) fetchCountries();
   }, [auth.isAuthenticated]);
 
-  // ---------------- SUBMIT ----------------
   const handleSubmit = async () => {
     const url = editId
       ? `${API_URL}/country/${editId}`
@@ -58,7 +57,7 @@ export default function CountryRegister() {
       });
 
       if (res.ok) {
-        alert(editId ? "Updated Successfully" : "Saved Successfully");
+        toast.success(editId ? "Updated Successfully" : "Saved Successfully");
         setForm({ countryName: "", countryCode: "", nationality: "" });
         setEditId(null);
         fetchCountries();
@@ -68,7 +67,6 @@ export default function CountryRegister() {
     }
   };
 
-  // ---------------- EDIT ----------------
   const handleEdit = (row) => {
     setEditId(row._id);
     setForm({
@@ -79,7 +77,6 @@ export default function CountryRegister() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // ---------------- DELETE ----------------
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this country?")) return;
 
@@ -96,11 +93,11 @@ export default function CountryRegister() {
   };
 
   return (
-    <div className="country-wrapper">
+    <div className="country-page">
 
       {/* ---------- FORM ---------- */}
-      <div className="country-form-card fade-in">
-        <div className="field">
+      <div className="country-form fade-in">
+        <div className="form-group">
           <label>Country Name</label>
           <input
             name="countryName"
@@ -109,7 +106,7 @@ export default function CountryRegister() {
           />
         </div>
 
-        <div className="field">
+        <div className="form-group">
           <label>Country Code</label>
           <input
             name="countryCode"
@@ -118,7 +115,7 @@ export default function CountryRegister() {
           />
         </div>
 
-        <div className="field">
+        <div className="form-group">
           <label>Nationality</label>
           <input
             name="nationality"
@@ -127,13 +124,13 @@ export default function CountryRegister() {
           />
         </div>
 
-        <button className="submit-btn" onClick={handleSubmit}>
+        <button className="form-submit-btn" onClick={handleSubmit}>
           {editId ? "Update" : "Submit"}
         </button>
       </div>
 
       {/* ---------- TABLE ---------- */}
-      <div className="country-table-card slide-up">
+      <div className="country-table slide-up">
         <table>
           <thead>
             <tr>
@@ -161,9 +158,13 @@ export default function CountryRegister() {
                   <td>{row.nationality}</td>
                   <td>{row.hotelCode}</td>
                   <td>{row.createdBy?.username || "Admin"}</td>
-                  <td className="actions">
-                    <button className="edit" onClick={() => handleEdit(row)}>Edit</button>
-                    <button className="delete" onClick={() => handleDelete(row._id)}>Delete</button>
+                  <td className="table-actions">
+                    <button className="btn-edit" onClick={() => handleEdit(row)}>
+                      Edit
+                    </button>
+                    <button className="btn-delete" onClick={() => handleDelete(row._id)}>
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))

@@ -3,9 +3,11 @@ import "../styles/WalkinCheckin.css";
 import { useAuth } from "./authcontext";
 import RoomInclusionModal from "./RoomInclusionModal";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 const CheckInForm = () => {
   const { auth } = useAuth();
-
+const navigate = useNavigate();
   // ---------------- DROPDOWN LISTS ----------------
   const [companyList, setCompanyList] = useState([]);
   const [bookingSourceList, setBookingSourceList] = useState([]);
@@ -51,7 +53,53 @@ const [countryList, setCountryList] = useState([]);
     suppressRate: false,
     complimentaryRoom: false,
   });
+const resetForm = () => {
+  setForm({
+    checkInDate: "",
+    checkInTime: "",
+    nights: 1,
+    checkOutDate: "",
+    checkOutTime: "",
+    remarks: "",
+    pickupDrop: "",
 
+    company: "",
+    bookingSource: "",
+    businessSource: "",
+    billTo: "",
+
+    guestTitle: "Mr.",
+    guestFullName: "",
+    mobile: "",
+    email: "",
+    city: "",
+    state: "",
+    country: "",
+    nationality: "",
+    zipCode: "",
+    address1: "",
+    address2: "",
+
+    sendEmailCheckout: false,
+    suppressRate: false,
+    complimentaryRoom: false,
+  });
+
+  setRooms([
+    {
+      roomType: "",
+      room: "",
+      adult: 2,
+      child: 0,
+      plans: "",
+      rateRs: "",
+      taxInc: "Yes",
+      leader: "No",
+    },
+  ]);
+
+  setRoomInclusions([]);
+};
   // ---------------- AUTO CALCULATE CHECKOUT ----------------
   const mergeDateTime = (date, time) => {
     if (!date || !time) return null;
@@ -128,11 +176,22 @@ const [countryList, setCountryList] = useState([]);
     ]);
   };
 
-  const handleRoomChange = (index, field, value) => {
-    const updated = [...rooms];
-    updated[index][field] = value;
-    setRooms(updated);
-  };
+const handleRoomChange = (index, field, value) => {
+  const updated = [...rooms];
+  updated[index][field] = value;
+
+  // 🔥 AUTO RATE LOGIC
+  if (field === "room" || field === "adult") {
+    const roomId = field === "room" ? value : updated[index].room;
+    const adult = field === "adult" ? value : updated[index].adult;
+
+    const rate = getRateByAdult(roomId, adult);
+
+    updated[index].rateRs = rate;
+  }
+
+  setRooms(updated);
+};
 
   const removeRoom = (index) => {
     const updated = rooms.filter((_, i) => i !== index);
@@ -210,51 +269,84 @@ setCountryList(countryData.data || []);
       console.error("Dropdown Fetch Error:", err);
     }
   };
+const validateForm = () => {
+  // 🔹 BASIC DETAILS
+  if (!form.checkInDate) return toast.error("Check-In Date required");
+  if (!form.checkInTime) return toast.error("Check-In Time required");
+  if (!form.nights) return toast.error("Nights required");
 
+  // 🔹 GUEST DETAILS
+  if (!form.guestFullName.trim()) return toast.error("Guest full name required");
+  if (!form.mobile.trim()) return toast.error("Mobile number required");
+
+  // 🔹 BILLING DETAILS
+  if (!form.company) return toast.error("Company required");
+  if (!form.bookingSource) return toast.error("Booking Source required");
+  if (!form.businessSource) return toast.error("Business Source required");
+
+  // 🔹 ADDRESS DETAILS
+  if (!form.city) return toast.error("City required");
+  if (!form.state) return toast.error("State required");
+  if (!form.country) return toast.error("Country required");
+
+  // 🔹 ROOM VALIDATION
+  for (let i = 0; i < rooms.length; i++) {
+    const r = rooms[i];
+
+    if (!r.roomType) return toast.error(`Room Type required in row ${i + 1}`);
+    if (!r.room) return toast.error(`Room Number required in row ${i + 1}`);
+    if (!r.plans) return toast.error(`Plan required in row ${i + 1}`);
+    if (!r.rateRs) return toast.error(`Rate required in row ${i + 1}`);
+
+    if (Number(r.adult) <= 0)
+      return toast.error(`At least 1 Adult required in row ${i + 1}`);
+  }
+
+  return true;
+};
   // ---------------- SUBMIT ----------------
-  const handleCheckIn = async () => {
-    if (!form.guestFullName.trim()) {
-      alert("Guest full name required");
-      return;
-    }
-    if (!form.mobile.trim()) {
-      alert("Mobile number required");
-      return;
-    }
+const handleCheckIn = async () => {
+  if (!validateForm()) return;
 
-    const payload = {
-      hotelId: auth?.user?.hotelId,
-      userId: auth?.user?._id,
-      ...form,
-      nights: Number(form.nights),
-      rooms,
-      roomInclusions
-    };
-
-    try {
-      const res = await fetch(`${API_URL}/checkin/create`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: auth.token,
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-      
-      console.log("datafolio",data);
-      
-      if (res.ok) {
-  alert("Check-In Successful!");
-}
-
-      else alert(data.message || "Check-in failed");
-    } catch (error) {
-      console.log(error);
-      alert("Error occurred");
-    }
+  const payload = {
+    hotelId: auth?.user?.hotelId,
+    userId: auth?.user?._id,
+    ...form,
+    nights: Number(form.nights),
+    rooms,
+    roomInclusions,
   };
+
+  try {
+    const res = await fetch(`${API_URL}/checkin/create`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: auth.token,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      toast.success("Check-In Successful!");
+
+      // ✅ RESET FORM
+      resetForm();
+
+      // ✅ NAVIGATE AFTER SMALL DELAY (better UX)
+      setTimeout(() => {
+        navigate("/front-office/room-status");
+      }, 1000);
+    } else {
+      toast.error(data.message || "Check-in failed");
+    }
+  } catch (error) {
+    console.log(error);
+    toast.error("Server error");
+  }
+};
   const roomTypes = [
   ...new Set(
     roomMasterList
@@ -359,7 +451,21 @@ useEffect(() => {
 
   loadBusinessDate();
 }, [auth.token]);
+const getRateByAdult = (roomId, adultCount) => {
+  const room = roomMasterList.find(
+    (rm) => String(rm._id) === String(roomId)
+  );
 
+  if (!room || !room.rates) return "";
+
+  const occKey = `occ${adultCount}`;
+
+  const rateObj = room.rates.find(
+    (r) => r.occType === occKey
+  );
+
+  return rateObj?.rackRate || "";
+};
   // ---------------- UI ----------------
   return (
     <div className="checkin-containera">
@@ -532,7 +638,11 @@ useEffect(() => {
               ))}
             </select>
 
-            <input type="number" value={room.rateRs} onChange={(e) => handleRoomChange(index, "rateRs", e.target.value)} />
+<input
+  type="number"
+  value={room.rateRs}
+  readOnly
+/>
             <select value={room.taxInc} onChange={(e) => handleRoomChange(index, "taxInc", e.target.value)}>
               <option>Yes</option>
               <option>No</option>

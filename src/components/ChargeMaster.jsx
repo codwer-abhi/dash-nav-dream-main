@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../styles/ChargeMaster.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function ChargeMaster() {
   const { auth } = useAuth();
 
@@ -85,7 +86,7 @@ useEffect(() => {
 
   // ---------------- CREATE ----------------
   const handleSubmit = async () => {
-    if (!formData.chargeName.trim()) return alert("Enter charge name");
+    if (!formData.chargeName.trim()) return toast.error("Enter charge name");
 
     const payload = { ...formData, active: formData.active === "Yes" };
 
@@ -97,10 +98,10 @@ useEffect(() => {
       });
       const data = await res.json();
       if (res.ok) {
-        alert("Charge Added Successfully!");
+        toast.success("Charge Added Successfully!");
         resetForm();
         fetchList();
-      } else alert(data.message || "Something went wrong");
+      } else toast.error(data.message || "Something went wrong");
     } catch (error) {
       console.log(error);
     }
@@ -162,10 +163,10 @@ useEffect(() => {
 
       const data = await res.json();
       if (res.ok) {
-        alert("Updated Successfully!");
+        toast.success("Updated Successfully!");
         resetForm();
         fetchList();
-      } else alert(data.message || "Update failed");
+      } else toast.error(data.message || "Update failed");
     } catch (error) {
       console.log(error);
     }

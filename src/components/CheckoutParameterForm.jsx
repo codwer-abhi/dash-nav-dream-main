@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import "../styles/CheckoutParameterForm.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function CheckoutParameterForm() {
   const { auth } = useAuth();
 
@@ -47,13 +48,13 @@ export default function CheckoutParameterForm() {
       const data = await res.json();
 
       if (res.ok) {
-        alert("Checkout Parameters Saved Successfully!");
+        toast.success("Checkout Parameters Saved Successfully!");
       } else {
-        alert(data.message || "Something went wrong");
+        toast.error(data.message || "Something went wrong");
       }
     } catch (error) {
       console.log(error);
-      alert("Error saving data");
+      toast.error("Error saving data");
     }
   };
 

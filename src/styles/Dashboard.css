@@ -316,3 +316,345 @@
 .info-table-content td:last-child {
   color: #111827;
 }
+
+/* =============== HERO SECTION WITH VIDEO =============== */
+.hero-section {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 25px;
+  height: 220px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* 🎥 VIDEO BACKGROUND */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  /* 🔥 ONLY BOTTOM PART SHOW */
+  object-position: center bottom;
+
+  z-index: 0;
+}
+
+/* 🔥 DARK OVERLAY FOR READABILITY */
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(2, 6, 23, 0.425),
+    rgba(15, 23, 42, 0.341),
+    rgba(30, 59, 138, 0.192)
+  );
+  z-index: 1;
+}
+
+/* 🔥 CONTENT WRAPPER */
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  height: 100%;
+  padding: 20px 30px;
+  color: white;
+}
+
+/* LEFT TEXT */
+.hero-leftis h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  animation: fadeSlide 1s ease;
+}
+
+.hero-leftis p {
+  font-size: 13px;
+  opacity: 0.9;
+  margin: 3px 0;
+}
+
+/* TEXT ANIMATION */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RIGHT CLOCK */
+.hero-right {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 0 25px rgba(79, 70, 229, 0.5);
+  transition: 0.3s;
+}
+
+.hero-right:hover {
+  transform: scale(1.05);
+}
+
+/* ===== CLOCK ===== */
+.clock {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle, #0f172a 40%, #020617);
+  border: 6px solid rgba(255, 255, 255, 0.1);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CENTER DOT */
+.clock::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #6366f1;
+  border-radius: 50%;
+  position: absolute;
+}
+
+/* TICKS */
+.clock span {
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  top: 6px;
+  left: 50%;
+  transform-origin: center 55px;
+}
+
+/* HAND COMMON */
+.hand {
+  position: absolute;
+  bottom: 50%;
+  transform-origin: bottom;
+}
+
+/* HOUR */
+.hour {
+  width: 4px;
+  height: 28px;
+  background: white;
+}
+
+/* MINUTE */
+.minute {
+  width: 3px;
+  height: 38px;
+  background: #6366f1;
+}
+
+/* SECOND */
+.second {
+  width: 2px;
+  height: 45px;
+  background: #f43f5e;
+}
+
+/* DIGITAL TIME */
+.digital-time {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .hero-right {
+    padding: 15px;
+  }
+
+  .clock {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* LEFT */
+.hero-leftis {
+  z-index: 2;
+}
+
+.hero-leftis h2 {
+  color: #fff;
+  font-size: 26px;
+  margin-bottom: 10px;
+  animation: fadeSlide 1s ease;
+}
+
+.hero-leftis p {
+  opacity: 0.85;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* TEXT ANIMATION */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RIGHT CLOCK CONTAINER */
+.hero-right {
+  z-index: 2;
+  background: rgba(255,255,255,0.05);
+  padding: 25px;
+  border-radius: 50%;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 25px rgba(79,70,229,0.6);
+  transition: 0.3s;
+}
+
+.hero-right:hover {
+  transform: scale(1.05);
+}
+
+/* 🕒 ANALOG CLOCK */
+/* ===== PREMIUM CLOCK ===== */
+.clock {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+
+  /* glass + depth */
+  background: radial-gradient(circle at center, #0f172a 40%, #020617 100%);
+  border: 8px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    inset 0 0 20px rgba(255,255,255,0.05),
+    inset 0 0 40px rgba(79,70,229,0.2),
+    0 10px 30px rgba(0,0,0,0.6),
+    0 0 25px rgba(79,70,229,0.3);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  backdrop-filter: blur(10px);
+}
+
+/* CENTER DOT */
+.clock::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #6366f1;
+  border-radius: 50%;
+  position: absolute;
+  z-index: 10;
+
+  box-shadow: 0 0 10px #6366f1;
+}
+
+/* ===== TICKS (12 marks) ===== */
+.clock span {
+  position: absolute;
+  width: 3px;
+  height: 12px;
+  background: rgba(255,255,255,0.5);
+  top: 8px;
+  left: 50%;
+  transform-origin: center 60px;
+}
+
+/* ===== HAND COMMON ===== */
+.hand {
+  position: absolute;
+  bottom: 50%;
+  transform-origin: bottom;
+  transform: rotate(0deg);
+  border-radius: 10px;
+  transition: transform 0.5s cubic-bezier(0.4, 2.3, 0.3, 1);
+}
+
+/* HOUR */
+.hour {
+  width: 5px;
+  height: 32px;
+  background: linear-gradient(to top, #fff, #cbd5f5);
+}
+
+/* MINUTE */
+.minute {
+  width: 4px;
+  height: 45px;
+  background: linear-gradient(to top, #6366f1, #a5b4fc);
+}
+
+/* SECOND */
+.second {
+  width: 2px;
+  height: 55px;
+  background: #f43f5e;
+
+  /* smooth rotation */
+  transition: transform 0.2s linear;
+}
+
+/* ===== GLOW EFFECT ===== */
+.clock:hover {
+  transform: scale(1.05);
+  box-shadow:
+    inset 0 0 30px rgba(255,255,255,0.1),
+    0 0 40px rgba(99,102,241,0.6);
+}
+
+/* MINUTE HAND */
+.minute {
+  width: 3px;
+  height: 40px;
+  background: #4f46e5;
+}
+
+/* SECOND HAND */
+.second {
+  width: 2px;
+  height: 50px;
+  background: #f43f5e;
+}
+
+/* DIGITAL TIME BELOW */
+.digital-time {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.8;
+}

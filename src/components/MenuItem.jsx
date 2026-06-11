@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/MenuItem.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function MenuItem() {
   const { auth } = useAuth(); // ✅ token from context
 
@@ -78,7 +79,7 @@ export default function MenuItem() {
       const data = await res.json();
 
       if (res.ok) {
-        alert(editId ? "Updated Successfully" : "Created Successfully");
+        toast.success(editId ? "Updated Successfully" : "Created Successfully");
         setEditId(null);
         setFormData({
           outletId: "",
@@ -103,7 +104,7 @@ export default function MenuItem() {
         });
         fetchMenuItems();
       } else {
-        alert(data.message || "Failed");
+        toast.error(data.message || "Failed");
       }
     } catch (err) {
       console.log(err);

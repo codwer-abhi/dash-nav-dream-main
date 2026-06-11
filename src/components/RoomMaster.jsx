@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "../styles/RoomMaster.css";
 import { useAuth } from "./authcontext";
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx";
 export default function RoomMaster() {
   const { auth } = useAuth();
@@ -109,8 +110,8 @@ const fetchCharges = async () => {
 
   // ---------------- SUBMIT ----------------
   const handleSubmit = async () => {
-    if (!formData.roomName.trim()) return alert("Enter Room Name");
-    if (!formData.roomCategory) return alert("Select Room Category");
+    if (!formData.roomName.trim()) return toast.error("Enter Room Name");
+    if (!formData.roomCategory) return toast.error("Select Room Category");
 
     const payload = new FormData();
     payload.append("roomNo", formData.roomNo);
@@ -139,10 +140,26 @@ const fetchCharges = async () => {
 
       const data = await res.json();
       if (res.ok) {
-        alert("Room Created Successfully!");
+        toast.success("Room Created Successfully!");
         fetchList();
-      } else {
-        alert(data.message);
+        setFormData({
+  roomNo: "",
+  roomName: "",
+  roomCategory: "",
+  chargeMaster: "",   // ✅ ADD THIS
+  multiplePerson: false,
+  houseKeeping: "No",
+  status: "Active",
+  photo: null,
+  rates: {
+    occ1: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
+    occ2: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
+    occ3: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
+  }
+})
+      } 
+      else {
+        toast.error(data.message);
       }
     } catch (error) {
       console.log(error);
@@ -203,7 +220,7 @@ const fetchCharges = async () => {
     });
 
     if (res.ok) {
-      alert("Room Updated!");
+      toast.success("Room Updated!");
       setEditMode(false);
       fetchList();
     }

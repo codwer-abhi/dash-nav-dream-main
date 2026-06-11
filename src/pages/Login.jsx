@@ -33,13 +33,13 @@ const Login = () => {
     let response;
 
     if (loginType === "staff") {
-      response = await axios.post(`http://localhost:4000/user/login`, {
+      response = await axios.post(`${API_URL }/user/login`, {
         hotelCode: formData.hotelCode,
         username: formData.username,
         password: formData.password
       });
     } else {
-      response = await axios.post(`http://localhost:4000/user/loginowner`, {
+      response = await axios.post(`${API_URL}/user/loginowner`, {
         hotelCode: formData.hotelCode,
         password: formData.password
       });

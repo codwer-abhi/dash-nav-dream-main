@@ -5,6 +5,7 @@ import { useAuth } from "./authcontext";
 import "../styles/AppSidebar.css";
 import { ChevronRight, ChevronDown } from "lucide-react";
 import API_URL from "../utils/apiUrl.jsx";
+
 export default function AppSidebar() {
   const { auth } = useAuth();
   const [menuItems, setMenuItems] = useState([]);
@@ -14,7 +15,7 @@ export default function AppSidebar() {
 
   const fetchSidebar = async () => {
     try {
-      const res = await fetch(`http://localhost:4000/menu`, {
+      const res = await fetch(`${API_URL}/menu`, {
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
@@ -31,6 +32,7 @@ export default function AppSidebar() {
   }, [auth.isAuthenticated]);
 
   if (loading) return <div>Loading menu...</div>;
+console.log(menuItems);
 
   return (
     <aside className="sidebar">
@@ -101,11 +103,11 @@ export default function AppSidebar() {
                           isOpen ? "show" : ""
                         }`}
                       >
-                        {group.children.map((child) => (
-                          <NavLink key={child.url} to={child.url}>
-                            {child.title}
-                          </NavLink>
-                        ))}
+                    {group.children?.map((child) => (
+  <NavLink key={child.url} to={child.url}>
+    {child.title}
+  </NavLink>
+))}
                       </div>
                     </div>
                   );

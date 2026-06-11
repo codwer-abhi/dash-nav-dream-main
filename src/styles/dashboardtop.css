@@ -1,0 +1,148 @@
+/* 🌑 ROOT THEME */
+:root {
+  --bg-main: #0a0f1c;
+  --bg-card: #111827;
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --text-main: #e5e7eb;
+  --border-color: #1f2937;
+}
+
+/* 🌌 MAIN BACKGROUND */
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* 🧱 HEADER */
+header {
+  background: linear-gradient(135deg, #0a0f1c, #111827);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(10px);
+  animation: fadeSlideDown 0.5s ease;
+}
+
+/* 🧭 TITLE */
+header h1 {
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+header h1:hover {
+  color: var(--primary-light);
+  transform: translateX(3px);
+}
+
+/* 🎯 SIDEBAR AREA */
+.bg-background {
+  background: var(--bg-main);
+}
+
+/* 📦 CARD / CONTAINER */
+.bg-card {
+  background: var(--bg-card);
+}
+
+/* 🔘 USER BUTTON */
+button {
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.6);
+}
+
+/* 👤 PROFILE ICON */
+button.w-8 {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+}
+
+/* 📂 DROPDOWN MENU */
+[data-radix-popper-content-wrapper] {
+  animation: dropdownFade 0.3s ease;
+}
+
+/* 🔽 DROPDOWN BOX */
+.radix-dropdown-menu-content {
+  background: #0f172a;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 6px;
+  animation: scaleIn 0.25s ease;
+}
+
+/* 📄 DROPDOWN ITEMS */
+.radix-dropdown-menu-item {
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.radix-dropdown-menu-item:hover {
+  background: rgba(37, 99, 235, 0.2);
+  transform: translateX(4px);
+}
+
+/* ❌ LOGOUT */
+.text-destructive {
+  color: #ef4444;
+}
+
+.text-destructive:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* 📜 MAIN CONTENT */
+main {
+  animation: fadeIn 0.4s ease;
+}
+
+/* ✨ ANIMATIONS */
+
+/* Fade Down */
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Dropdown Fade */
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

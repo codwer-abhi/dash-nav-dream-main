@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/TaxStructure.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function TaxStructure() {
   const { auth } = useAuth();
 const [taxMasterList, setTaxMasterList] = useState([]);
@@ -67,12 +68,12 @@ useEffect(() => {
 
   /* ---------------- SUBMIT ---------------- */
  const handleSubmit = async () => {
-  if (!taxName.trim()) return alert("Enter Tax Structure Name");
+  if (!taxName.trim()) return toast.error("Enter Tax Structure Name");
 
   // 🔴 FRONTEND VALIDATION
   for (let i = 0; i < rows.length; i++) {
     if (!rows[i].taxMaster) {
-      return alert(`Select Tax in row ${i + 1}`);
+      return toast.error(`Select Tax in row ${i + 1}`);
     }
   }
 
@@ -92,11 +93,11 @@ useEffect(() => {
     const data = await res.json();
 
     if (res.ok) {
-      alert("Tax Structure Created");
-      resetForm();
+      toast.success("Tax Structure Created");
+      resetForm();  
       fetchTaxStructures();
     } else {
-      alert(data.message);
+      toast.error(data.message);
     }
   } catch (err) {
     console.log(err);
@@ -126,7 +127,7 @@ const startEdit = (row) => {
  const handleUpdate = async () => {
   for (let i = 0; i < rows.length; i++) {
     if (!rows[i].taxMaster) {
-      return alert(`Select Tax in row ${i + 1}`);
+      return toast.error(`Select Tax in row ${i + 1}`);
     }
   }
 
@@ -146,7 +147,7 @@ const startEdit = (row) => {
   );
 
   if (res.ok) {
-    alert("Updated Successfully");
+    toast.success("Updated Successfully");
     resetForm();
     fetchTaxStructures();
   }

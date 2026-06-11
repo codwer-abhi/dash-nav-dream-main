@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   LineChart,
   Line,
@@ -14,23 +14,157 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import "../styles/Dashboard.css";
-
+import { useAuth } from "../components/authcontext";
+import video from "../../public/huly_laser_remix_scene.webm"
+import API_URL from "../utils/apiUrl.jsx";
 const Dashboard = () => {
-  // -------- Table Data (from image) ----------
-  const propertyInfo = {
-    propertyId: "103",
-    companyCode: "ANA003",
-    serialNumber: "1001",
-    startDate: "01-04-2025",
-    endDate: "31-03-2026",
-    address: "A-2039 Ews Awas Vikas Colony, Hanspuram Naubasta",
-    country: "IN",
-    state: "UTTAR PRADESH",
-    city: "Kanpur",
-    name: "Analysis Software Servic",
-    mobile: "9161380170",
-    email: "pushpendragupt@yahoo.com",
+  const { auth } = useAuth();   // ✅ TOKEN FROM CONTEXT
+  const [user, setUser] = useState(null);
+const [time, setTime] = useState(new Date());
+const [greeting, setGreeting] = useState("");
+const [location, setLocation] = useState("Loading...");
+const [checkins, setCheckins] = useState([]);
+const [rooms, setRooms] = useState([]);
+
+useEffect(() => {
+  const fetchRooms = async () => {
+    try {
+      const res = await fetch(`${API_URL}/room-master/list`, {
+        headers: { Authorization: auth.token },
+      });
+
+      const data = await res.json();
+      setRooms(data.data || []);
+    } catch (err) {
+      console.log(err);
+    }
   };
+
+  if (auth.token) fetchRooms();
+}, [auth.token]);
+const availableRooms = rooms.filter((room) => {
+  return !checkins.some(
+    (b) =>
+      !b.isCheckedOut &&
+      b.rooms?.some((r) => String(r.room) === String(room._id))
+  );
+}).length;
+const totalRooms = rooms.length;
+
+const occupiedRooms = totalRooms - availableRooms;
+
+const occupancyPercent = totalRooms
+  ? Math.round((occupiedRooms / totalRooms) * 100)
+  : 0;
+useEffect(() => {
+  const fetchCheckins = async () => {
+    try {
+      const res = await fetch(`${API_URL}/checkin/my-checkins`, {
+        headers: {
+          Authorization: auth.token,
+        },
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        setCheckins(data.data || []);
+      }
+    } catch (err) {
+      console.log("Checkin Fetch Error:", err);
+    }
+  };
+
+  if (auth.token) fetchCheckins();
+}, [auth.token]);
+const today = new Date().toISOString().slice(0, 10);
+const todayValidCheckins = checkins.filter((c) => {
+  return (
+    c.checkInDate?.slice(0, 10) === today && 
+    !c.billSettled   // ❌ settled हटाओ
+  );
+});
+const totalCheckins = todayValidCheckins.length;
+
+
+
+
+const todayCheckins = checkins.filter(
+  (c) => c.checkInDate?.slice(0, 10) === today
+).length;
+const todayBooking = new Date().toISOString().slice(0, 10);
+
+const todayBookingsCount = todayValidCheckins.length;
+useEffect(() => {
+  const interval = setInterval(() => {
+    setTime(new Date());
+  }, 1000);
+
+  return () => clearInterval(interval);
+}, []);
+
+const seconds = time.getSeconds();
+const minutes = time.getMinutes();
+const hours = time.getHours();
+
+const secondDeg = seconds * 6;
+const minuteDeg = minutes * 6;
+const hourDeg = hours * 30 + minutes * 0.5;
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    const now = new Date();
+    setTime(now);
+
+    const hour = now.getHours();
+
+    if (hour < 12) setGreeting("Good Morning ☀️");
+    else if (hour < 17) setGreeting("Good Afternoon 🌤️");
+    else if (hour < 21) setGreeting("Good Evening 🌆");
+    else setGreeting("Good Night 🌙");
+  }, 1000);
+
+  return () => clearInterval(interval);
+}, []);
+useEffect(() => {
+  const fetchLocation = async () => {
+    try {
+      const res = await fetch("https://ipapi.co/json/");
+      const data = await res.json();
+
+      setLocation(`${data.city}, ${data.country_name}`);
+    } catch (error) {
+      setLocation("Location unavailable");
+    }
+  };
+
+  fetchLocation();
+}, []);
+const formattedTime = time.toLocaleTimeString();
+const formattedDate = time.toDateString();
+  // 🔥 FETCH USER DATA
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await fetch(`${API_URL}/user/logedin`, {
+          headers: {
+            Authorization: `Bearer ${auth.token}`, // ✅ IMPORTANT FIX
+          },
+        });
+
+        const data = await res.json();
+        console.log("Dashboard User:", data);
+
+        if (res.ok) {
+          setUser(data.data);
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    if (auth.token) fetchUser();
+  }, [auth.token]);
 
   // -------- Chart and stats data ----------
   const occupancyData = [
@@ -42,79 +176,146 @@ const Dashboard = () => {
     { date: "Oct 06", occupancy: 82, bookings: 70 },
     { date: "Oct 07", occupancy: 90, bookings: 75 },
   ];
+const totalRevenue = todayValidCheckins.reduce((total, booking) => {
+  const todayCharges = booking.postedCharges?.filter(
+    (charge) => charge.postDate === today
+  ) || [];
 
-  const topStats = [
-    { title: "TOTAL CHECK-INS", value: "128", sub: "+12 today", color: "#3B82F6" },
-    { title: "TOTAL REVENUE", value: "$48,600", sub: "+8% this week", color: "#22C55E" },
-    { title: "AVAILABLE ROOMS", value: "32 / 120", sub: "74% occupied", color: "#FACC15" },
-    { title: "BOOKINGS TODAY", value: "58", sub: "+5 new bookings", color: "#A78BFA" },
-  ];
+  const bookingTotal = todayCharges.reduce(
+    (sum, charge) => sum + Number(charge.amount || 0),
+    0
+  );
 
-  const bottomStats = [
-    { title: "Guest Satisfaction", value: "92%", status: "↑ Excellent", color: "#22C55E" },
-    { title: "Pending Service Requests", value: "14", status: "Resolve soon", color: "#FACC15" },
-    { title: "Upcoming Check-Ins", value: "25", status: "Next 24 hours", color: "#3B82F6" },
-    { title: "Total Guests", value: "310", status: "Current in-house", color: "#A78BFA" },
-  ];
+  return total + bookingTotal;
+}, 0);
+
+const topStats = [
+  {
+    title: "TOTAL CHECK-INS",
+    value: totalCheckins,
+    sub: "Today active check-ins",
+    color: "#3B82F6",
+  },
+  {
+    title: "TOTAL REVENUE",
+    value: `₹ ${Math.round(totalRevenue)}`,
+    sub: "Today's charge posting",
+    color: "#22C55E",
+  },
+  {
+    title: "AVAILABLE ROOMS",
+    value: `${availableRooms} / ${totalRooms}`,
+    sub: `${occupancyPercent}% occupied`,
+    color: "#FACC15",
+  },
+  {
+    title: "BOOKINGS TODAY",
+    value: todayBookingsCount,
+    sub: "Only today's bookings",
+    color: "#A78BFA",
+  },
+];
 
   // ---------- Pie chart data ----------
-  const todayBookings = 58;
-  const totalPossible = 100;
-  const pieData = [
-    { name: "Bookings", value: todayBookings },
-    { name: "Remaining", value: totalPossible - todayBookings },
-  ];
+const todayBookings = todayBookingsCount;
+const totalPossible = totalRooms || 100;
+const pieData = [
+  { name: "Today Bookings", value: todayBookings },
+  { name: "Remaining", value: totalPossible - todayBookings },
+];
   const COLORS = ["#6366F1", "#E5E7EB"];
+const bottomStats = [
+  { title: "Guest Satisfaction", value: "92%", status: "↑ Excellent", color: "#22C55E" },
+  { title: "Pending Service Requests", value: "14", status: "Resolve soon", color: "#FACC15" },
+  { title: "Upcoming Check-Ins", value: "25", status: "Next 24 hours", color: "#3B82F6" },
+  { title: "Total Guests", value: "310", status: "Current in-house", color: "#A78BFA" },
+];
+// 🟢 Last 5 days booking data
+const getLast5DaysData = () => {
+  const days = [];
 
+  for (let i = 4; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+
+    const dateStr = d.toISOString().slice(0, 10);
+
+    const count = checkins.filter(
+      (c) => c.checkInDate?.slice(0, 10) === dateStr
+    ).length;
+
+    days.push({
+      date: d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
+      bookings: count,
+    });
+  }
+
+  return days;
+};
+
+const bookingChartData = getLast5DaysData();
   return (
     <div className="dashboard-container">
       {/* Header */}
       <div className="dashboard-header">
-        <h2>Hotel Management Dashboard</h2>
-        <p>Monitor daily performance, occupancy, and guest activities.</p>
+        <h2>AXIS IT INFO Dashboard</h2>
       </div>
+    
+<div className="hero-section">
 
-    {/* ---------- Top Info Table ---------- */}
-<div className="info-table">
-  {/* Username Header */}
-  <div className="info-header">
-    <h3>Welcome, sa</h3>
-  </div>
-
-  <div className="info-table-content">
-    <div className="info-left">
-      <table>
-        <tbody>
-          <tr><td>Property ID</td><td>{propertyInfo.propertyId}</td></tr>
-          <tr><td>Company Code</td><td>{propertyInfo.companyCode}</td></tr>
-          <tr><td>Serial Number</td><td>{propertyInfo.serialNumber}</td></tr>
-          <tr><td>Start Date</td><td>{propertyInfo.startDate}</td></tr>
-          <tr><td>End Date</td><td>{propertyInfo.endDate}</td></tr>
-          <tr><td>Address</td><td>{propertyInfo.address}</td></tr>
-        </tbody>
-      </table>
+<video
+  className="hero-video"
+  src={video}
+  autoPlay
+  muted
+  playsInline
+  onLoadedMetadata={(e) => {
+    const vid = e.target;
+    vid.currentTime = vid.duration / 2;
+  }}
+  onEnded={(e) => {
+    const vid = e.target;
+    vid.currentTime = vid.duration / 2;
+    vid.play();
+  }}
+/>
+  {/* 🔥 Overlay Content */}
+  <div className="hero-content">
+    <div className="hero-leftis">
+      <h2>{greeting} {user?.name}</h2>
+      <p>📅 {formattedDate}</p>
+      <p>📍 {location}</p>
     </div>
 
-    <div className="info-right">
-      <table>
-        <tbody>
-          <tr><td>Country</td><td>{propertyInfo.country}</td></tr>
-          <tr><td>State</td><td>{propertyInfo.state}</td></tr>
-          <tr><td>City</td><td>{propertyInfo.city}</td></tr>
-          <tr><td>Name</td><td>{propertyInfo.name}</td></tr>
-          <tr><td>Mobile</td><td>{propertyInfo.mobile}</td></tr>
-          <tr><td>Email</td><td>{propertyInfo.email}</td></tr>
-        </tbody>
-      </table>
+    <div className="hero-right">
+      <div className="clock">
+        {[...Array(12)].map((_, i) => (
+          <span key={i} style={{ transform: `rotate(${i * 30}deg)` }} />
+        ))}
+
+        <div className="hand hour" style={{ transform: `rotate(${hourDeg}deg)` }} />
+        <div className="hand minute" style={{ transform: `rotate(${minuteDeg}deg)` }} />
+        <div className="hand second" style={{ transform: `rotate(${secondDeg}deg)` }} />
+      </div>
+
+      <div className="digital-time">
+        {time.toLocaleTimeString()}
+      </div>
     </div>
   </div>
 </div>
 
 
+    {/* ---------- Top Info Table ---------- */}
+
+  {/* Username Header */}
+ 
+ 
+
       {/* ---------- Top Stats ---------- */}
       <div className="stats-row">
-        {topStats.map((card, i) => (
-          <div key={i} className="card" style={{ borderLeftColor: card.color }}>
+       {topStats.map((card) => (
+  <div key={card.title} className="card" style={{ borderLeftColor: card.color }}>
             <div className="card-header">{card.title}</div>
             <div className="card-content">
               <p className="card-value" style={{ color: card.color }}>
@@ -136,21 +337,18 @@ const Dashboard = () => {
         <div className="chart-content">
           <div className="main-chart">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={occupancyData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="bookings" fill="#60A5FA" radius={[5, 5, 0, 0]} name="Bookings" />
-                <Line
-                  type="monotone"
-                  dataKey="occupancy"
-                  stroke="#22C55E"
-                  strokeWidth={2}
-                  dot={{ r: 4 }}
-                  name="Occupancy %"
-                />
-              </BarChart>
+        <BarChart data={bookingChartData}>
+  <CartesianGrid strokeDasharray="3 3" />
+  <XAxis dataKey="date" />
+  <YAxis />
+  <Tooltip />
+  <Bar
+    dataKey="bookings"
+    fill="#3B82F6"
+    radius={[6, 6, 0, 0]}
+    name="Bookings"
+  />
+</BarChart>
             </ResponsiveContainer>
           </div>
 
@@ -182,8 +380,8 @@ const Dashboard = () => {
 
       {/* ---------- Bottom Stats ---------- */}
       <div className="stats-row">
-        {bottomStats.map((card, i) => (
-          <div key={i} className="card bottom-card">
+       {bottomStats.map((card) => (
+  <div key={card.title} className="card bottom-card">
             <div className="card-content text-center">
               <p className="bottom-title">{card.title}</p>
               <p className="bottom-value" style={{ color: card.color }}>

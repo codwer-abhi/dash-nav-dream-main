@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/TableMaster.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function TableMaster() {
   const { auth } = useAuth();
 
@@ -50,7 +51,7 @@ export default function TableMaster() {
   /* ================= CREATE / UPDATE ================= */
   const handleSubmit = async () => {
     if (!formData.outletId || !formData.tableName || !formData.tableCode) {
-      return alert("All fields are required");
+      return toast.error("All fields are required");
     }
 
     const url = editId
@@ -71,12 +72,12 @@ export default function TableMaster() {
     const data = await res.json();
 
     if (res.ok) {
-      alert(editId ? "Updated Successfully" : "Created Successfully");
+      toast.success(editId ? "Updated Successfully" : "Created Successfully");
       setEditId(null);
       setFormData({ outletId: "", tableName: "", tableCode: "" });
       fetchTables();
     } else {
-      alert(data.message || "Something went wrong");
+      toast.error(data.message || "Something went wrong");
     }
   };
 

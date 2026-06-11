@@ -1,26 +1,72 @@
+
 import React, { useMemo, useState } from "react";
 import "../styles/GuestLedger.css";
 
 export default function GuestLedgerModal({ booking, onClose }) {
   if (!booking) return null;
 
-  const charges = booking.postedCharges || [];
-
   const [search, setSearch] = useState("");
 
-  // 🔹 Filter charges
+  // 🔹 Charges (DR)
+  const charges = booking.postedCharges || [];
+
+  // 🔹 Room Inclusions (DR)
+  const inclusionRows = (booking.roomInclusions || [])
+    .filter((inc) => {
+      if (inc.chargePost === "ONCE") return inc.posted;
+      return true;
+    })
+    .map((inc) => ({
+      postDate: inc.createdAt?.split("T")[0] || "",
+      chargeHead: inc.chargeName || "Room Inclusion",
+      amount: inc.amount,
+      type: "DR",
+      source: "INCLUSION",
+      user: "-"
+    }));
+
+  // 🔹 Posted Charges → DR
+  const chargeRows = charges.map((c) => ({
+    ...c,
+    postDate: c.postDate,
+    chargeHead: c.chargeHead,
+    amount: c.amount,
+    type: "DR",
+    source: c.source || "MANUAL",
+    user: c.postedBy || "-"
+  }));
+
+  // 🔹 Advance Charges → CR ✅
+  const advanceRows = (booking.advanceCharges || []).map((a) => ({
+    postDate: a.vrDate,
+    chargeHead: "Advance (" + (a.mode || "Payment") + ")",
+    amount: a.amount,
+    type: "CR",
+    source: "ADVANCE",
+    user: "-"
+  }));
+
+  // 🔹 Merge All
+  const allCharges = [...chargeRows, ...inclusionRows, ...advanceRows];
+
+  // 🔹 Filter
   const filteredCharges = useMemo(() => {
-    return charges.filter((c) =>
+    return allCharges.filter((c) =>
       c.chargeHead?.toLowerCase().includes(search.toLowerCase())
     );
-  }, [charges, search]);
+  }, [allCharges, search]);
+
+  // 🔹 Sort by date
+  const sortedCharges = [...filteredCharges].sort(
+    (a, b) => new Date(a.postDate) - new Date(b.postDate)
+  );
 
   // 🔹 Running Balance
   let runningBalance = 0;
 
-  const rows = filteredCharges.map((c) => {
-    const debit = Number(c.amount || 0);
-    const credit = 0;
+  const rows = sortedCharges.map((c) => {
+    const debit = c.type === "DR" ? Number(c.amount || 0) : 0;
+    const credit = c.type === "CR" ? Number(c.amount || 0) : 0;
 
     runningBalance += debit - credit;
 
@@ -37,7 +83,6 @@ export default function GuestLedgerModal({ booking, onClose }) {
 
   return (
     <div className="ledger-overlay">
-
       <div className="ledger-modal">
 
         {/* HEADER */}
@@ -74,7 +119,6 @@ export default function GuestLedgerModal({ booking, onClose }) {
 
         {/* TABLE */}
         <table className="ledger-table">
-
           <thead>
             <tr>
               <th>Date</th>
@@ -84,12 +128,11 @@ export default function GuestLedgerModal({ booking, onClose }) {
               <th>Balance</th>
               <th>Dr/Cr</th>
               <th>User</th>
-              <th>Split</th>
+              <th>Source</th>
             </tr>
           </thead>
 
           <tbody>
-
             {rows.map((r, i) => (
               <tr key={i}>
                 <td>{r.postDate}</td>
@@ -97,9 +140,9 @@ export default function GuestLedgerModal({ booking, onClose }) {
                 <td>{r.debit.toFixed(2)}</td>
                 <td>{r.credit.toFixed(2)}</td>
                 <td>{r.balance.toFixed(2)}</td>
-                <td>Dr</td>
+                <td>{r.type}</td>
                 <td>{r.user || "-"}</td>
-                <td>1</td>
+                <td>{r.source}</td>
               </tr>
             ))}
 
@@ -109,20 +152,18 @@ export default function GuestLedgerModal({ booking, onClose }) {
               <td>{totalDebit.toFixed(2)}</td>
               <td>{totalCredit.toFixed(2)}</td>
               <td>{(totalDebit - totalCredit).toFixed(2)}</td>
-              <td>Dr</td>
+              <td></td>
               <td></td>
               <td></td>
             </tr>
-
           </tbody>
-
         </table>
 
         <div className="ledger-footer">
           Showing {rows.length} entries
         </div>
-
       </div>
     </div>
   );
 }
+

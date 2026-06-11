@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/MenuCategory.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function MenuCategory() {
   const { auth } = useAuth(); // 🔐 token from context
 console.log(auth.token);
@@ -62,7 +63,7 @@ useEffect(() => {
 
   /* ================= CREATE ================= */
   const handleSubmit = async () => {
-  if (!formData.categoryName) return alert("Category name required");
+  if (!formData.categoryName) return toast.error("Category name required");
 
   const payload = {
     ...formData,
@@ -83,11 +84,11 @@ useEffect(() => {
     const data = await res.json();
 
     if (res.ok) {
-      alert("Category created");
+      toast.success("Category created");
       resetForm();
       fetchList();
     } else {
-      alert(data.message);
+      toast.error(data.message);
     }
   } catch (err) {
     console.log(err);
@@ -123,7 +124,7 @@ useEffect(() => {
       );
 
       if (res.ok) {
-        alert("Updated successfully");
+        toast.success("Updated successfully");
         resetForm();
         fetchList();
       }

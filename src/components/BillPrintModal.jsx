@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from "react";
 import "../styles/BillPrint.css";
+import toast from "react-hot-toast";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
-export default function BillPrintModal({ booking, onClose }) {
+export default function BillPrintModal({
+  booking,
+  onClose,
+  onRefresh
+}) {
   const [cityName, setCityName] = useState("");
 const [stateName, setStateName] = useState("");
 const [countryName, setCountryName] = useState("");
@@ -33,20 +38,21 @@ const handleChargePost = async () => {
 
     const data = await res.json();
 
-    alert(data.message);
+    if (!res.ok) {
+      toast.error(data.message || "Charge posting failed");
+      return;
+    }
 
-    // ❌ REMOVE THIS BLOCK
-    // generate-bill call hata diya
+    toast.success("Charge Posted Successfully");
 
-    // 🔥 only charge status update
-if (data.success) {
-  alert("Charge Posted Successfully");
+    // ✅ parent refresh
+    if (onRefresh) {
+      await onRefresh();
+    }
 
-  // 🔥 FULL PAGE REFRESH
-  window.location.reload();
-}
   } catch (err) {
     console.error(err);
+    toast.error("Server Error");
   }
 };
   if (!booking) return null;
@@ -234,7 +240,7 @@ const handlePrint = async () => {
   const roomRentCharge = charges.find(c => c.source === "ROOM_RENT");
 
   if (!roomRentCharge) {
-    alert("⚠ Charge posting not done.");
+    toast.error("⚠ Charge posting not done.");
     return;
   }
 
@@ -270,6 +276,49 @@ const handlePrint = async () => {
     console.error(err);
   }
 };
+// 🔹 Posted Charges (DR)
+const chargeRows = (booking.postedCharges || []).map(c => ({
+  postDate: c.postDate,
+  chargeHead: c.chargeHead,
+  amount: c.amount,
+  type: "DR"
+}));
+
+// 🔹 Room Inclusions (DR)
+const inclusionRows = (booking.roomInclusions || []).map(inc => ({
+  postDate: inc.createdAt?.split("T")[0],
+  chargeHead: inc.chargeName || "Room Inclusion",
+  amount: inc.amount,
+  type: "DR"
+}));
+
+// 🔹 Advance (CR)
+const advanceRows = (booking.advanceCharges || []).map(a => ({
+  postDate: a.vrDate,
+  chargeHead: "Advance (" + (a.mode || "Payment") + ")",
+  amount: a.amount,
+  type: "CR"
+}));
+
+// 🔥 FINAL DATA
+const allRows = [...chargeRows, ...inclusionRows, ...advanceRows];
+let balance = 0;
+
+const rows = allRows
+  .sort((a, b) => new Date(a.postDate) - new Date(b.postDate))
+  .map(r => {
+    const debit = r.type === "DR" ? r.amount : 0;
+    const credit = r.type === "CR" ? r.amount : 0;
+
+    balance += debit - credit;
+
+    return {
+      ...r,
+      debit,
+      credit,
+      balance
+    };
+  });
 return (
     <div className="bill-overlay">
       <div className="bill-container">
@@ -293,15 +342,15 @@ return (
               </tr>
             </thead>
             <tbody>
-              {charges.map((c, i) => (
-                <tr key={i}>
-                  <td>{c.postDate}</td>
-                  <td>{c.chargeHead}</td>
-                  <td>{c.amount.toFixed(2)}</td>
-                  <td>0.00</td>
-                  <td>{c.amount.toFixed(2)}</td>
-                </tr>
-              ))}
+{rows.map((r, i) => (
+  <tr key={i}>
+    <td>{r.postDate}</td>
+    <td>{r.chargeHead}</td>
+    <td>{r.debit.toFixed(2)}</td>
+    <td>{r.credit.toFixed(2)}</td>
+    <td>{r.balance.toFixed(2)}</td>
+  </tr>
+))}
             </tbody>
           </table>
 
@@ -404,26 +453,16 @@ return (
         <th>Credit</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
-        <td>{booking.checkOutDate}</td>
-        <td>Room Charge</td>
-        <td>{roomRent?.amount.toFixed(2)}</td>
-        <td>0.00</td>
-      </tr>
-      <tr>
-        <td>{booking.checkOutDate}</td>
-        <td>CGST</td>
-        <td>{cgst?.amount.toFixed(2)}</td>
-        <td>0.00</td>
-      </tr>
-      <tr>
-        <td>{booking.checkOutDate}</td>
-        <td>SGST</td>
-        <td>{sgst?.amount.toFixed(2)}</td>
-        <td>0.00</td>
-      </tr>
-    </tbody>
+   <tbody>
+  {rows.map((r, i) => (
+    <tr key={i}>
+      <td>{r.postDate}</td>
+      <td>{r.chargeHead}</td>
+      <td>{r.debit.toFixed(2)}</td>
+      <td>{r.credit.toFixed(2)}</td>
+    </tr>
+  ))}
+</tbody>
   </table>
 
   {/* ================= TOTAL ================= */}

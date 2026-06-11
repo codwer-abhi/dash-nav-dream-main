@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/KOTPrintingSetup.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function KOTPrintingSetup() {
   const { auth } = useAuth();
 
@@ -58,10 +59,10 @@ export default function KOTPrintingSetup() {
       const data = await res.json();
 
       if (res.ok) {
-        alert("KOT Printing Saved Successfully");
+        toast.success("KOT Printing Saved Successfully");
         fetchKOTList();
       } else {
-        alert(data.message || "Save failed");
+        toast.error(data.message || "Save failed");
       }
     } catch (err) {
       console.error(err);

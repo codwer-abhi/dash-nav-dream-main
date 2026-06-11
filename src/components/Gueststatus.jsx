@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../styles/GuestStatus.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function GuestStatus() {
   const { auth } = useAuth(); // ⭐ token access
 
@@ -44,7 +45,7 @@ export default function GuestStatus() {
 
   // ---------------- CREATE ----------------
   const handleSubmit = async () => {
-    if (!formData.name.trim()) return alert("Enter status name");
+    if (!formData.name.trim()) return toast.error("Enter status name");
 
     const payload = { name: formData.name };
 
@@ -61,11 +62,11 @@ export default function GuestStatus() {
       const data = await res.json();
 
       if (res.ok) {
-        alert("Guest Status Added Successfully!");
+        toast.success("Guest Status Added Successfully!");
         setFormData({ name: "" });
         fetchList();
       } else {
-        alert(data.message || "Failed to add");
+        toast.error(data.message || "Failed to add");
       }
     } catch (error) {
       console.log(error);
@@ -104,13 +105,13 @@ export default function GuestStatus() {
       const data = await res.json();
 
       if (res.ok) {
-        alert("Updated Successfully!");
+        toast.success("Updated Successfully!");
         setEditMode(false);
         setEditId(null);
         setFormData({ name: "" });
         fetchList();
       } else {
-        alert(data.message || "Update failed");
+        toast.error(data.message || "Update failed");
       }
     } catch (error) {
       console.log(error);

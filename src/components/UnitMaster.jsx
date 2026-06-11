@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/UnitMaster.css";
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx";
 export default function UnitMaster() {
   const { auth } = useAuth();
@@ -42,7 +43,7 @@ export default function UnitMaster() {
   // ---------------- SUBMIT ----------------
   const handleSubmit = async () => {
     if (!form.unitName) {
-      alert("Unit Name is required");
+      toast.error("Unit Name is required");
       return;
     }
 
@@ -63,7 +64,7 @@ export default function UnitMaster() {
       });
 
       if (res.ok) {
-        alert(editId ? "Unit Updated" : "Unit Created");
+        toast.success(editId ? "Unit Updated" : "Unit Created");
         setForm({ unitName: "", isActive: true });
         setEditId(null);
         fetchUnits();

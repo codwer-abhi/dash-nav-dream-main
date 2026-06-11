@@ -3,6 +3,7 @@ import "../styles/OutletSetup.css";
 import { useAuth } from "./authcontext";
 import OutletList from "./OutletList";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 /* ================= YES / NO SELECT ================= */
 const YesNoSelect = ({ label, name, value, onChange }) => (
   <div className="field">
@@ -127,7 +128,7 @@ const handleChange = (e) => {
     body: fd
   });
 
-  alert(editId ? "Outlet Updated Successfully" : "Outlet Created Successfully");
+  toast.success(editId ? "Outlet Updated Successfully" : "Outlet Created Successfully");
 
   setFormData(initialState);
   setCompanyLogo(null);

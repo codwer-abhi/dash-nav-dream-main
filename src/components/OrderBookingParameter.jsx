@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/OrderBookingParameter.css";
-
+import toast from "react-hot-toast";
 export default function OrderBookingParameter() {
 
   const { auth } = useAuth();
@@ -43,7 +43,7 @@ export default function OrderBookingParameter() {
 
       if (res.ok) {
 
-        alert("Saved Successfully");
+        toast.success("Saved Successfully");
 
       }
 

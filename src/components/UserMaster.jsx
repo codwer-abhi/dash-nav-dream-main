@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/UserMaster.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function UserMaster() {
   const { auth } = useAuth();
 
@@ -42,7 +43,7 @@ export default function UserMaster() {
 
   // ---------------- CREATE / UPDATE ----------------
   const handleSubmit = async () => {
-    if (!formData.name.trim()) return alert("Enter name");
+    if (!formData.name.trim()) return toast.error("Enter name");
 
     const payload = {
       username: formData.name,
@@ -68,7 +69,7 @@ export default function UserMaster() {
       });
 
       if (res.ok) {
-        alert(editId ? "Updated Successfully" : "Created Successfully");
+        toast.success(editId ? "Updated Successfully" : "Created Successfully");
         setEditId(null);
         setFormData({
           name: "",

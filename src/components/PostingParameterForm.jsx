@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import "../styles/PostingParameterForm.css";
 import axios from "axios";
 import { useAuth } from "./authcontext"; 
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx"; // ✅ API URL import
 export default function PostingParameterForm() {
   const { auth } = useAuth(); // ⭐ Token from context
@@ -35,11 +36,11 @@ export default function PostingParameterForm() {
         }
       );
 
-      alert("Posting Parameters Saved Successfully");
+      toast.success("Posting Parameters Saved Successfully");
       console.log("API Response:", res.data);
     } catch (error) {
       console.error("Error:", error);
-      alert("Failed to save data");
+      toast.error("Failed to save data");
     }
   };
 

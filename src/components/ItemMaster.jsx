@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/ItemMaster.css";
 import { useAuth } from "./authcontext";
 import { List } from "lucide-react";
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx";
 export default function ItemMaster() {
   const { auth } = useAuth(); // ✅ token from context
@@ -49,7 +50,7 @@ console.log(list);
 
   /* ================= SUBMIT ================= */
   const handleSubmit = async () => {
-    if (!formData.itemName) return alert("Item name required");
+    if (!formData.itemName) return toast.error("Item name required");
 
     const fd = new FormData();
     fd.append("itemName", formData.itemName);
@@ -70,7 +71,7 @@ console.log(list);
     });
 
     if (res.ok) {
-      alert(editId ? "Item Updated" : "Item Created");
+      toast.success(editId ? "Item Updated" : "Item Created");
       resetForm();
       fetchItems();
     }

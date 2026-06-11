@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../styles/AdvanceChargeModal.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function AdvanceChargeModal({
   isOpen,
   onClose,
@@ -70,7 +71,7 @@ export default function AdvanceChargeModal({
 
   const handleSubmit = async () => {
     if (!form.chargePayment || !form.amount) {
-      return alert("Charge / Payment and Amount required");
+      return toast.error("Charge / Payment and Amount required");
     }
 
     try {
@@ -91,15 +92,15 @@ export default function AdvanceChargeModal({
       const data = await res.json();
 
       if (res.ok) {
-        alert("Advance Charge Added");
+        toast.success("Advance Charge Added");
         onSuccess(Number(form.amount));
         onClose();
       } else {
-        alert(data.message || "Failed");
+        toast.error(data.message || "Failed");
       }
     } catch (err) {
       console.log(err);
-      alert("Server error");
+      toast.error("Server error");
     } finally {
       setLoading(false);
     }

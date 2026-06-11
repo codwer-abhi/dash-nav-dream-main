@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../styles/RoomFeature.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function RoomFeature() {
   const { auth } = useAuth();
 
@@ -47,7 +48,7 @@ export default function RoomFeature() {
 
   // ---------------- CREATE FEATURE ----------------
   const handleSubmit = async () => {
-    if (!formData.name.trim()) return alert("Enter feature name!");
+    if (!formData.name.trim()) return toast.error("Enter feature name!");
 
     const payload = {
       name: formData.name,
@@ -67,11 +68,11 @@ export default function RoomFeature() {
       const data = await res.json();
 
       if (res.ok) {
-        alert("Room Feature Added!");
+        toast.success("Room Feature Added!");
         setFormData({ name: "", active: "Yes" });
         fetchList();
       } else {
-        alert(data.message || "Failed");
+        toast.error(data.message || "Failed");
       }
     } catch (err) {
       console.log(err);
@@ -137,13 +138,13 @@ export default function RoomFeature() {
       const data = await res.json();
 
       if (res.ok) {
-        alert("Updated Successfully!");
+        toast.success("Updated Successfully!");
         setEditMode(false);
         setEditId(null);
         setFormData({ name: "", active: "Yes" });
         fetchList();
       } else {
-        alert(data.message || "Update failed");
+        toast.error(data.message || "Update failed");
       }
     } catch (err) {
       console.log(err);

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/StateRegister.css";
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx";
 export default function StateRegister() {
   const { auth } = useAuth();
@@ -55,7 +56,7 @@ export default function StateRegister() {
   /* ---------------- SUBMIT ---------------- */
 const handleSubmit = async () => {
   if (!form.stateName || !form.stateCode || !form.countryId) {
-    alert("Please fill all required fields");
+    toast.error("Please fill all required fields");
     return;
   }
 
@@ -83,11 +84,11 @@ const handleSubmit = async () => {
   const data = await res.json();
 
   if (!res.ok) {
-    alert(data.message || "Operation failed");
+    toast.error(data.message || "Operation failed");
     return;
   }
 
-  alert(editId ? "State Updated" : "State Created");
+  toast.success(editId ? "State Updated" : "State Created");
   setForm({ stateName: "", stateCode: "", countryId: "" });
   setEditId(null);
   fetchStates();

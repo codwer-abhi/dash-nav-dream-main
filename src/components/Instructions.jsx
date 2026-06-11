@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import "../styles/Instructions.css";
 import { useAuth } from "../components/authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function Instructions() {
   const { auth } = useAuth(); // ⭐ Token access
 
@@ -46,13 +47,13 @@ export default function Instructions() {
       const data = await res.json();
 
       if (res.ok) {
-        alert("Instructions Saved Successfully!");
+        toast.success("Instructions Saved Successfully!");
       } else {
-        alert(data.message || "Error saving instructions");
+        toast.error(data.message || "Error saving instructions");
       }
     } catch (error) {
       console.log(error);
-      alert("Something went wrong!");
+      toast.error("Something went wrong!");
     }
   };
 

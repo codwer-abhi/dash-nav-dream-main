@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "./authcontext";
 import "../styles/DepartmentRegister.css";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function DepartmentRegister() {
   const { auth } = useAuth();
 
@@ -59,7 +60,7 @@ export default function DepartmentRegister() {
       });
 
       if (res.ok) {
-        alert(editId ? "Department Updated" : "Department Created");
+        toast.success(editId ? "Department Updated" : "Department Created");
         setForm({ departmentName: "", shortName: "", departmentNature: "" });
         setEditId(null);
         fetchDepartments();

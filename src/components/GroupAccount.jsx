@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../styles/GroupAccount.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function GroupAccount() {
   const { auth } = useAuth();
 
@@ -53,7 +54,7 @@ export default function GroupAccount() {
   // ---------------- CREATE ----------------
   const handleSubmit = async () => {
     if (!formData.groupName || !formData.nature || !formData.mainGroup) {
-      return alert("All fields are required");
+      return toast.error("All fields are required");
     }
 
     const payload = {
@@ -79,11 +80,11 @@ export default function GroupAccount() {
       const data = await res.json();
 
       if (res.ok) {
-        alert("Group Account Created");
+        toast.success("Group Account Created");
         resetForm();
         fetchList();
       } else {
-        alert(data.message || "Failed");
+        toast.error(data.message || "Failed");
       }
     } catch (err) {
       console.log(err);
@@ -126,7 +127,7 @@ export default function GroupAccount() {
       );
 
       if (res.ok) {
-        alert("Updated Successfully");
+        toast.success("Updated Successfully");
         resetForm();
         fetchList();
       }

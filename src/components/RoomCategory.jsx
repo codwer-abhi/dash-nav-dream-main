@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../styles/RoomCategory.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function RoomCategory() {
   const { auth } = useAuth();
 const [chargeList, setChargeList] = useState([]);
@@ -13,24 +14,24 @@ const [chargeList, setChargeList] = useState([]);
   const [editId, setEditId] = useState(null);
 
   // ---------------- FORM DATA ----------------
-  const [formData, setFormData] = useState({
-    roomType: "",
-    multiplePerson: "",
-    shortName: "",
-    roomsAvailable: "",
-    revenueCharge: "",
-    includeRoomCount: "Active",
-    amenities: "",
-    mapCode: "",
-    images: [],
-
-    rates: {
-      occ1: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
-      occ2: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
-      occ3: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
-      occ4: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
-    },
-  });
+  const initialFormState = {
+  roomType: "",
+  multiplePerson: "",
+  shortName: "",
+  roomsAvailable: "",
+  revenueCharge: "",
+  includeRoomCount: "Active",
+  amenities: "",
+  mapCode: "",
+  images: [],
+  rates: {
+    occ1: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
+    occ2: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
+    occ3: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
+    occ4: { highRate: "0", rackRate: "0", disk1Rate: "0", disk2Rate: "0", disk3Rate: "0" },
+  },
+};
+const [formData, setFormData] = useState(initialFormState);
   const fetchChargeList = async () => {
   try {
     const res = await fetch(`${API_URL}/charge-master/list`, {
@@ -132,10 +133,17 @@ const [chargeList, setChargeList] = useState([]);
     const data = await res.json();
 
     if (res.ok) {
-      alert("Room Category Created!");
+      toast.success("Room Category Created!");
       fetchList();
-    } else {
-      alert(data.message);
+    }
+    if (res.ok) {
+  toast.success("Room Category Created!");
+  fetchList();
+
+  setFormData(initialFormState);   // ✅ reset form
+}
+    else {
+      toast.error(data.message);
     }
   };
 
@@ -207,7 +215,7 @@ const [chargeList, setChargeList] = useState([]);
 console.log("all data",res);
 
     if (res.ok) {
-      alert("Updated Successfully");
+      toast.success("Updated Successfully");
       setEditMode(false);
       fetchList();
     }

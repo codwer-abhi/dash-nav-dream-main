@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "../styles/BusinessSource.css";
 import { useAuth } from "./authcontext";
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx";
 export default function BusinessSource() {
   const { auth } = useAuth();
@@ -49,7 +50,7 @@ console.log("list",list);
 
   // ---------------- CREATE BUSINESS SOURCE ----------------
  const handleSubmit = async () => {
-  if (!formData.name.trim()) return alert("Please enter business source name");
+  if (!formData.name.trim()) return toast.error("Please enter business source name");
 
   const payload = {
     name: formData.name,
@@ -69,11 +70,11 @@ console.log("list",list);
     const data = await res.json();
 
     if (res.ok) {
-      alert("Business Source Added Successfully!");
+      toast.success("Business Source Added Successfully!");
       setFormData({ name: "", active: "Yes" });
       fetchList();
     } else {
-      alert(data.message || "Something went wrong");
+      toast.error(data.message || "Something went wrong");
     }
   } catch (error) {
     console.log(error);
@@ -138,13 +139,13 @@ const handleUpdate = async () => {
     const data = await res.json();
 
     if (res.ok) {
-      alert("Updated Successfully!");
+      toast.success("Updated Successfully!");
       setEditMode(false);
       setEditId(null);
       setFormData({ name: "", active: "Yes" });
       fetchList(); // reload list
     } else {
-      alert(data.message || "Update failed");
+      toast.error(data.message || "Update failed");
     }
   } catch (error) {
     console.log(error);

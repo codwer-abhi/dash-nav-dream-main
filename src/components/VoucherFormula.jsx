@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "../styles/VoucherFormula.css";
 import { useAuth } from "./authcontext";
-
+import toast from "react-hot-toast";
 export default function VoucherFormula() {
   const { auth } = useAuth();
 
@@ -11,8 +11,10 @@ export default function VoucherFormula() {
   const [rows, setRows] = useState([]);
   const [list, setList] = useState([]);
   const [editId, setEditId] = useState(null);
-
   /* ================= FETCH OUTLET DROPDOWN ================= */
+  const getTodayDate = () => {
+  return new Date().toISOString().split("T")[0];
+};
   const fetchVoucherOptions = async () => {
     try {
       const res = await fetch("http://localhost:4000/outlet/", {
@@ -118,7 +120,7 @@ export default function VoucherFormula() {
   /* ================= SUBMIT ================= */
   const handleSubmit = async () => {
     if (!voucherType || !applyDate || rows.length === 0) {
-      alert("All fields required");
+      toast.error("All fields required");
       return;
     }
 
@@ -157,10 +159,10 @@ export default function VoucherFormula() {
       const data = await res.json();
 
       if (res.ok) {
-        alert(data.message);
+        toast.success(data.message);
         fetchList();
       } else {
-        alert(data.message);
+        toast.error(data.message);
       }
     } catch (err) {
       console.log(err);

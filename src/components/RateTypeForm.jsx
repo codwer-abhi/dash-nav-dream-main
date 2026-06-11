@@ -4,6 +4,7 @@ import "../styles/RateTypeForm.css";
 import axios from "axios";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function RateTypeForm() {
   const { auth } = useAuth(); // ⭐ token from Auth Context
 
@@ -39,11 +40,11 @@ export default function RateTypeForm() {
         }
       );
 
-      alert("Rate Types Saved Successfully!");
+      toast.success("Rate Types Saved Successfully!");
       console.log("Response:", res.data);
     } catch (error) {
       console.error("Error:", error);
-      alert("Failed to save rate types!");
+      toast.error("Failed to save rate types!");
     }
   };
 

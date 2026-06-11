@@ -56,6 +56,7 @@ import MealTimeRegister from "./components/MealTimeRegister";
 import NCTypeMaster from "./components/NcTypeRegister";
 import ParameterTabs from "./components/ParameterTabs";
 import RewardPointsMaster from "./components/RewardPointsMaster";
+import AnalysisReport from "./components/AnalysisReport";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -109,6 +110,7 @@ const App = () => (
           <Route path="/finance/banquet-billing" element={<ProtectedRoute><DashboardLayout><BanquetBilling /></DashboardLayout></ProtectedRoute>} />
           <Route path="/finance/inquiry-follow-up" element={<ProtectedRoute><DashboardLayout><InquiryFollowUp /></DashboardLayout></ProtectedRoute>} />
           <Route path="/finance/performa-invoice" element={ <ProtectedRoute><DashboardLayout><PerformaInvoice /></DashboardLayout></ProtectedRoute>} />
+          <Route path="/reports/analysis-report" element={ <ProtectedRoute><DashboardLayout><AnalysisReport /></DashboardLayout></ProtectedRoute>} />
           <Route path="/reports/sales-register" element={ <ProtectedRoute><DashboardLayout><SalesRegister /></DashboardLayout></ProtectedRoute>} />
           <Route path="/reports/cashier-report" element={ <ProtectedRoute><DashboardLayout><CashierReport /></DashboardLayout></ProtectedRoute>} />
           <Route path="/reports/daily-function-sheet" element={ <ProtectedRoute><DashboardLayout><DailyFunctionSheet /></DashboardLayout></ProtectedRoute>} />

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "../styles/TaxMaster.css";
 import { useAuth } from "./authcontext";
+import toast from "react-hot-toast";
 import API_URL from "../utils/apiUrl.jsx";
 export default function TaxMaster() {
   const { auth } = useAuth();
@@ -82,7 +83,7 @@ useEffect(() => {
   // ---------- CREATE / UPDATE ----------
   const handleSubmit = async () => {
     if (!formData.taxName.trim()) {
-      return alert("Tax Name is required");
+      return toast.error("Tax Name is required");
     }
 
     const url = editId
@@ -104,11 +105,11 @@ useEffect(() => {
       const data = await res.json();
 
       if (res.ok) {
-        alert(editId ? "Tax Updated" : "Tax Created");
+        toast.success(editId ? "Tax Updated" : "Tax Created");
         resetForm();
         fetchTaxes();
       } else {
-        alert(data.message || "Operation failed");
+        toast.error(data.message || "Operation failed");
       }
     } catch (err) {
       console.log(err);

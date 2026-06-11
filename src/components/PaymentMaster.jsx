@@ -2,15 +2,16 @@ import React, { useEffect, useState } from "react";
 import "../styles/PaymentMaster.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function PaymentMaster() {
   const { auth } = useAuth();
 
-  const [formData, setFormData] = useState({
-    paymentName: "",
-    ledgerAccountId: "",
-    acPosting: "",
-    nature: "",
-  });
+ const [formData, setFormData] = useState({
+  paymentName: "",
+  ledgerAccountId: "",  // ✅ correct field
+  acPosting: "",
+  nature: "",
+});
 
   const [list, setList] = useState([]);
   const [ledgerList, setLedgerList] = useState([]);
@@ -30,7 +31,10 @@ console.log(formData);
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
+      console.log("data of list",data.data);
       setList(data.data || []);
+      console.log("data of list",list);
+      
       setLoading(false);
     } catch (err) {
       console.log(err);
@@ -40,7 +44,7 @@ console.log(formData);
 
   /* ---------------- FETCH LEDGER LIST ---------------- */
   const fetchLedgers = async () => {
-    const res = await fetch(`${API_URL}/ledger-account/list`, {
+    const res = await fetch(`${API_URL}/ledger/list`, {
       headers: { Authorization: auth.token },
     });
     const data = await res.json();
@@ -57,7 +61,7 @@ console.log(formData);
   /* ---------------- SUBMIT ---------------- */
   const handleSubmit = async () => {
     if (!formData.paymentName || !formData.ledgerAccountId) {
-      return alert("Fill all required fields");
+      return toast.error("Fill all required fields");
     }
 
     const url = editId
@@ -76,9 +80,9 @@ console.log(formData);
     });
 
     const data = await res.json();
-
+console.log("formData", formData);
     if (res.ok) {
-      alert(editId ? "Updated Successfully" : "Created Successfully");
+      toast.success(editId ? "Updated Successfully" : "Created Successfully");
       setFormData({
         paymentName: "",
         ledgerAccountId: "",
@@ -88,7 +92,7 @@ console.log(formData);
       setEditId(null);
       fetchPayments();
     } else {
-      alert(data.message);
+      toast.error(data.message);
     }
   };
 
@@ -208,7 +212,7 @@ console.log(formData);
                 <tr key={row._id}>
                   <td>{i + 1}</td>
                   <td>{row.paymentName}</td>
-                  <td>{row.ledgerAccountId?.accountName}</td>
+                  <td>{row.ledgerAccountId?.accountName || "N/A"}</td>
                   <td>{row.acPosting}</td>
                   <td>{row.nature}</td>
                   <td>

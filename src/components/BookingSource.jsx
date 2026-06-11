@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../styles/BookingSource.css";
 import { useAuth } from "./authcontext";
 import API_URL from "../utils/apiUrl.jsx";
+import toast from "react-hot-toast";
 export default function BookingSource() {
   const { auth } = useAuth();
 
@@ -37,7 +38,7 @@ console.log(list);
   }, [auth.isAuthenticated]);
 
   const handleSubmit = async () => {
-    if (!formData.name.trim()) return alert("Please enter booking source name");
+    if (!formData.name.trim()) return toast.error("Please enter booking source name");
 
     const payload = { name: formData.name, active: formData.active === "Yes" ? true : false };
     try {
@@ -53,10 +54,10 @@ console.log(list);
       const data = await res.json();
 
       if (res.ok) {
-        alert("Booking Source Added!");
+        toast.success("Booking Source Added!");
         setFormData({ name: "", active: "Yes" });
         fetchList();
-      } else alert(data.message);
+      } else toast.error(data.message);
     } catch (err) {
       console.log(err);
     }
@@ -94,12 +95,12 @@ console.log(list);
       const data = await res.json();
 
       if (res.ok) {
-        alert("Updated Successfully!");
+        toast.success("Updated Successfully!");
         setEditMode(false);
         setEditId(null);
         setFormData({ name: "", active: "Yes" });
         fetchList();
-      } else alert(data.message);
+      } else toast.error(data.message);
     } catch (err) {
       console.log(err);
     }
