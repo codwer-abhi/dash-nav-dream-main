@@ -24,28 +24,40 @@ export default function AdvanceChargeModal({
   });
 
   // ✅ Auto fill date & time
-  useEffect(() => {
-    if (!isOpen || !booking) return;
+ useEffect(() => {
+  if (!isOpen || !booking) return;
 
-    setForm((prev) => ({
-      ...prev,
-      vrDate: booking.checkInDate,
-      time:
-        booking.checkInTime ||
-        new Date().toLocaleTimeString("en-IN", {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-    }));
-  }, [isOpen, booking]);
+  setForm((prev) => ({
+    ...prev,
+    vrDate: formatDate(booking.checkInDate),
+    time:
+      booking.checkInTime ||
+      new Date().toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+  }));
+}, [isOpen, booking]);
+const formatDate = (date) => {
+  if (!date) return "";
 
+  const d = new Date(date);
+
+  if (isNaN(d.getTime())) return "";
+
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
   // ✅ Fetch payment master
   useEffect(() => {
     if (!isOpen || !auth?.token) return;
 
     const fetchPayments = async () => {
       try {
-        const res = await fetch(`${API_URL}/payment-master`, {
+        const res = await fetch(`http://localhost:4000/payment-master`, {
           headers: { Authorization: auth.token },
         });
         const data = await res.json();
@@ -78,7 +90,7 @@ export default function AdvanceChargeModal({
       setLoading(true);
 
       const res = await fetch(
-        `${API_URL}/checkin/${booking.folioNo}/advance-charge`,
+        `http://localhost:4000/checkin/${booking.folioNo}/advance-charge`,
         {
           method: "POST",
           headers: {
@@ -88,6 +100,7 @@ export default function AdvanceChargeModal({
           body: JSON.stringify(form),
         }
       );
+console.log("folio data",booking.folioNo);
 
       const data = await res.json();
 
@@ -141,7 +154,7 @@ export default function AdvanceChargeModal({
                 >
                   <option value="">Select</option>
                   {paymentList.map((p) => (
-                    <option key={p._id} value={p._id}>
+                    <option key={p.id} value={p.id}>
                       {p.paymentName}
                     </option>
                   ))}

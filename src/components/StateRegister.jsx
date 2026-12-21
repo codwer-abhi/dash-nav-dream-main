@@ -24,7 +24,7 @@ export default function StateRegister() {
 
   /* ---------------- FETCH COUNTRIES ---------------- */
   const fetchCountries = async () => {
-    const res = await fetch(`${API_URL}/country`, {
+    const res = await fetch(`http://localhost:4000/country`, {
       headers: { Authorization: auth.token },
     });
     const data = await res.json();
@@ -34,7 +34,7 @@ export default function StateRegister() {
   /* ---------------- FETCH STATES ---------------- */
   const fetchStates = async () => {
     try {
-      const res = await fetch(`${API_URL}/state`, {
+      const res = await fetch(`http://localhost:4000/state`, {
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
@@ -67,8 +67,8 @@ const handleSubmit = async () => {
   };
 
   const url = editId
-    ? `${API_URL}/state/${editId}`
-    : `${API_URL}/state`;
+    ? `http://localhost:4000/state/${editId}`
+    : `http://localhost:4000/state`;
 
   const method = editId ? "PUT" : "POST";
 
@@ -96,11 +96,11 @@ const handleSubmit = async () => {
 
   /* ---------------- EDIT ---------------- */
   const handleEdit = (row) => {
-    setEditId(row._id);
+    setEditId(row.id);
     setForm({
       stateName: row.stateName,
       stateCode: row.stateCode,
-      countryId: row.countryId?._id,
+      countryId: row.countryId?.id,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -109,7 +109,7 @@ const handleSubmit = async () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this state?")) return;
 
-    const res = await fetch(`${API_URL}/state/${id}`, {
+    const res = await fetch(`http://localhost:4000/state/${id}`, {
       method: "DELETE",
       headers: { Authorization: auth.token },
     });
@@ -152,7 +152,7 @@ const handleSubmit = async () => {
           >
             <option value="">Select Country</option>
             {countries.map((c) => (
-              <option key={c._id} value={c._id}>
+              <option key={c.id} value={c.id}>
                 {c.countryName}
               </option>
             ))}
@@ -186,7 +186,7 @@ const handleSubmit = async () => {
               </tr>
             ) : (
               states.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.stateName}</td>
                   <td>{row.countryId?.countryName}</td>
@@ -195,7 +195,7 @@ const handleSubmit = async () => {
                   <td>{row.createdBy?.username || "Admin"}</td>
                   <td className="actions">
                     <button className="edit" onClick={() => handleEdit(row)}>Edit</button>
-                    <button className="delete" onClick={() => handleDelete(row._id)}>Delete</button>
+                    <button className="delete" onClick={() => handleDelete(row.id)}>Delete</button>
                   </td>
                 </tr>
               ))

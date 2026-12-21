@@ -20,7 +20,7 @@ export default function UserPermission() {
     if (!auth.isAuthenticated) return;
 
     axios
-      .get(`${API_URL}/user-permission/users`, {
+      .get(`http://localhost:4000/user-permission/users`, {
         headers: { Authorization: auth.token }
       })
       .then(res => setUsers(res.data.data))
@@ -32,7 +32,7 @@ export default function UserPermission() {
     if (!auth.isAuthenticated) return;
 
     axios
-      .get(`${API_URL}/sidebar-data/sidebar`, {
+      .get(`http://localhost:4000/sidebar-data/sidebar`, {
         headers: { Authorization: auth.token }
       })
       .then(res => {
@@ -55,7 +55,7 @@ export default function UserPermission() {
     if (!section || !auth.isAuthenticated) return;
 
     axios
-      .get(`${API_URL}/sidebar-data/sidebar`, {
+      .get(`http://localhost:4000/sidebar-data/sidebar`, {
         headers: { Authorization: auth.token }
       })
       .then(res => {
@@ -81,29 +81,55 @@ export default function UserPermission() {
   }, [section, auth.isAuthenticated]);
 
   /* ================= MERGE SAVED PERMISSIONS ================= */
-  useEffect(() => {
-    if (!userMasterId || !section) return;
+ /* ================= MERGE SAVED PERMISSIONS ================= */
+useEffect(() => {
+  if (!userMasterId || !section || !auth.isAuthenticated) return;
 
-    axios
-      .get(`${API_URL}/user-permission`, {
-        params: { userMasterId, section },
-        headers: { Authorization: auth.token }
-      })
-      .then(res => {
-        const saved = res.data.data || [];
+  axios
+    .get(`http://localhost:4000/user-permission`, {
+      params: {
+        userMasterId,
+        section
+      },
+      headers: {
+        Authorization: auth.token
+      }
+    })
+    .then(res => {
+      const saved = res.data.data || [];
 
-        setPermissions(prev =>
-          prev.map(row => {
-            const match = saved.find(
-              p => p.screenName === row.screen
-            );
-            return match
-              ? { ...row, ...match.permissions }
-              : row;
-          })
-        );
-      });
-  }, [userMasterId, section]);
+      console.log("Saved permissions from API:", saved);
+
+      setPermissions(prev =>
+        prev.map(row => {
+
+          const match = saved.find(
+            p => p.screenName === row.screen
+          );
+
+          if (!match) {
+            return row;
+          }
+
+          return {
+            ...row,
+
+            view: Boolean(match.canView),
+            insert: Boolean(match.canInsert),
+            edit: Boolean(match.canEdit),
+            delete: Boolean(match.canDelete)
+          };
+        })
+      );
+    })
+    .catch(err => {
+      console.error(
+        "Fetch permissions error:",
+        err.response?.data || err.message
+      );
+    });
+
+}, [userMasterId, section, auth.isAuthenticated]);
 
   /* ================= TOGGLE ================= */
   const togglePermission = (index, action) => {
@@ -122,22 +148,26 @@ export default function UserPermission() {
   const handleSubmit = async () => {
     try {
       for (const row of permissions) {
-        await axios.post(
-          `${API_URL}/user-permission`,
-          {
-            userMasterId,
-            firmName: "Analysis Demonstration Package 2025-26",
-            section,
-            screenName: row.screen,
-            permissions: {
-              view: row.view,
-              insert: row.insert,
-              edit: row.edit,
-              delete: row.delete
-            }
-          },
-          { headers: { Authorization: auth.token } }
-        );
+      await axios.post(
+  `http://localhost:4000/user-permission`,
+  {
+    userMasterId,
+    firmName: "Analysis Demonstration Package 2025-26",
+    section,
+    screenName: row.screen,
+
+    canView: row.view,
+    canInsert: row.insert,
+    canEdit: row.edit,
+    canDelete: row.delete,
+    canPrint: false
+  },
+  {
+    headers: {
+      Authorization: auth.token
+    }
+  }
+);
       }
 
       toast.success("Permissions saved successfully");
@@ -158,7 +188,7 @@ export default function UserPermission() {
         >
           <option value="">Select User</option>
           {users.map(u => (
-            <option key={u._id} value={u._id}>
+            <option key={u.id} value={u.id}>
               {u.username}
             </option>
           ))}

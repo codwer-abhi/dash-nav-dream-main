@@ -36,7 +36,7 @@ export default function CheckoutParameterForm() {
     e.preventDefault();
 
     try {
-      const res = await fetch(`${API_URL}/checkout-parameters/save`, {
+      const res = await fetch(`http://localhost:4000/checkout-parameters/save`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

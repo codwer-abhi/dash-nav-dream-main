@@ -29,7 +29,7 @@ export default function RoomFeature() {
   // ---------------- FETCH LIST ----------------
   const fetchList = async () => {
     try {
-      const res = await fetch(`${API_URL}/room-feature/list`, {
+      const res = await fetch(`http://localhost:4000/room-feature/list`, {
         headers: { Authorization: auth.token },
       });
 
@@ -56,7 +56,7 @@ export default function RoomFeature() {
     };
 
     try {
-      const res = await fetch(`${API_URL}/room-feature/create`, {
+      const res = await fetch(`http://localhost:4000/room-feature/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -85,7 +85,7 @@ export default function RoomFeature() {
 
     try {
       const res = await fetch(
-        `${API_URL}/room-feature/delete/${id}`,
+        `http://localhost:4000/room-feature/delete/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: auth.token },
@@ -93,7 +93,7 @@ export default function RoomFeature() {
       );
 
       if (res.ok) {
-        setList((prev) => prev.filter((item) => item._id !== id));
+        setList((prev) => prev.filter((item) => item.id !== id));
       }
     } catch (err) {
       console.log(err);
@@ -103,7 +103,7 @@ export default function RoomFeature() {
   // ---------------- EDIT FEATURE ----------------
   const startEdit = (row) => {
     setEditMode(true);
-    setEditId(row._id);
+    setEditId(row.id);
 
     // BOOLEAN + STRING दोनों handle होंगे
     const activeValue =
@@ -124,7 +124,7 @@ export default function RoomFeature() {
 
     try {
       const res = await fetch(
-        `${API_URL}/room-feature/update/${editId}`,
+        `http://localhost:4000/room-feature/update/${editId}`,
         {
           method: "PUT",
           headers: {
@@ -242,7 +242,7 @@ export default function RoomFeature() {
             </tr>
           ) : filtered.length ? (
             filtered.map((row, index) => (
-              <tr key={row._id}>
+              <tr key={row.id}>
                 <td>{index + 1}</td>
                 <td>{row.name}</td>
                 <td>System</td>
@@ -256,7 +256,7 @@ export default function RoomFeature() {
                   </button>
                   <button
                     className="rf-delete"
-                    onClick={() => handleDelete(row._id)}
+                    onClick={() => handleDelete(row.id)}
                   >
                     Delete
                   </button>

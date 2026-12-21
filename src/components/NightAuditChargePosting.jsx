@@ -14,7 +14,7 @@ export default function NightAuditChargePosting() {
     const loadBusinessDate = async () => {
       try {
         const res = await fetch(
-          `${API_URL}/night-audit/business-date`,
+          `http://localhost:4000/night-audit/business-date`,
           {
             headers: {
               Authorization: auth.token,
@@ -45,7 +45,7 @@ export default function NightAuditChargePosting() {
       setLoading(true);
 
       const res = await fetch(
-        `${API_URL}/night-audit/charge-posting`,
+        `http://localhost:4000/night-audit/charge-posting`,
         {
           method: "POST",
           headers: {

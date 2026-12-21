@@ -30,7 +30,7 @@ export default function RateTypeForm() {
 
     try {
       const res = await axios.post(
-        `${API_URL}/rate-type/save`,
+        `http://localhost:4000/rate-type/save`,
         formData,
         {
           headers: {

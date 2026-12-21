@@ -39,7 +39,7 @@ const [natureMap, setNatureMap] = useState({});
   // ---------------- FETCH LEDGERS ----------------
   const fetchLedgers = async () => {
     try {
-      const res = await fetch(`${API_URL}/ledger/list`, {
+      const res = await fetch(`http://localhost:4000/ledger/list`, {
         headers: { Authorization: auth.token }
       });
       const data = await res.json();
@@ -54,7 +54,7 @@ const [natureMap, setNatureMap] = useState({});
   // ---------------- FETCH GROUP ACCOUNTS ----------------
  const fetchGroups = async () => {
   try {
-    const res = await fetch(`${API_URL}/group-account/list`, {
+    const res = await fetch(`http://localhost:4000/group-account/list`, {
       headers: { Authorization: auth.token }
     });
     const data = await res.json();
@@ -65,7 +65,7 @@ const [natureMap, setNatureMap] = useState({});
     // 🔥 groupName -> nature mapping
     const map = {};
     groups.forEach(g => {
-      map[g._id] = g.nature;
+      map[g.id] = g.nature;
 
     });
     setNatureMap(map);
@@ -86,8 +86,8 @@ const [natureMap, setNatureMap] = useState({});
   // ---------------- SUBMIT ----------------
   const handleSubmit = async () => {
     const url = editId
-      ? `${API_URL}/ledger/update/${editId}`
-      : `${API_URL}/ledger/create`;
+      ? `http://localhost:4000/ledger/update/${editId}`
+      : `http://localhost:4000/ledger/create`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -130,11 +130,11 @@ const [natureMap, setNatureMap] = useState({});
 
   // ---------------- EDIT ----------------
 const handleEdit = (row) => {
-  setEditId(row._id);
+  setEditId(row.id);
 
   setForm({
     ...row,
-    userGroup: row.userGroup?._id || ""
+    userGroup: row.userGroup?.id || ""
   });
 
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -146,7 +146,7 @@ const handleEdit = (row) => {
     if (!window.confirm("Delete this ledger?")) return;
 
     try {
-      const res = await fetch(`${API_URL}/ledger/delete/${id}`, {
+      const res = await fetch(`http://localhost:4000/ledger/delete/${id}`, {
         method: "DELETE",
         headers: { Authorization: auth.token }
       });
@@ -175,7 +175,7 @@ const handleEdit = (row) => {
             <select name="userGroup" value={form.userGroup} onChange={handleChange}>
               <option value="">Select Group</option>
               {groupList.map((g) => (
-                <option key={g._id} value={g._id}>
+                <option key={g.id} value={g.id}>
                   {g.groupName}
                 </option>
               ))}
@@ -295,7 +295,7 @@ const handleEdit = (row) => {
               </tr>
             ) : (
               list.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.accountName}</td>
               <td>{row.userGroup?.nature || "Other"}</td>
@@ -306,7 +306,7 @@ const handleEdit = (row) => {
                   <td>{row.createdBy?.username || "Admin"}</td>
                   <td>
                     <button className="edit" onClick={() => handleEdit(row)}>Edit</button>
-                    <button className="delete" onClick={() => handleDelete(row._id)}>Delete</button>
+                    <button className="delete" onClick={() => handleDelete(row.id)}>Delete</button>
                   </td>
                 </tr>
               ))

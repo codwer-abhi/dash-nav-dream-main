@@ -27,7 +27,7 @@ console.log(formData);
   /* ---------------- FETCH PAYMENT LIST ---------------- */
   const fetchPayments = async () => {
     try {
-      const res = await fetch(`${API_URL}/payment-master`, {
+      const res = await fetch(`http://localhost:4000/payment-master`, {
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
@@ -44,7 +44,7 @@ console.log(formData);
 
   /* ---------------- FETCH LEDGER LIST ---------------- */
   const fetchLedgers = async () => {
-    const res = await fetch(`${API_URL}/ledger/list`, {
+    const res = await fetch(`http://localhost:4000/ledger/list`, {
       headers: { Authorization: auth.token },
     });
     const data = await res.json();
@@ -65,8 +65,8 @@ console.log(formData);
     }
 
     const url = editId
-      ? `${API_URL}/payment-master/${editId}`
-      : `${API_URL}/payment-master`;
+      ? `http://localhost:4000/payment-master/${editId}`
+      : `http://localhost:4000/payment-master`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -98,10 +98,10 @@ console.log("formData", formData);
 
   /* ---------------- EDIT ---------------- */
   const startEdit = (row) => {
-    setEditId(row._id);
+    setEditId(row.id);
     setFormData({
       paymentName: row.paymentName,
-      ledgerAccountId: row.ledgerAccountId?._id,
+      ledgerAccountId: row.ledgerAccountId?.id,
       acPosting: row.acPosting,
       nature: row.nature,
     });
@@ -111,7 +111,7 @@ console.log("formData", formData);
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this payment?")) return;
 
-    await fetch(`${API_URL}/payment-master/${id}`, {
+    await fetch(`http://localhost:4000/payment-master/${id}`, {
       method: "DELETE",
       headers: { Authorization: auth.token },
     });
@@ -143,7 +143,7 @@ console.log("formData", formData);
             >
               <option value="">Select</option>
               {ledgerList.map((l) => (
-                <option key={l._id} value={l._id}>
+                <option key={l.id} value={l.id}>
                   {l.accountName}
                 </option>
               ))}
@@ -209,7 +209,7 @@ console.log("formData", formData);
               </tr>
             ) : (
               list.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.paymentName}</td>
                   <td>{row.ledgerAccountId?.accountName || "N/A"}</td>
@@ -221,7 +221,7 @@ console.log("formData", formData);
                     </button>
                     <button
                       className="delete"
-                      onClick={() => handleDelete(row._id)}
+                      onClick={() => handleDelete(row.id)}
                     >
                       Delete
                     </button>

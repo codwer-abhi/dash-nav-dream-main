@@ -27,7 +27,7 @@ export default function PostingParameterForm() {
 
     try {
       const res = await axios.post(
-        `${API_URL}/posting-parameters/save`,
+        `http://localhost:4000/posting-parameters/save`,
         formData,
         {
           headers: {

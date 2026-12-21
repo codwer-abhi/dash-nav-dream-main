@@ -32,7 +32,7 @@ export default function GroupAccount() {
   const fetchList = async () => {
     try {
       const res = await fetch(
-        `${API_URL}/group-account/list`,
+        `http://localhost:4000/group-account/list`,
         {
           headers: { Authorization: auth.token },
         }
@@ -66,7 +66,7 @@ export default function GroupAccount() {
 
     try {
       const res = await fetch(
-        `${API_URL}/group-account/create`,
+        `http://localhost:4000/group-account/create`,
         {
           method: "POST",
           headers: {
@@ -94,7 +94,7 @@ export default function GroupAccount() {
   // ---------------- EDIT ----------------
   const startEdit = (row) => {
     setEditMode(true);
-    setEditId(row._id);
+    setEditId(row.id);
 
     setFormData({
       groupName: row.groupName,
@@ -115,7 +115,7 @@ export default function GroupAccount() {
 
     try {
       const res = await fetch(
-        `${API_URL}/group-account/update/${editId}`,
+        `http://localhost:4000/group-account/update/${editId}`,
         {
           method: "PUT",
           headers: {
@@ -142,7 +142,7 @@ export default function GroupAccount() {
 
     try {
       const res = await fetch(
-        `${API_URL}/group-account/delete/${id}`,
+        `http://localhost:4000/group-account/delete/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: auth.token },
@@ -150,7 +150,7 @@ export default function GroupAccount() {
       );
 
       if (res.ok) {
-        setList((prev) => prev.filter((i) => i._id !== id));
+        setList((prev) => prev.filter((i) => i.id !== id));
       }
     } catch (err) {
       console.log(err);
@@ -288,7 +288,7 @@ const MAIN_GROUP_OPTIONS = [
             </tr>
           ) : filtered.length ? (
             filtered.map((row) => (
-              <tr key={row._id}>
+              <tr key={row.id}>
                 <td>{row.groupName}</td>
                 <td>{row.nature}</td>
                 <td>{row.mainGroup}</td>
@@ -302,7 +302,7 @@ const MAIN_GROUP_OPTIONS = [
                   </button>
                   <button
                     className="ga-delete"
-                    onClick={() => handleDelete(row._id)}
+                    onClick={() => handleDelete(row.id)}
                   >
                     Delete
                   </button>

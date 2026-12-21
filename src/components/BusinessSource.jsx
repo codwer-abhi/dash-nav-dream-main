@@ -30,7 +30,7 @@ const [editId, setEditId] = useState(null);
   // ---------------- FETCH BUSINESS SOURCE LIST ----------------
   const fetchList = async () => {
     try {
-      const res = await fetch(`${API_URL}/business-source/list`, {
+      const res = await fetch(`http://localhost:4000/business-source/list`, {
         headers: { Authorization: auth.token },
       });
 
@@ -58,7 +58,7 @@ console.log("list",list);
   };
 
   try {
-    const res = await fetch(`${API_URL}/business-source/create`, {
+    const res = await fetch(`http://localhost:4000/business-source/create`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -87,7 +87,7 @@ console.log("list",list);
 
     try {
       const res = await fetch(
-        `${API_URL}/business-source/delete/${id}`,
+        `http://localhost:4000/business-source/delete/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: auth.token },
@@ -95,7 +95,7 @@ console.log("list",list);
       );
 
       if (res.ok) {
-        setList((prev) => prev.filter((item) => item._id !== id));
+        setList((prev) => prev.filter((item) => item.id !== id));
       }
     } catch (error) {
       console.log(error);
@@ -109,7 +109,7 @@ console.log("list",list);
   );
   const startEdit = (row) => {
   setEditMode(true);
-  setEditId(row._id);
+  setEditId(row.id);
   setFormData({
     name: row.name,
     active: row.active ? "Yes" : "No",
@@ -125,7 +125,7 @@ const handleUpdate = async () => {
 
   try {
     const res = await fetch(
-      `${API_URL}/business-source/update/${editId}`,
+      `http://localhost:4000/business-source/update/${editId}`,
       {
         method: "PUT",
         headers: {
@@ -233,7 +233,7 @@ const handleUpdate = async () => {
               </tr>
             ) : filtered.length > 0 ? (
               filtered.map((row, index) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{index + 1}</td>
                   <td>{row.name}</td>
                   <td>System</td>
@@ -245,7 +245,7 @@ const handleUpdate = async () => {
 
                     <button
                       className="delete-btn"
-                      onClick={() => handleDelete(row._id)}
+                      onClick={() => handleDelete(row.id)}
                     >
                       Delete
                     </button>

@@ -24,7 +24,7 @@ export default function DepartmentRegister() {
   // ---------- FETCH ----------
   const fetchDepartments = async () => {
     try {
-      const res = await fetch(`${API_URL}/department/list`, {
+      const res = await fetch(`http://localhost:4000/department/list`, {
         headers: { Authorization: auth.token }
       });
       const data = await res.json();
@@ -44,8 +44,8 @@ export default function DepartmentRegister() {
   // ---------- SUBMIT ----------
   const handleSubmit = async () => {
     const url = editId
-      ? `${API_URL}/department/update/${editId}`
-      : `${API_URL}/department/create`;
+      ? `http://localhost:4000/department/update/${editId}`
+      : `http://localhost:4000/department/create`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -72,7 +72,7 @@ export default function DepartmentRegister() {
 
   // ---------- EDIT ----------
   const handleEdit = (row) => {
-    setEditId(row._id);
+    setEditId(row.id);
     setForm({
       departmentName: row.departmentName,
       shortName: row.shortName,
@@ -87,7 +87,7 @@ export default function DepartmentRegister() {
 
     try {
       const res = await fetch(
-        `${API_URL}/department/delete/${id}`,
+        `http://localhost:4000/department/delete/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: auth.token }
@@ -169,7 +169,7 @@ export default function DepartmentRegister() {
               </tr>
             ) : (
               list.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.departmentName}</td>
                   <td>{row.shortName}</td>
@@ -180,7 +180,7 @@ export default function DepartmentRegister() {
                     </button>
                     <button
                       className="delete"
-                      onClick={() => handleDelete(row._id)}
+                      onClick={() => handleDelete(row.id)}
                     >
                       🗑 Delete
                     </button>

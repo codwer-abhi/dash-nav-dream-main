@@ -19,7 +19,7 @@ export default function SundryMaster() {
   // ---------------- FETCH LIST ----------------
   const fetchList = async () => {
     try {
-      const res = await fetch(`${API_URL}/sundry/list`, {
+      const res = await fetch(`http://localhost:4000/sundry/list`, {
         headers: { Authorization: auth.token }
       });
 
@@ -48,8 +48,8 @@ export default function SundryMaster() {
     }
 
     const url = editId
-      ? `${API_URL}/sundry/update/${editId}`
-      : `${API_URL}/sundry/create`;
+      ? `http://localhost:4000/sundry/update/${editId}`
+      : `http://localhost:4000/sundry/create`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -80,7 +80,7 @@ export default function SundryMaster() {
 
   // ---------------- EDIT ----------------
   const startEdit = (row) => {
-    setEditId(row._id);
+    setEditId(row.id);
     setFormData({
       sundryName: row.sundryName,
       nature: row.nature,
@@ -95,7 +95,7 @@ export default function SundryMaster() {
 
     try {
       const res = await fetch(
-        `${API_URL}/sundry/delete/${id}`,
+        `http://localhost:4000/sundry/delete/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: auth.token }
@@ -177,14 +177,14 @@ export default function SundryMaster() {
               </tr>
             ) : list.length ? (
               list.map((row, i) => (
-                <tr key={row._id} className="row-animate">
+                <tr key={row.id} className="row-animate">
                   <td>{i + 1}</td>
                   <td>{row.sundryName}</td>
                   <td>{row.nature}</td>
                   <td>{row.calcSign}</td>
                   <td>
                     <button className="edit" onClick={() => startEdit(row)}>Edit</button>
-                    <button className="delete" onClick={() => handleDelete(row._id)}>Delete</button>
+                    <button className="delete" onClick={() => handleDelete(row.id)}>Delete</button>
                   </td>
                 </tr>
               ))

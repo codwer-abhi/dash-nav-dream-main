@@ -30,7 +30,7 @@ export default function NightAuditProcess() {
       setLoading(true);
 
       const res = await fetch(
-        `${API_URL}/night-audit`,
+        `http://localhost:4000/night-audit`,
         {
           method: "POST",
           headers: {

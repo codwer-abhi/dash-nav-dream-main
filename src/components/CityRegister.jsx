@@ -27,7 +27,7 @@ export default function CityRegister() {
   // FETCH STATES
   const fetchStates = async () => {
     try {
-      const res = await fetch(`${API_URL}/state`, {
+      const res = await fetch(`http://localhost:4000/state`, {
         headers: { Authorization: auth.token }
       });
       const data = await res.json();
@@ -40,7 +40,7 @@ export default function CityRegister() {
   // FETCH COUNTRIES
   const fetchCountries = async () => {
     try {
-      const res = await fetch(`${API_URL}/country`, {
+      const res = await fetch(`http://localhost:4000/country`, {
         headers: { Authorization: auth.token }
       });
       const data = await res.json();
@@ -53,7 +53,7 @@ export default function CityRegister() {
   // FETCH CITIES
   const fetchCities = async () => {
     try {
-      const res = await fetch(`${API_URL}/city/list`, {
+      const res = await fetch(`http://localhost:4000/city/list`, {
         headers: { Authorization: auth.token }
       });
       const data = await res.json();
@@ -80,8 +80,8 @@ export default function CityRegister() {
     }
 
     const url = editId
-      ? `${API_URL}/city/update/${editId}`
-      : `${API_URL}/city/create`;
+      ? `http://localhost:4000/city/update/${editId}`
+      : `http://localhost:4000/city/create`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -114,7 +114,7 @@ export default function CityRegister() {
 
   // EDIT
   const handleEdit = (row) => {
-    setEditId(row._id);
+    setEditId(row.id);
     setForm({
       cityName: row.cityName,
       state: row.state,
@@ -129,7 +129,7 @@ export default function CityRegister() {
     if (!window.confirm("Delete this city?")) return;
 
     try {
-      const res = await fetch(`${API_URL}/city/delete/${id}`, {
+      const res = await fetch(`http://localhost:4000/city/delete/${id}`, {
         method: "DELETE",
         headers: { Authorization: auth.token }
       });
@@ -166,7 +166,7 @@ export default function CityRegister() {
           >
             <option value="">Select Country</option>
             {countries.map((c) => (
-              <option key={c._id} value={c.countryName}>
+              <option key={c.id} value={c.countryName}>
                 {c.countryName}
               </option>
             ))}
@@ -183,7 +183,7 @@ export default function CityRegister() {
           >
             <option value="">Select State</option>
             {states.map((s) => (
-              <option key={s._id} value={s.stateName}>
+              <option key={s.id} value={s.stateName}>
                 {s.stateName}
               </option>
             ))}
@@ -228,7 +228,7 @@ export default function CityRegister() {
               </tr>
             ) : (
               list.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.cityName}</td>
                   <td>{row.country}</td>
@@ -244,7 +244,7 @@ export default function CityRegister() {
                     </button>
                     <button
                       className="city__btn city__btn--delete"
-                      onClick={() => handleDelete(row._id)}
+                      onClick={() => handleDelete(row.id)}
                     >
                       Delete
                     </button>

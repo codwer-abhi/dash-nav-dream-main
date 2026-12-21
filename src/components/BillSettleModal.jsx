@@ -23,7 +23,7 @@ export default function BillSettleModal({ isOpen, onClose, booking, onSuccess })
 
   // ================= FETCH PAYMENT MASTER =================
   useEffect(() => {
-    fetch(`${API_URL}/payment-master`, {
+    fetch(`http://localhost:4000/payment-master`, {
       headers: { Authorization: auth.token }
     })
       .then(res => res.json())
@@ -127,7 +127,7 @@ if (rows.length === 0) {
     }));
 
     const res = await fetch(
-      `${API_URL}/checkin/settle-bill/${booking._id}`,
+      `http://localhost:4000/checkin/settle-bill/${booking.id}`,
       {
         method: "POST",
         headers: {
@@ -176,7 +176,7 @@ if (rows.length === 0) {
             value={form.chargePayment}
             onChange={e => {
               const id = e.target.value;
-              const payment = paymentMasters.find(p => p._id === id);
+              const payment = paymentMasters.find(p => p.id === id);
 
               setForm({
                 ...form,
@@ -187,7 +187,7 @@ if (rows.length === 0) {
           >
             <option value="">Select</option>
             {paymentMasters.map(p => (
-              <option key={p._id} value={p._id}>
+              <option key={p.id} value={p.id}>
                 {p.paymentName}
               </option>
             ))}

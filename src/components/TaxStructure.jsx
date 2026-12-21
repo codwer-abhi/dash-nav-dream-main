@@ -29,7 +29,7 @@ const [rows, setRows] = useState([
   /* ---------------- FETCH LIST ---------------- */
   const fetchTaxStructures = async () => {
     try {
-      const res = await fetch(`${API_URL}/tax-structure/list`, {
+      const res = await fetch(`http://localhost:4000/tax-structure/list`, {
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
@@ -42,7 +42,7 @@ const [rows, setRows] = useState([
   };
 const fetchTaxMasters = async () => {
   try {
-    const res = await fetch(`${API_URL}/tax-master/list`, {
+    const res = await fetch(`http://localhost:4000/tax-master/list`, {
       headers: { Authorization: auth.token }
     });
 
@@ -78,7 +78,7 @@ useEffect(() => {
   }
 
   try {
-    const res = await fetch(`${API_URL}/tax-structure/create`, {
+    const res = await fetch(`http://localhost:4000/tax-structure/create`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -107,11 +107,11 @@ useEffect(() => {
 
   /* ---------------- EDIT ---------------- */
 const startEdit = (row) => {
-  setEditId(row._id);
+  setEditId(row.id);
   setTaxName(row.taxStructureName);
 
   const mappedRows = row.rows.map(r => ({
-  taxMaster: r.taxMaster?._id || r.taxMaster || "",
+  taxMaster: r.taxMaster?.id || r.taxMaster || "",
   rate: r.rate || "",
   applyOn: r.applyOn || "",
   lowerLimit: r.lowerLimit || "",
@@ -132,7 +132,7 @@ const startEdit = (row) => {
   }
 
   const res = await fetch(
-    `${API_URL}/tax-structure/update/${editId}`,
+    `http://localhost:4000/tax-structure/update/${editId}`,
     {
       method: "PUT",
       headers: {
@@ -158,7 +158,7 @@ const startEdit = (row) => {
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this tax structure?")) return;
 
-    await fetch(`${API_URL}/tax-structure/delete/${id}`, {
+    await fetch(`http://localhost:4000/tax-structure/delete/${id}`, {
       method: "DELETE",
       headers: { Authorization: auth.token },
     });
@@ -227,7 +227,7 @@ const handleKeyDown = (e, rowIndex) => {
 >
   <option value="">Select Tax</option>
   {taxMasterList.map((t) => (
-    <option key={t._id} value={t._id}>
+    <option key={t.id} value={t.id}>
       {t.taxName}
     </option>
   ))}
@@ -344,13 +344,13 @@ const handleKeyDown = (e, rowIndex) => {
               <tr><td colSpan="4">Loading...</td></tr>
             ) : (
               list.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.taxStructureName}</td>
                   <td>{row.propertyId}</td>
                   <td>
                     <button className="edit" onClick={() => startEdit(row)}>Edit</button>
-                    <button className="delete" onClick={() => handleDelete(row._id)}>Delete</button>
+                    <button className="delete" onClick={() => handleDelete(row.id)}>Delete</button>
                   </td>
                 </tr>
               ))

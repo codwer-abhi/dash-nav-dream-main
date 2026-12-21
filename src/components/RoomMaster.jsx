@@ -34,12 +34,13 @@ const [chargeList, setChargeList] = useState([]);
 
   // ---------------- FETCH CATEGORY ----------------
  const fetchCategories = async () => {
-  const res = await fetch(`${API_URL}/room-category-data/room-category`, {
+  const res = await fetch(`http://localhost:4000/room-category/list`, {
     headers: { Authorization: auth.token },
   });
 
   const data = await res.json();
-  console.log("CATEGORY API DATA:", data);
+ const alldata = data.data || [];
+ console.log("Fetched Categories:", alldata.roomType);
 
   // Set array correctly
   setCategoryList(data.data || []);
@@ -50,7 +51,7 @@ const [chargeList, setChargeList] = useState([]);
   // ---------------- FETCH ROOMS ----------------
   const fetchList = async () => {
     try {
-      const res = await fetch(`${API_URL}/room-master/list`, {
+      const res = await fetch(`http://localhost:4000/room-master/list`, {
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
@@ -63,7 +64,7 @@ const [chargeList, setChargeList] = useState([]);
   };
 const fetchCharges = async () => {
   try {
-    const res = await fetch(`${API_URL}/charge-master/list`, {
+    const res = await fetch(`http://localhost:4000/charge-master/list`, {
       headers: { Authorization: auth.token },
     });
     const data = await res.json();
@@ -132,7 +133,7 @@ const fetchCharges = async () => {
     payload.append("rates", JSON.stringify(ratesArray));
 
     try {
-      const res = await fetch(`${API_URL}/room-master/create`, {
+      const res = await fetch(`http://localhost:4000/room-master/create`, {
         method: "POST",
         headers: { Authorization: auth.token },
         body: payload,
@@ -169,7 +170,7 @@ const fetchCharges = async () => {
   // ---------------- EDIT ----------------
   const startEdit = (row) => {
     setEditMode(true);
-    setEditId(row._id);
+    setEditId(row.id);
 
     const rateObj = {
       occ1: row.rates.find((r) => r.occType === "occ1") || {},
@@ -180,8 +181,8 @@ const fetchCharges = async () => {
    setFormData({
   roomNo: row.roomNo,
   roomName: row.roomName,
-  roomCategory: row.roomCategory?._id,
-  chargeMaster: row.chargeMaster?._id,   // ✅ IMPORTANT
+  roomCategory: row.roomCategory?.id,
+  chargeMaster: row.chargeMaster?.id,   // ✅ IMPORTANT
   multiplePerson: row.multiplePerson,
   houseKeeping: row.houseKeeping,
   status: row.status,
@@ -213,7 +214,7 @@ const fetchCharges = async () => {
 
     payload.append("rates", JSON.stringify(ratesArray));
 
-    const res = await fetch(`${API_URL}/room-master/${editId}`, {
+    const res = await fetch(`http://localhost:4000/room-master/${editId}`, {
       method: "PUT",
       headers: { Authorization: auth.token },
       body: payload,
@@ -230,13 +231,13 @@ const fetchCharges = async () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure?")) return;
 
-    const res = await fetch(`${API_URL}/room-master/${id}`, {
+    const res = await fetch(`http://localhost:4000/room-master/${id}`, {
       method: "DELETE",
       headers: { Authorization: auth.token },
     });
 
     if (res.ok) {
-      setList(list.filter((x) => x._id !== id));
+      setList(list.filter((x) => x.id !== id));
     }
   };
 
@@ -267,7 +268,7 @@ const fetchCharges = async () => {
   <option value="">Select</option>
 
   {categoryList.map((c) => (
-    <option key={c._id} value={c._id}>
+    <option key={c.id} value={c.id}>
       {c.roomType}   {/* <-- THIS IS WHAT YOU WANT */}
     </option>
   ))}
@@ -282,7 +283,7 @@ const fetchCharges = async () => {
   >
     <option value="">Select</option>
     {chargeList.map((charge) => (
-      <option key={charge._id} value={charge._id}>
+      <option key={charge.id} value={charge.id}>
         {charge.chargeName}
       </option>
     ))}
@@ -378,7 +379,7 @@ const fetchCharges = async () => {
 
           <tbody>
             {filtered.map((row, i) => (
-              <tr key={row._id}>
+              <tr key={row.id}>
                 <td>{i + 1}</td>
                 <td>{row.roomNo}</td>
                 <td>{row.roomName}</td>
@@ -387,7 +388,7 @@ const fetchCharges = async () => {
 
                 <td>
                   <button onClick={() => startEdit(row)}>Edit</button>
-                  <button onClick={() => handleDelete(row._id)}>Delete</button>
+                  <button onClick={() => handleDelete(row.id)}>Delete</button>
                 </td>
               </tr>
             ))}

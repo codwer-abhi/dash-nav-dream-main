@@ -8,7 +8,7 @@ export default function RoomInclusionModal({ onClose, onSave }) {
 
   // 🔥 Fetch Charge Master
  useEffect(() => {
-  fetch(`${API_URL}/charge-master/list`, {
+  fetch(`http://localhost:4000/charge-master/list`, {
     headers: { Authorization: auth.token }
   })
     .then(res => res.json())
@@ -16,7 +16,7 @@ export default function RoomInclusionModal({ onClose, onSave }) {
       const charges = data.data || []; // filter removed
       setRows(
         charges.map(ch => ({
-          chargeMaster: ch._id,
+          chargeMaster: ch.id,
           chargeName: ch.chargeName,
           amount: ch.saleRate || 0,
           chargePost: ""   // "", "DAILY", "ONCE"

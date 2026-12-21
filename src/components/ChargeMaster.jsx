@@ -37,7 +37,7 @@ const [taxStructureList, setTaxStructureList] = useState([]);
   // ---------------- FETCH LIST ----------------
   const fetchList = async () => {
     try {
-      const res = await fetch(`${API_URL}/charge-master/list`, {
+      const res = await fetch(`http://localhost:4000/charge-master/list`, {
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
@@ -55,7 +55,7 @@ console.log("tabledata",tableData);
 
 const fetchLedgers = async () => {
   try {
-    const res = await fetch(`${API_URL}/ledger/list`, {
+    const res = await fetch(`http://localhost:4000/ledger/list`, {
       headers: { Authorization: auth.token }
     });
     const data = await res.json();
@@ -67,7 +67,7 @@ const fetchLedgers = async () => {
 
 const fetchTaxStructures = async () => {
   try {
-    const res = await fetch(`${API_URL}/tax-structure/list`, {
+    const res = await fetch(`http://localhost:4000/tax-structure/list`, {
       headers: { Authorization: auth.token },
     });
     const data = await res.json();
@@ -91,7 +91,7 @@ useEffect(() => {
     const payload = { ...formData, active: formData.active === "Yes" };
 
     try {
-      const res = await fetch(`${API_URL}/charge-master/create`, {
+      const res = await fetch(`http://localhost:4000/charge-master/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: auth.token },
         body: JSON.stringify(payload),
@@ -129,14 +129,14 @@ useEffect(() => {
   // ---------------- START EDIT ----------------
  const startEdit = (row) => {
   setEditMode(true);
-  setEditId(row._id);
+  setEditId(row.id);
 
   setFormData({
     chargeName: row.chargeName || "",
     natureOfCharge: row.natureOfCharge || "",
     hsnCode: row.hsnCode || "",
-    accountName: row.accountName?._id || "",
-    taxStructure: row.taxStructure?._id || "",
+    accountName: row.accountName?.id || "",
+    taxStructure: row.taxStructure?.id || "",
     seqNo: row.seqNo || "",
     taxInclusive: row.taxInclusive || "Yes",
     postingType: row.postingType || "DR",
@@ -155,7 +155,7 @@ useEffect(() => {
     const payload = { ...formData, active: formData.active === "Yes" };
 
     try {
-      const res = await fetch(`${API_URL}/charge-master/update/${editId}`, {
+      const res = await fetch(`http://localhost:4000/charge-master/update/${editId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json", Authorization: auth.token },
         body: JSON.stringify(payload),
@@ -176,11 +176,11 @@ useEffect(() => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure?")) return;
     try {
-      const res = await fetch(`${API_URL}/charge-master/delete/${id}`, {
+      const res = await fetch(`http://localhost:4000/charge-master/delete/${id}`, {
         method: "DELETE",
         headers: { Authorization: auth.token },
       });
-      if (res.ok) setTableData((prev) => prev.filter((i) => i._id !== id));
+      if (res.ok) setTableData((prev) => prev.filter((i) => i.id !== id));
     } catch (error) {
       console.log(error);
     }
@@ -209,13 +209,13 @@ const natureOptions = [
 // 🔹 Ledger ID → Name map
 const ledgerMap = {};
 ledgerList.forEach((l) => {
-  ledgerMap[l._id] = l.accountName;
+  ledgerMap[l.id] = l.accountName;
 });
 
 // 🔹 TaxStructure ID → Name map
 const taxMap = {};
 taxStructureList.forEach((t) => {
-  taxMap[t._id] = t.taxStructureName;
+  taxMap[t.id] = t.taxStructureName;
 });
 
   return (
@@ -259,7 +259,7 @@ taxStructureList.forEach((t) => {
 >
   <option value="">Select Account</option>
   {ledgerList.map((ledger) => (
-    <option key={ledger._id} value={ledger._id}>
+    <option key={ledger.id} value={ledger.id}>
       {ledger.accountName}
     </option>
   ))}
@@ -276,7 +276,7 @@ taxStructureList.forEach((t) => {
   >
     <option value="">Select</option>
     {taxStructureList.map((tax) => (
-      <option key={tax._id} value={tax._id}>
+      <option key={tax.id} value={tax.id}>
         {tax.taxStructureName}
       </option>
     ))}
@@ -369,7 +369,7 @@ taxStructureList.forEach((t) => {
             <tr><td colSpan="14" style={{ textAlign: "center" }}>Loading...</td></tr>
           ) : filtered.length > 0 ? (
             filtered.map((item, index) => (
-              <tr key={item._id}>
+              <tr key={item.id}>
                 <td>{index + 1}</td>
                 <td>{item.chargeName}</td>
 <td>{item.accountName?.accountName || "—"}</td>
@@ -380,7 +380,7 @@ taxStructureList.forEach((t) => {
                 {console.log(item.defined)}
                 <td>
                   <button className="cm-edit" onClick={() => startEdit(item)}>Edit</button>
-                  <button className="cm-delete" onClick={() => handleDelete(item._id)}>Delete</button>
+                  <button className="cm-delete" onClick={() => handleDelete(item.id)}>Delete</button>
                 </td>
               </tr>
             ))

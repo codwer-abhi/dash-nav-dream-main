@@ -77,7 +77,7 @@ export default function ReservationForm() {
     };
 
     try {
-      const res = await fetch(`${API_URL}/parameters/general-parameters`, {
+      const res = await fetch(`http://localhost:4000/parameters/general-parameters`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

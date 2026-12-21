@@ -35,7 +35,7 @@ export default function Instructions() {
     e.preventDefault();
 
     try {
-      const res = await fetch(`${API_URL}/instructions/save`, {
+      const res = await fetch(`http://localhost:4000/instructions/save`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

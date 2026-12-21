@@ -65,7 +65,7 @@ export default function CompanyMaster() {
   // ================= API CALLS =================
 
   const fetchCompanies = async () => {
-    const res = await axios.get(`${API_URL}/company/list`, headers);
+    const res = await axios.get(`http://localhost:4000/company/list`, headers);
     setList(res.data.data);
   };
 
@@ -73,9 +73,9 @@ export default function CompanyMaster() {
     e.preventDefault();
 
     if (editId) {
-      await axios.put(`${API_URL}/company/update/${editId}`, form, headers);
+      await axios.put(`http://localhost:4000/company/update/${editId}`, form, headers);
     } else {
-      await axios.post(`${API_URL}/company/create`, form, headers);
+      await axios.post(`http://localhost:4000/company/create`, form, headers);
     }
 
     resetForm();
@@ -83,13 +83,13 @@ export default function CompanyMaster() {
   };
 
   const handleEdit = (item) => {
-    setEditId(item._id);
+    setEditId(item.id);
     setForm(item);
   };
 
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this company?")) return;
-    await axios.delete(`${API_URL}/company/delete/${id}`, headers);
+    await axios.delete(`http://localhost:4000/company/delete/${id}`, headers);
     fetchCompanies();
   };
 
@@ -258,7 +258,7 @@ export default function CompanyMaster() {
         </thead>
         <tbody>
           {list.map((item, i) => (
-            <tr key={item._id}>
+            <tr key={item.id}>
               <td>{i + 1}</td>
               <td>{item.accountName}</td>
               <td>{item.companyType}</td>
@@ -266,7 +266,7 @@ export default function CompanyMaster() {
               <td>{item.gstin}</td>
               <td>
                 <button onClick={() => handleEdit(item)}>Edit</button>
-                <button onClick={() => handleDelete(item._id)}>Delete</button>
+                <button onClick={() => handleDelete(item.id)}>Delete</button>
               </td>
             </tr>
           ))}

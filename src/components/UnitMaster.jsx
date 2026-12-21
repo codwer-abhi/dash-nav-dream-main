@@ -24,7 +24,7 @@ export default function UnitMaster() {
   // ---------------- FETCH LIST ----------------
   const fetchUnits = async () => {
     try {
-      const res = await fetch(`${API_URL}/unit/list`, {
+      const res = await fetch(`http://localhost:4000/unit/list`, {
         headers: { Authorization: auth.token }
       });
       const data = await res.json();
@@ -48,8 +48,8 @@ export default function UnitMaster() {
     }
 
     const url = editId
-      ? `${API_URL}/unit/update/${editId}`
-      : `${API_URL}/unit/create`;
+      ? `http://localhost:4000/unit/update/${editId}`
+      : `http://localhost:4000/unit/create`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -76,7 +76,7 @@ export default function UnitMaster() {
 
   // ---------------- EDIT ----------------
   const handleEdit = (row) => {
-    setEditId(row._id);
+    setEditId(row.id);
     setForm({
       unitName: row.unitName,
       isActive: row.isActive
@@ -90,7 +90,7 @@ export default function UnitMaster() {
 
     try {
       const res = await fetch(
-        `${API_URL}/unit/delete/${id}`,
+        `http://localhost:4000/unit/delete/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: auth.token }
@@ -163,7 +163,7 @@ export default function UnitMaster() {
               </tr>
             ) : (
               list.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.unitName}</td>
                   <td>{row.defined}</td>
@@ -174,7 +174,7 @@ export default function UnitMaster() {
                     </button>
                     <button
                       className="delete"
-                      onClick={() => handleDelete(row._id)}
+                      onClick={() => handleDelete(row.id)}
                     >
                       Delete
                     </button>

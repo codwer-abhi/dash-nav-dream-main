@@ -29,7 +29,7 @@ const [rooms, setRooms] = useState([]);
 useEffect(() => {
   const fetchRooms = async () => {
     try {
-      const res = await fetch(`${API_URL}/room-master/list`, {
+      const res = await fetch(`http://localhost:4000/room-master/list`, {
         headers: { Authorization: auth.token },
       });
 
@@ -46,7 +46,7 @@ const availableRooms = rooms.filter((room) => {
   return !checkins.some(
     (b) =>
       !b.isCheckedOut &&
-      b.rooms?.some((r) => String(r.room) === String(room._id))
+      b.rooms?.some((r) => String(r.room) === String(room.id))
   );
 }).length;
 const totalRooms = rooms.length;
@@ -59,7 +59,7 @@ const occupancyPercent = totalRooms
 useEffect(() => {
   const fetchCheckins = async () => {
     try {
-      const res = await fetch(`${API_URL}/checkin/my-checkins`, {
+      const res = await fetch(`http://localhost:4000/checkin/my-checkins`, {
         headers: {
           Authorization: auth.token,
         },
@@ -146,7 +146,7 @@ const formattedDate = time.toDateString();
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await fetch(`${API_URL}/user/logedin`, {
+        const res = await fetch(`http://localhost:4000/user/logedin`, {
           headers: {
             Authorization: `Bearer ${auth.token}`, // ✅ IMPORTANT FIX
           },

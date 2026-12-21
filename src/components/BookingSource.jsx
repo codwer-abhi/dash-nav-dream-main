@@ -19,7 +19,7 @@ export default function BookingSource() {
 
   const fetchList = async () => {
     try {
-      const res = await fetch(`${API_URL}/booking-source/list`, {
+      const res = await fetch(`http://localhost:4000/booking-source/list`, {
         headers: { Authorization: auth.token },
       });
 
@@ -42,7 +42,7 @@ console.log(list);
 
     const payload = { name: formData.name, active: formData.active === "Yes" ? true : false };
     try {
-      const res = await fetch(`${API_URL}/booking-source/create`, {
+      const res = await fetch(`http://localhost:4000/booking-source/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -65,7 +65,7 @@ console.log(list);
 
   const startEdit = (row) => {
     setEditMode(true);
-    setEditId(row._id);
+    setEditId(row.id);
 
     setFormData({
       name: row.name,
@@ -81,7 +81,7 @@ console.log(list);
 
     try {
       const res = await fetch(
-        `${API_URL}/booking-source/update/${editId}`,
+        `http://localhost:4000/booking-source/update/${editId}`,
         {
           method: "PUT",
           headers: {
@@ -111,14 +111,14 @@ console.log(list);
 
     try {
       const res = await fetch(
-        `${API_URL}/booking-source/delete/${id}`,
+        `http://localhost:4000/booking-source/delete/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: auth.token },
         }
       );
 
-      if (res.ok) setList((prev) => prev.filter((item) => item._id !== id));
+      if (res.ok) setList((prev) => prev.filter((item) => item.id !== id));
     } catch (err) {
       console.log(err);
     }
@@ -186,7 +186,7 @@ console.log(list);
               <tr><td colSpan="5" style={{ textAlign: "center" }}>Loading...</td></tr>
             ) : filtered.length > 0 ? (
               filtered.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.name}</td>
                   <td>System</td>
@@ -198,7 +198,7 @@ console.log(list);
 
                   <td>
                     <button className="edit-btn" onClick={() => startEdit(row)}>Edit</button>
-                    <button className="delete-btn" onClick={() => handleDelete(row._id)}>Delete</button>
+                    <button className="delete-btn" onClick={() => handleDelete(row.id)}>Delete</button>
                   </td>
                 </tr>
               ))

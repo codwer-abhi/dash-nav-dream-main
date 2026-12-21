@@ -20,7 +20,7 @@ export default function UserMaster() {
   // ---------------- FETCH USERS ----------------
   const fetchUsers = async () => {
     try {
-      const res = await fetch(`${API_URL}/user-master`, {
+      const res = await fetch(`http://localhost:4000/user-master`, {
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
@@ -53,8 +53,8 @@ export default function UserMaster() {
     };
 
     const url = editId
-      ? `${API_URL}/user-master/${editId}`
-      : `${API_URL}/user-master`;
+      ? `http://localhost:4000/user-master/${editId}`
+      : `http://localhost:4000/user-master`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -86,7 +86,7 @@ export default function UserMaster() {
 
   // ---------------- EDIT ----------------
   const startEdit = (user) => {
-    setEditId(user._id);
+    setEditId(user.id);
     setFormData({
       name: user.name,
       password: "",
@@ -99,7 +99,7 @@ export default function UserMaster() {
   const toggleStatus = async (id) => {
     try {
       const res = await fetch(
-        `${API_URL}/user-master/${id}/status`,
+        `http://localhost:4000/user-master/${id}/status`,
         {
           method: "PATCH",
           headers: { Authorization: auth.token },
@@ -177,7 +177,7 @@ export default function UserMaster() {
             </tr>
           ) : (
             users.map((u, i) => (
-              <tr key={u._id}>
+              <tr key={u.id}>
                 <td>{i + 1}</td>
                 <td>{u.username}</td>
                 <td>{u.email}</td>
@@ -189,7 +189,7 @@ export default function UserMaster() {
                   </button>
                   <button
                     className={u.status === "Active" ? "inactive" : "active"}
-                    onClick={() => toggleStatus(u._id)}
+                    onClick={() => toggleStatus(u.id)}
                   >
                     {u.status}
                   </button>

@@ -23,7 +23,7 @@ export default function CountryRegister() {
 
   const fetchCountries = async () => {
     try {
-      const res = await fetch(`${API_URL}/country`, {
+      const res = await fetch(`http://localhost:4000/country`, {
         headers: { Authorization: auth.token },
       });
       const data = await res.json();
@@ -41,8 +41,8 @@ export default function CountryRegister() {
 
   const handleSubmit = async () => {
     const url = editId
-      ? `${API_URL}/country/${editId}`
-      : `${API_URL}/country`;
+      ? `http://localhost:4000/country/${editId}`
+      : `http://localhost:4000/country`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -68,7 +68,7 @@ export default function CountryRegister() {
   };
 
   const handleEdit = (row) => {
-    setEditId(row._id);
+    setEditId(row.id);
     setForm({
       countryName: row.countryName,
       countryCode: row.countryCode,
@@ -81,7 +81,7 @@ export default function CountryRegister() {
     if (!window.confirm("Delete this country?")) return;
 
     try {
-      const res = await fetch(`${API_URL}/country/${id}`, {
+      const res = await fetch(`http://localhost:4000/country/${id}`, {
         method: "DELETE",
         headers: { Authorization: auth.token },
       });
@@ -151,7 +151,7 @@ export default function CountryRegister() {
               </tr>
             ) : (
               list.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.countryName}</td>
                   <td>{row.countryCode}</td>
@@ -162,7 +162,7 @@ export default function CountryRegister() {
                     <button className="btn-edit" onClick={() => handleEdit(row)}>
                       Edit
                     </button>
-                    <button className="btn-delete" onClick={() => handleDelete(row._id)}>
+                    <button className="btn-delete" onClick={() => handleDelete(row.id)}>
                       Delete
                     </button>
                   </td>

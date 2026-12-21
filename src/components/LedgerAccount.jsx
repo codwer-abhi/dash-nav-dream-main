@@ -54,7 +54,7 @@ export default function LedgerAccount() {
   // ---------------- FETCH ----------------
   const fetchLedgers = async () => {
     try {
-      const res = await fetch(`${API_URL}/ledger-account/list`, {
+      const res = await fetch(`http://localhost:4000/ledger-account/list`, {
         headers: { Authorization: auth.token }
       });
       const data = await res.json();
@@ -66,7 +66,7 @@ export default function LedgerAccount() {
   };
 const fetchGroups = async () => {
   try {
-    const res = await fetch(`${API_URL}/group-account/list`, {
+    const res = await fetch(`http://localhost:4000/group-account/list`, {
       headers: {
         Authorization: auth.token
       }
@@ -88,8 +88,8 @@ const fetchGroups = async () => {
   // ---------------- SUBMIT ----------------
   const handleSubmit = async () => {
     const url = editId
-      ? `${API_URL}/ledger-account/update/${editId}`
-      : `${API_URL}/ledger-account/create`;
+      ? `http://localhost:4000/ledger-account/update/${editId}`
+      : `http://localhost:4000/ledger-account/create`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -125,7 +125,7 @@ const fetchGroups = async () => {
   // ---------------- DELETE ----------------
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this account?")) return;
-    await fetch(`${API_URL}/ledger-account/delete/${id}`, {
+    await fetch(`http://localhost:4000/ledger-account/delete/${id}`, {
       method: "DELETE",
       headers: { Authorization: auth.token }
     });

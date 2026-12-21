@@ -13,7 +13,7 @@ export default function BillPrintingSetup() {
   const fetchPrintingList = async () => {
     try {
       const res = await fetch(
-        `${API_URL}/printing/bill/list`,
+        `http://localhost:4000/printing/bill/list`,
         {
           headers: {
             Authorization: auth.token,
@@ -45,7 +45,7 @@ export default function BillPrintingSetup() {
   const handleSubmit = async () => {
     try {
       const res = await fetch(
-        `${API_URL}/printing/bill/save`,
+        `http://localhost:4000/printing/bill/save`,
         {
           method: "POST",
           headers: {

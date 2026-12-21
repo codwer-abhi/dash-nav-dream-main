@@ -34,7 +34,7 @@ const [sundryList, setSundryList] = useState([]);
   // ---------- FETCH TAX LIST ----------
   const fetchTaxes = async () => {
     try {
-      const res = await fetch(`${API_URL}/tax-master/list`, {
+      const res = await fetch(`http://localhost:4000/tax-master/list`, {
         headers: { Authorization: auth.token }
       });
 
@@ -49,7 +49,7 @@ const [sundryList, setSundryList] = useState([]);
 
   const fetchLedgers = async () => {
   try {
-    const res = await fetch(`${API_URL}/ledger/list`, {
+    const res = await fetch(`http://localhost:4000/ledger/list`, {
       headers: { Authorization: auth.token }
     });
 
@@ -62,7 +62,7 @@ const [sundryList, setSundryList] = useState([]);
 
 const fetchSundries = async () => {
   try {
-    const res = await fetch(`${API_URL}/sundry/list`, {
+    const res = await fetch(`http://localhost:4000/sundry/list`, {
       headers: { Authorization: auth.token }
     });
 
@@ -87,8 +87,8 @@ useEffect(() => {
     }
 
     const url = editId
-      ? `${API_URL}/tax-master/update/${editId}`
-      : `${API_URL}/tax-master/create`;
+      ? `http://localhost:4000/tax-master/update/${editId}`
+      : `http://localhost:4000/tax-master/create`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -118,13 +118,13 @@ useEffect(() => {
 
   // ---------- EDIT ----------
 const startEdit = (row) => {
-  setEditId(row._id);
+  setEditId(row.id);
   setFormData({
     taxName: row.taxName,
-    accountName: row.accountName?._id || "",
-    sundryName: row.sundryName?._id || "",
-    payableAccount: row.payableAccount?._id || "",
-    unregisteredAccount: row.unregisteredAccount?._id || "",
+    accountName: row.accountName?.id || "",
+    sundryName: row.sundryName?.id || "",
+    payableAccount: row.payableAccount?.id || "",
+    unregisteredAccount: row.unregisteredAccount?.id || "",
     isActive: row.isActive
   });
 };
@@ -136,7 +136,7 @@ const startEdit = (row) => {
 
     try {
       const res = await fetch(
-        `${API_URL}/tax-master/delete/${id}`,
+        `http://localhost:4000/tax-master/delete/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: auth.token }
@@ -144,7 +144,7 @@ const startEdit = (row) => {
       );
 
       if (res.ok) {
-        setTaxes((prev) => prev.filter((t) => t._id !== id));
+        setTaxes((prev) => prev.filter((t) => t.id !== id));
       }
     } catch (err) {
       console.log(err);
@@ -196,7 +196,7 @@ const filtered = taxes.filter(
 >
   <option value="">Select Account</option>
   {ledgerList.map((l) => (
-    <option key={l._id} value={l._id}>
+    <option key={l.id} value={l.id}>
       {l.accountName}
     </option>
   ))}
@@ -213,7 +213,7 @@ const filtered = taxes.filter(
 >
   <option value="">Select Sundry</option>
   {sundryList.map((s) => (
-    <option key={s._id} value={s._id}>
+    <option key={s.id} value={s.id}>
       {s.sundryName}
     </option>
   ))}
@@ -230,7 +230,7 @@ const filtered = taxes.filter(
   >
     <option value="">Select Payable Account</option>
     {ledgerList.map((l) => (
-      <option key={l._id} value={l._id}>
+      <option key={l.id} value={l.id}>
         {l.accountName}
       </option>
     ))}
@@ -247,7 +247,7 @@ const filtered = taxes.filter(
   >
     <option value="">Select Unregistered Account</option>
     {ledgerList.map((l) => (
-      <option key={l._id} value={l._id}>
+      <option key={l.id} value={l.id}>
         {l.accountName}
       </option>
     ))}
@@ -315,7 +315,7 @@ const filtered = taxes.filter(
               </tr>
             ) : filtered.length ? (
               filtered.map((row, i) => (
-                <tr key={row._id}>
+                <tr key={row.id}>
                   <td>{i + 1}</td>
                   <td>{row.taxName}</td>
 <td>{row.accountName?.accountName || "—"}</td>
@@ -329,7 +329,7 @@ const filtered = taxes.filter(
                     </button>
                     <button
                       className="delete"
-                      onClick={() => handleDelete(row._id)}
+                      onClick={() => handleDelete(row.id)}
                     >
                       Delete
                     </button>

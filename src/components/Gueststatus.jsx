@@ -24,7 +24,7 @@ export default function GuestStatus() {
   // ---------------- FETCH LIST ----------------
   const fetchList = async () => {
     try {
-      const res = await fetch(`${API_URL}/guest-status/list`, {
+      const res = await fetch(`http://localhost:4000/guest-status/list`, {
         headers: { Authorization: auth.token },
       });
 
@@ -50,7 +50,7 @@ export default function GuestStatus() {
     const payload = { name: formData.name };
 
     try {
-      const res = await fetch(`${API_URL}/guest-status/create`, {
+      const res = await fetch(`http://localhost:4000/guest-status/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -76,7 +76,7 @@ export default function GuestStatus() {
   // ---------------- START EDIT ----------------
   const startEdit = (item) => {
     setEditMode(true);
-    setEditId(item._id);
+    setEditId(item.id);
 
     setFormData({
       name: item.name,
@@ -91,7 +91,7 @@ export default function GuestStatus() {
 
     try {
       const res = await fetch(
-        `${API_URL}/guest-status/update/${editId}`,
+        `http://localhost:4000/guest-status/update/${editId}`,
         {
           method: "PUT",
           headers: {
@@ -124,7 +124,7 @@ export default function GuestStatus() {
 
     try {
       const res = await fetch(
-        `${API_URL}/guest-status/delete/${id}`,
+        `http://localhost:4000/guest-status/delete/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: auth.token },
@@ -132,7 +132,7 @@ export default function GuestStatus() {
       );
 
       if (res.ok) {
-        setList((prev) => prev.filter((item) => item._id !== id));
+        setList((prev) => prev.filter((item) => item.id !== id));
       }
     } catch (error) {
       console.log(error);
@@ -196,7 +196,7 @@ export default function GuestStatus() {
             </tr>
           ) : filtered.length > 0 ? (
             filtered.map((item, index) => (
-              <tr key={item._id}>
+              <tr key={item.id}>
                 <td>{index + 1}</td>
                 <td>{item.name}</td>
                 <td>System</td>
@@ -208,7 +208,7 @@ export default function GuestStatus() {
 
                   <button
                     className="delete-btn"
-                    onClick={() => handleDelete(item._id)}
+                    onClick={() => handleDelete(item.id)}
                   >
                     Delete
                   </button>
